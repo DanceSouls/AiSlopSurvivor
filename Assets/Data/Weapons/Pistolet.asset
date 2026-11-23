@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 10d9d9d59d648aabab69d76fb2fbc030, type: 3}
+  m_Name: Pistolet
+  m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.WeaponDefinition
+  id: pistolet
+  displayName: Pistolet
+  description: "Arme de d\xE9part fiable. Un projectile, bonne cadence."
+  type: 1
+  rarity: 0
+  basePrice: 10
+  tags:
+  - "M\xE9canique"
+  damage: 12
+  cooldown: 0.7
+  range: 450
+  projectileCount: 1
+  pierce: 0
+  critChance: 3
+  critMultiplier: 2
+  spread: 4
+  knockback: 2
+  projectileSpeed: 1500
+  prefab: {fileID: 9091212224232233763, guid: 74b55f8136d6a73d68183b42ee2bb2ec, type: 3}
+  projectilePrefab: {fileID: 2604393369871717179, guid: 00b626edba5f95197bc6dc122d306f5f, type: 3}

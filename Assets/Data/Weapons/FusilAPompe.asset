@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 10d9d9d59d648aabab69d76fb2fbc030, type: 3}
+  m_Name: FusilAPompe
+  m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.WeaponDefinition
+  id: fusil_a_pompe
+  displayName: "Fusil \xE0 pompe"
+  description: "Plusieurs plombs ; tr\xE8s fort de pr\xE8s."
+  type: 1
+  rarity: 0
+  basePrice: 15
+  tags:
+  - "M\xE9canique"
+  damage: 6
+  cooldown: 1.3
+  range: 300
+  projectileCount: 5
+  pierce: 0
+  critChance: 3
+  critMultiplier: 1.5
+  spread: 35
+  knockback: 3
+  projectileSpeed: 1200
+  prefab: {fileID: 8963644930585271352, guid: 5a28c1d9e632e4c4fb9450c3b738c47f, type: 3}
+  projectilePrefab: {fileID: 6652101900788473743, guid: ea39fac78808bdc6b80a44ac9c2f83b3, type: 3}

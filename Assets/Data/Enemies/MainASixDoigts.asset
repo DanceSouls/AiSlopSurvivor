@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09c497df64a613366874403fcc4a0223, type: 3}
+  m_Name: MainASixDoigts
+  m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.EnemyDefinition
+  displayName: "Main \xE0 Six Doigts"
+  description: Se jette sur le joueur et peut le ralentir en s'agrippant.
+  prefab: {fileID: 2518244480707357141, guid: 2bd90dfc1c1add4ea943ea9bd5d397ee, type: 3}
+  maxHp: 6
+  damage: 2
+  speed: 220
+  knockbackResistance: 0
+  slowOnHit: 0.4
+  slowDuration: 1
+  coinDrop: 1
+  coinDropChance: 1
+  firstWave: 2
+  spawnWeight: 5

@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 025ac528a0b808833bd1c795f511c5fd, type: 3}
+  m_Name: GameConfig
+  m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.GameConfig
+  generatedVersion: 2
+  unitScale: 0.02
+  arenaHalfSize: {x: 20, y: 20}
+  projectileHeight: 0.6
+  playerBaseSpeed: 5.5
+  playerInvulnerability: 0.5
+  basePickupRange: 150
+  lifestealCapPerSecond: 10
+  enemyHpPerWave: 0.12
+  enemyDamagePerWave: 0.06
+  maxEnemiesAlive: 120
+  spawnTelegraph: 1
+  minSpawnDistanceFromPlayer: 4
+  spawnRingMin: 6
+  spawnRingMax: 14
+  coinPrefab: {fileID: 3755518800809122616, guid: 794dcd211416d63638f0e21c11d7fe98, type: 3}
+  damagePopupPrefab: {fileID: 2642941413145618234, guid: 4da213c4783b2b6d5ab6beadc8b82873, type: 3}
+  spawnMarkerPrefab: {fileID: 9117127469518092180, guid: c169a344211de4dfd845ff66a36e03cd, type: 3}
