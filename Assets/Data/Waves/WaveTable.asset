@@ -18,56 +18,121 @@ MonoBehaviour:
     minGroup: 2
     maxGroup: 3
     maxAlive: 25
-  - duration: 25
+  - duration: 22
     spawnInterval: 1.5
     minGroup: 2
     maxGroup: 4
-    maxAlive: 35
+    maxAlive: 32
   - duration: 25
     spawnInterval: 1.4
     minGroup: 3
     maxGroup: 4
-    maxAlive: 45
+    maxAlive: 40
+  - duration: 27
+    spawnInterval: 1.35
+    minGroup: 3
+    maxGroup: 5
+    maxAlive: 48
   - duration: 30
     spawnInterval: 1.3
     minGroup: 3
     maxGroup: 5
     maxAlive: 55
-  - duration: 30
-    spawnInterval: 1.2
-    minGroup: 3
-    maxGroup: 5
-    maxAlive: 65
   - duration: 35
+    spawnInterval: 1.25
+    minGroup: 4
+    maxGroup: 6
+    maxAlive: 65
+  - duration: 37
     spawnInterval: 1.2
     minGroup: 4
     maxGroup: 6
-    maxAlive: 75
+    maxAlive: 72
   - duration: 40
-    spawnInterval: 1.1
-    minGroup: 4
-    maxGroup: 6
-    maxAlive: 85
-  - duration: 40
-    spawnInterval: 1
+    spawnInterval: 1.15
     minGroup: 4
     maxGroup: 7
-    maxAlive: 95
-  - duration: 45
-    spawnInterval: 1
+    maxAlive: 80
+  - duration: 42
+    spawnInterval: 1.1
     minGroup: 5
     maxGroup: 7
-    maxAlive: 110
+    maxAlive: 88
   - duration: 45
-    spawnInterval: 0.9
+    spawnInterval: 1.1
+    minGroup: 5
+    maxGroup: 7
+    maxAlive: 90
+  - duration: 45
+    spawnInterval: 1.05
     minGroup: 5
     maxGroup: 8
+    maxAlive: 95
+  - duration: 47
+    spawnInterval: 1
+    minGroup: 5
+    maxGroup: 8
+    maxAlive: 100
+  - duration: 49
+    spawnInterval: 0.97
+    minGroup: 6
+    maxGroup: 8
+    maxAlive: 104
+  - duration: 51
+    spawnInterval: 0.94
+    minGroup: 6
+    maxGroup: 9
+    maxAlive: 108
+  - duration: 53
+    spawnInterval: 0.9
+    minGroup: 6
+    maxGroup: 9
+    maxAlive: 112
+  - duration: 55
+    spawnInterval: 0.87
+    minGroup: 6
+    maxGroup: 9
+    maxAlive: 115
+  - duration: 57
+    spawnInterval: 0.84
+    minGroup: 7
+    maxGroup: 10
+    maxAlive: 118
+  - duration: 58
+    spawnInterval: 0.8
+    minGroup: 7
+    maxGroup: 10
+    maxAlive: 120
+  - duration: 59
+    spawnInterval: 0.77
+    minGroup: 7
+    maxGroup: 10
+    maxAlive: 120
+  - duration: 60
+    spawnInterval: 0.75
+    minGroup: 7
+    maxGroup: 10
     maxAlive: 120
   enemies:
   - {fileID: 11400000, guid: 5e7381da9df83bb43aacb2a8a6d9b106, type: 2}
   - {fileID: 11400000, guid: 058a7a45ce72b2d4dbefa7dac715ce03, type: 2}
   - {fileID: 11400000, guid: cb33f5279e55d917bb10e1e56714bf8f, type: 2}
+  - {fileID: 11400000, guid: 19ab209540ff62d5da74064a38f41e2f, type: 2}
+  - {fileID: 11400000, guid: fb5e2c2a9e4aadcd5b0c504c83e846de, type: 2}
+  - {fileID: 11400000, guid: fe34351ee8a5dcf3b9e4efa98a8d3af1, type: 2}
+  - {fileID: 11400000, guid: 4ba5041c4cd6d5ec381db6719ce4866b, type: 2}
+  - {fileID: 11400000, guid: e90443867cd69559b9e1654c0a238ea7, type: 2}
+  - {fileID: 11400000, guid: 15fddacfc12d42e48b3df02544aaaff8, type: 2}
+  - {fileID: 11400000, guid: c5dee4a51c470a2cda7265bbce501b08, type: 2}
+  - {fileID: 11400000, guid: 0582dd468615eb4d5beede6101c59013, type: 2}
+  - {fileID: 11400000, guid: 120f3b294385d48e49faf0030fedf064, type: 2}
+  bosses:
+  - {fileID: 11400000, guid: f2a816f2a0a938681812f54c4652ffdd, type: 2}
+  - {fileID: 11400000, guid: a5d8ec15c0fa95bfab204158812063cd, type: 2}
+  - {fileID: 11400000, guid: 829f1da6ae08f0e16a981607d22d3e09, type: 2}
+  bossEvery: 10
+  bossWaveIntervalMultiplier: 2
   infiniteDuration: 60
-  intervalDecayPerWave: 0.97
-  minSpawnInterval: 0.4
-  extraMaxAlivePerWave: 5
+  intervalDecayPerWave: 0.98
+  minSpawnInterval: 0.35
+  extraMaxAlivePerWave: 3

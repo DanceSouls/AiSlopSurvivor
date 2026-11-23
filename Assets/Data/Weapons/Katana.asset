@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 10d9d9d59d648aabab69d76fb2fbc030, type: 3}
+  m_Name: Katana
+  m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.WeaponDefinition
+  id: katana
+  displayName: Katana
+  description: Taille en ligne.
+  type: 0
+  attack: 1
+  rarity: 2
+  basePrice: 16
+  inShop: 1
+  tags: []
+  color: {r: 0.8784314, g: 0.9098039, b: 0.9411765, a: 1}
+  damage: 30
+  cooldown: 0.9
+  range: 200
+  projectileCount: 1
+  pierce: 0
+  critChance: 10
+  critMultiplier: 2
+  spread: 4
+  knockback: 2
+  projectileSpeed: 1400
+  meleeArc: 0
+  meleeWidth: 0.7
+  bounces: 0
+  explosionRadius: 0
+  areaRadius: 1.5
+  areaDuration: 0
+  slowPercent: 0
+  slowDuration: 0
+  stunDuration: 0
+  burnDps: 0
+  burnDuration: 0
+  bonusVsTag: 0
+  bonusVsTagMultiplier: 1
+  passive: 11
+  passiveText: "tous les 5 coups, onde tranchante \xE0 distance."
+  prefab: {fileID: 1013410633830389500, guid: cf012d6a0f8b61506b7747d8ab90e4f2, type: 3}
+  projectilePrefab: {fileID: 717517698250053947, guid: 5b1962a0e9e74ddac88a1f82d4211c80, type: 3}
+  lobPrefab: {fileID: 0}
+  areaPrefab: {fileID: 0}

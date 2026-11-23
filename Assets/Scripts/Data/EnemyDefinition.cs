@@ -6,9 +6,12 @@ namespace Slopocalypse
     [CreateAssetMenu(menuName = "Slopocalypse/Enemy", fileName = "Enemy")]
     public class EnemyDefinition : ScriptableObject
     {
+        public string id = "enemy";
         public string displayName = "Ennemi";
         [TextArea] public string description;
         public Enemy prefab;
+        public EnemyTag tags;
+        public bool isBoss;
 
         [Header("Stats (wave 1)")]
         public int maxHp = 10;
@@ -16,9 +19,9 @@ namespace Slopocalypse
         [Tooltip("Game units per second (×0.02 = m/s).")]
         public float speed = 150f;
         [Range(0f, 1f)] public float knockbackResistance;
+        public bool contactDamage = true;
 
         [Header("On hit")]
-        [Tooltip("Slows the player by this fraction when the contact hit lands (Main à Six Doigts).")]
         [Range(0f, 1f)] public float slowOnHit;
         public float slowDuration = 1f;
 
@@ -29,5 +32,10 @@ namespace Slopocalypse
         [Header("Spawning")]
         public int firstWave = 1;
         public float spawnWeight = 1f;
+        [Tooltip("0 = use the wave's group size.")]
+        public int groupMin;
+        public int groupMax;
+        [Tooltip("Can become an elite / get mutations.")]
+        public bool canBeElite = true;
     }
 }

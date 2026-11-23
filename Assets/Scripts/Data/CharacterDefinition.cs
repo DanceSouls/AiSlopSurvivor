@@ -12,12 +12,20 @@ namespace Slopocalypse
         [TextArea] public string bonusText;
         [TextArea] public string malusText;
         public Color color = Color.white;
-        public bool unlocked;
+
+        [Header("Unlock (GDD 14)")]
+        public UnlockCondition unlockCondition;
+        public int unlockValue;
 
         [Header("Start")]
         public WeaponDefinition startingWeapon;
-        [Tooltip("Shown on the selection card (the weapon asset may not exist yet).")]
-        public string startingWeaponName;
+        public List<ItemDefinition> startingItems = new List<ItemDefinition>();
         public List<StatModifier> statModifiers = new List<StatModifier>();
+
+        [Header("Rules")]
+        public bool tokensForbidden;
+        public int freeRerollsPerShop;
+
+        public string StartingWeaponName => startingWeapon != null ? startingWeapon.displayName : "-";
     }
 }

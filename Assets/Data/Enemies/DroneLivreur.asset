@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09c497df64a613366874403fcc4a0223, type: 3}
+  m_Name: DroneLivreur
+  m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.EnemyDefinition
+  id: drone_livreur
+  displayName: Drone Livreur
+  description: "Survole l'ar\xE8ne et largue des colis (caisses ou bombes)."
+  prefab: {fileID: 3770034488616699407, guid: e87c48bd198d921d68adb146fa3dfe3a, type: 3}
+  tags: 9
+  isBoss: 0
+  maxHp: 15
+  damage: 1
+  speed: 250
+  knockbackResistance: 0
+  contactDamage: 0
+  slowOnHit: 0
+  slowDuration: 1
+  coinDrop: 2
+  coinDropChance: 1
+  firstWave: 9
+  spawnWeight: 1.5
+  groupMin: 1
+  groupMax: 1
+  canBeElite: 0

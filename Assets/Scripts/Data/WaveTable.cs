@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace Slopocalypse
 {
-    /// <summary>Wave pacing (GDD 3.2). Waves past the list continue in "infinite" mode.</summary>
+    /// <summary>Wave pacing (GDD 3.2) and bosses (GDD 9.3). Waves past the list continue in infinite mode.</summary>
     [CreateAssetMenu(menuName = "Slopocalypse/Wave Table", fileName = "WaveTable")]
     public class WaveTable : ScriptableObject
     {
@@ -21,11 +21,26 @@ namespace Slopocalypse
         public List<WaveSettings> waves = new List<WaveSettings>();
         public EnemyDefinition[] enemies;
 
+        [Header("Bosses (every 10 waves, cycling)")]
+        public EnemyDefinition[] bosses;
+        public int bossEvery = 10;
+        [Tooltip("Normal spawns are slower during boss waves.")]
+        public float bossWaveIntervalMultiplier = 2f;
+
         [Header("Infinite mode")]
         public float infiniteDuration = 60f;
         [Range(0.5f, 1f)] public float intervalDecayPerWave = 0.97f;
-        public float minSpawnInterval = 0.4f;
-        public int extraMaxAlivePerWave = 5;
+        public float minSpawnInterval = 0.35f;
+        public int extraMaxAlivePerWave = 3;
+
+        public bool IsBossWave(int wave) => bossEvery > 0 && wave % bossEvery == 0 && bosses != null && bosses.Length > 0;
+
+        public EnemyDefinition GetBoss(int wave)
+        {
+            if (!IsBossWave(wave)) return null;
+            int index = (wave / bossEvery - 1) % bosses.Length;
+            return bosses[index];
+        }
 
         public WaveSettings GetWave(int wave)
         {

@@ -16,10 +16,12 @@ MonoBehaviour:
   displayName: "La Fermi\xE8re"
   bonusText: "Gain de sous, r\xE9g\xE9n\xE9ration, d\xE9marre avec un Potager"
   malusText: "\u221210 % d\xE9g\xE2ts"
-  color: {r: 0.4, g: 0.8, b: 0.3, a: 1}
-  unlocked: 0
-  startingWeapon: {fileID: 0}
-  startingWeaponName: Fourche du Villageois
+  color: {r: 0.4, g: 0.8, b: 0.3019608, a: 1}
+  unlockCondition: 1
+  unlockValue: 5
+  startingWeapon: {fileID: 11400000, guid: dc83d94d57c4c7c5ab862d5458415388, type: 2}
+  startingItems:
+  - {fileID: 11400000, guid: 34f69b169875b852ab8cb440e524ab57, type: 2}
   statModifiers:
   - stat: 13
     value: 20
@@ -27,3 +29,5 @@ MonoBehaviour:
     value: 2
   - stat: 3
     value: -10
+  tokensForbidden: 0
+  freeRerollsPerShop: 0

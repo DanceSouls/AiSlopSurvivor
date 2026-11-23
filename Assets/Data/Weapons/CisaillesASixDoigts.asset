@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 10d9d9d59d648aabab69d76fb2fbc030, type: 3}
+  m_Name: CisaillesASixDoigts
+  m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.WeaponDefinition
+  id: cisailles
+  displayName: "Cisailles \xE0 Six Doigts"
+  description: "Coupe les \xAB mains en trop \xBB."
+  type: 0
+  attack: 1
+  rarity: 1
+  basePrice: 14
+  inShop: 1
+  tags: []
+  color: {r: 0.7490196, g: 0.76862746, b: 0.8, a: 1}
+  damage: 16
+  cooldown: 0.6
+  range: 140
+  projectileCount: 1
+  pierce: 0
+  critChance: 3
+  critMultiplier: 2
+  spread: 4
+  knockback: 2
+  projectileSpeed: 1500
+  meleeArc: 80
+  meleeWidth: 0.7
+  bounces: 0
+  explosionRadius: 0
+  areaRadius: 1.5
+  areaDuration: 0
+  slowPercent: 0
+  slowDuration: 0
+  stunDuration: 0
+  burnDps: 0
+  burnDuration: 0
+  bonusVsTag: 256
+  bonusVsTagMultiplier: 1.5
+  passive: 0
+  passiveText: "+50 % d\xE9g\xE2ts contre les Mains \xE0 Six Doigts."
+  prefab: {fileID: 8244956254679734548, guid: 028cb97b546d6331e86969abb34775f6, type: 3}
+  projectilePrefab: {fileID: 0}
+  lobPrefab: {fileID: 0}
+  areaPrefab: {fileID: 0}

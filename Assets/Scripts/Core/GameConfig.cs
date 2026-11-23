@@ -15,7 +15,7 @@ namespace Slopocalypse
         [Tooltip("Half size of the playable area (X, Z) in meters.")]
         public Vector2 arenaHalfSize = new Vector2(20f, 20f);
         [Tooltip("Height at which projectiles fly.")]
-        public float projectileHeight = 0.6f;
+        public float projectileHeight = 0.35f;
 
         [Header("Player")]
         [Tooltip("Meters per second at 100 % speed.")]
@@ -36,10 +36,50 @@ namespace Slopocalypse
         public float spawnRingMin = 6f;
         public float spawnRingMax = 14f;
 
+        [Header("Elites & mutations (GDD 9.2)")]
+        public int eliteFirstWave = 6;
+        public float eliteBaseChance = 0.03f;
+        public float eliteChancePerWave = 0.004f;
+        public float eliteHpMultiplier = 3f;
+        public float eliteScale = 1.4f;
+        public int mutationFirstWave = 11;
+        public float mutationBaseChance = 0.05f;
+        public float mutationChancePerWave = 0.01f;
+
+        [Header("Difficulty (Température, GDD 14)")]
+        public float temperatureStatPerLevel = 0.1f;
+        public float temperatureSpawnPerLevel = 0.06f;
+
+        [Header("Economy & drops")]
+        public float coinDropPerWave = 0.05f;
+        public float crateBaseChance = 0.01f;
+        public float tokenPickupChance = 0.02f;
+        public int tokenPickupValue = 10;
+        public float tokensPerKill = 1f;
+
+        [Header("Catalog")]
+        public ShopCatalog catalog;
+
         [Header("Shared prefabs")]
-        public Coin coinPrefab;
+        public Pickup coinPrefab;
+        public Pickup cratePrefab;
+        public Pickup tokenPickupPrefab;
         public DamagePopup damagePopupPrefab;
         public SpawnMarker spawnMarkerPrefab;
+        public Explosion explosionPrefab;
+        public Explosion hostileExplosionPrefab;
+        public BombMarker bombMarkerPrefab;
+        public SlashVisual slashPrefab;
+        public SimpleProjectile structureBulletPrefab;
+        public EnemyProjectile enemyBulletPrefab;
+
+        [Header("Structures & companions")]
+        public Structure captchaMinePrefab;
+        public Structure bearTrapPrefab;
+        public Structure sandbagWallPrefab;
+        public Structure turretPrefab;
+        public Companion rebelDronePrefab;
+        public Companion alleyCatPrefab;
 
         public float ToMeters(float gameUnits) => gameUnits * unitScale;
 
@@ -53,6 +93,18 @@ namespace Slopocalypse
         public bool IsOutsideArena(Vector3 p, float margin)
         {
             return Mathf.Abs(p.x) > arenaHalfSize.x + margin || Mathf.Abs(p.z) > arenaHalfSize.y + margin;
+        }
+
+        public Structure GetStructurePrefab(StructureKind kind)
+        {
+            switch (kind)
+            {
+                case StructureKind.CaptchaMine: return captchaMinePrefab;
+                case StructureKind.BearTrap: return bearTrapPrefab;
+                case StructureKind.SandbagWall: return sandbagWallPrefab;
+                case StructureKind.Turret: return turretPrefab;
+                default: return null;
+            }
         }
     }
 }

@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 10d9d9d59d648aabab69d76fb2fbc030, type: 3}
+  m_Name: AspirateurADonnees
+  m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.WeaponDefinition
+  id: aspirateur
+  displayName: "Aspirateur \xE0 Donn\xE9es"
+  description: Attire les ennemis et les sous.
+  type: 2
+  attack: 3
+  rarity: 1
+  basePrice: 14
+  inShop: 1
+  tags: []
+  color: {r: 0.5019608, g: 0.2509804, b: 0.7490196, a: 1}
+  damage: 4
+  cooldown: 0.4
+  range: 300
+  projectileCount: 1
+  pierce: 0
+  critChance: 0
+  critMultiplier: 2
+  spread: 4
+  knockback: 0
+  projectileSpeed: 1500
+  meleeArc: 100
+  meleeWidth: 0.7
+  bounces: 0
+  explosionRadius: 0
+  areaRadius: 1.5
+  areaDuration: 0
+  slowPercent: 0
+  slowDuration: 0
+  stunDuration: 0
+  burnDps: 0
+  burnDuration: 0
+  bonusVsTag: 0
+  bonusVsTagMultiplier: 1
+  passive: 9
+  passiveText: "d\xE9g\xE2ts continus tripl\xE9s au centre."
+  prefab: {fileID: 3187895985788212107, guid: 148cc7196d58210d3ada9e50e86b63ec, type: 3}
+  projectilePrefab: {fileID: 0}
+  lobPrefab: {fileID: 0}
+  areaPrefab: {fileID: 0}

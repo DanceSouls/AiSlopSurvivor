@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 025ac528a0b808833bd1c795f511c5fd, type: 3}
   m_Name: GameConfig
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.GameConfig
-  generatedVersion: 2
+  generatedVersion: 3
   unitScale: 0.02
   arenaHalfSize: {x: 20, y: 20}
-  projectileHeight: 0.6
+  projectileHeight: 0.35
   playerBaseSpeed: 5.5
   playerInvulnerability: 0.5
   basePickupRange: 150
@@ -27,6 +27,36 @@ MonoBehaviour:
   minSpawnDistanceFromPlayer: 4
   spawnRingMin: 6
   spawnRingMax: 14
-  coinPrefab: {fileID: 3755518800809122616, guid: 794dcd211416d63638f0e21c11d7fe98, type: 3}
+  eliteFirstWave: 6
+  eliteBaseChance: 0.03
+  eliteChancePerWave: 0.004
+  eliteHpMultiplier: 3
+  eliteScale: 1.4
+  mutationFirstWave: 11
+  mutationBaseChance: 0.05
+  mutationChancePerWave: 0.01
+  temperatureStatPerLevel: 0.1
+  temperatureSpawnPerLevel: 0.06
+  coinDropPerWave: 0.05
+  crateBaseChance: 0.01
+  tokenPickupChance: 0.02
+  tokenPickupValue: 10
+  tokensPerKill: 1
+  catalog: {fileID: 11400000, guid: 28edf9ea54df89eb5836fbcc1b19102d, type: 2}
+  coinPrefab: {fileID: 9024586903294536136, guid: 794dcd211416d63638f0e21c11d7fe98, type: 3}
+  cratePrefab: {fileID: 6183174966676966642, guid: e06c9ad95274dc2178aace8fc6dbef98, type: 3}
+  tokenPickupPrefab: {fileID: 8335199490007381519, guid: 6b350d7cbee006807ac98393c873f82c, type: 3}
   damagePopupPrefab: {fileID: 2642941413145618234, guid: 4da213c4783b2b6d5ab6beadc8b82873, type: 3}
   spawnMarkerPrefab: {fileID: 9117127469518092180, guid: c169a344211de4dfd845ff66a36e03cd, type: 3}
+  explosionPrefab: {fileID: 848294621123616488, guid: 92d48bdfd09595be8bcea1c9cd130064, type: 3}
+  hostileExplosionPrefab: {fileID: 5409990299411084529, guid: 89e084c8f1839223bbb4a827e9ac7a53, type: 3}
+  bombMarkerPrefab: {fileID: 278904298410560105, guid: 7e98ba54f2136c7159cb01009ba229ce, type: 3}
+  slashPrefab: {fileID: 6427091358224180468, guid: c59eabb66a6f1e8b0a5fef5bccd7e3ab, type: 3}
+  structureBulletPrefab: {fileID: 6541982989111997722, guid: 9e88002bb4010f42584ffd2bb1528a44, type: 3}
+  enemyBulletPrefab: {fileID: 698529742896921583, guid: 0317b51be9cadf4a59cecb296347b1b2, type: 3}
+  captchaMinePrefab: {fileID: 970593294995063026, guid: db472f9261c400b14b122d062bf1d03c, type: 3}
+  bearTrapPrefab: {fileID: 6824769773702284995, guid: d4112ba7f404b69549317df4451125f7, type: 3}
+  sandbagWallPrefab: {fileID: 8804694502783263885, guid: 2251b13367e96a1c4a68d2753e8dc803, type: 3}
+  turretPrefab: {fileID: 7808205095052041420, guid: fb047a8f575e7b0ff86d25deca426dba, type: 3}
+  rebelDronePrefab: {fileID: 3788922644652539321, guid: 58c92a02d0b22f2f1863c0d387cda7db, type: 3}
+  alleyCatPrefab: {fileID: 8094274256638883559, guid: 7f9de05a90666bd25b3e0841c54fcf52, type: 3}

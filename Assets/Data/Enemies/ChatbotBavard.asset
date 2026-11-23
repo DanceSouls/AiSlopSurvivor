@@ -12,16 +12,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09c497df64a613366874403fcc4a0223, type: 3}
   m_Name: ChatbotBavard
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.EnemyDefinition
+  id: chatbot
   displayName: Chatbot Bavard
   description: "Tire des bulles de texte (\xAB Bien s\xFBr ! \xBB) en gardant ses distances."
   prefab: {fileID: 3264748235778752812, guid: c910f5c7b369e4c8ab65e95c1bcf7a64, type: 3}
+  tags: 1
+  isBoss: 0
   maxHp: 14
   damage: 1
   speed: 125
-  knockbackResistance: 0.3
+  knockbackResistance: 0
+  contactDamage: 1
   slowOnHit: 0
   slowDuration: 1
   coinDrop: 2
   coinDropChance: 1
   firstWave: 3
-  spawnWeight: 3
+  spawnWeight: 4
+  groupMin: 0
+  groupMax: 0
+  canBeElite: 1

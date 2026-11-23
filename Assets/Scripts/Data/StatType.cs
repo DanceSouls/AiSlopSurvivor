@@ -25,6 +25,15 @@ namespace Slopocalypse
         Knockback,
         PickupRange,
         TokenCapacity,
+        Pierce,
+        MaxHpPercent,
+        MeleeDamage,
+        RangedDamage,
+        ElementalDamage,
+        ShopDiscount,
+        SlopResistance,
+        HealingEfficiency,
+        TokenGain,
     }
 
     /// <summary>A flat additive change to one stat (items, characters, Token residues...).</summary>
@@ -45,6 +54,30 @@ namespace Slopocalypse
     {
         public static readonly int Count = Enum.GetValues(typeof(StatType)).Length;
 
+        /// <summary>Order used by stat panels.</summary>
+        public static readonly StatType[] DisplayOrder =
+        {
+            StatType.MaxHp, StatType.HpRegen, StatType.LifeSteal, StatType.Armor, StatType.Dodge, StatType.Speed,
+            StatType.Damage, StatType.MeleeDamage, StatType.RangedDamage, StatType.ElementalDamage,
+            StatType.AttackSpeed, StatType.CritChance, StatType.CritDamage, StatType.Range,
+            StatType.ProjectileCount, StatType.Pierce, StatType.ProjectileSize, StatType.Knockback,
+            StatType.Engineering, StatType.Luck, StatType.MoneyGain, StatType.PickupRange, StatType.ShopDiscount,
+            StatType.TokenCapacity, StatType.TokenGain, StatType.SlopResistance, StatType.HealingEfficiency,
+        };
+
+        /// <summary>Text like "+8 % Dégâts" for an item modifier.</summary>
+        public static string FormatModifier(StatModifier m)
+        {
+            string sign = m.value >= 0f ? "+" : "−";
+            float abs = Mathf.Abs(m.value);
+            string num = abs % 1f == 0f ? abs.ToString("0") : abs.ToString("0.#");
+            string color = IsGood(m.stat, m.value) ? "#7CFC8A" : "#FF7070";
+            return "<color=" + color + ">" + sign + num + (IsPercent(m.stat) ? " %" : "") + " " + Label(m.stat) + "</color>";
+        }
+
+        /// <summary>True if this change helps the player.</summary>
+        public static bool IsGood(StatType type, float delta) => delta >= 0f;
+
         /// <summary>Starting values (GDD 4.1). Percent stats start at 100.</summary>
         public static float BaseValue(StatType type)
         {
@@ -57,6 +90,9 @@ namespace Slopocalypse
                 case StatType.ProjectileSize:
                 case StatType.PickupRange:
                 case StatType.TokenCapacity:
+                case StatType.MaxHpPercent:
+                case StatType.HealingEfficiency:
+                case StatType.TokenGain:
                     return 100f;
                 default: return 0f;
             }
@@ -78,6 +114,12 @@ namespace Slopocalypse
                 case StatType.ProjectileSize: return Mathf.Max(10f, value);
                 case StatType.PickupRange: return Mathf.Max(0f, value);
                 case StatType.TokenCapacity: return Mathf.Max(0f, value);
+                case StatType.Pierce: return Mathf.Max(0f, value);
+                case StatType.MaxHpPercent: return Mathf.Max(10f, value);
+                case StatType.ShopDiscount: return Mathf.Clamp(value, -100f, 80f);
+                case StatType.SlopResistance: return Mathf.Clamp(value, 0f, 90f);
+                case StatType.HealingEfficiency: return Mathf.Max(0f, value);
+                case StatType.TokenGain: return Mathf.Max(0f, value);
                 default: return value;
             }
         }
@@ -105,6 +147,15 @@ namespace Slopocalypse
                 case StatType.Knockback: return "Recul";
                 case StatType.PickupRange: return "Portée de ramassage";
                 case StatType.TokenCapacity: return "Capacité de Tokens";
+                case StatType.Pierce: return "Transpercement";
+                case StatType.MaxHpPercent: return "PV max (%)";
+                case StatType.MeleeDamage: return "Dégâts de mêlée";
+                case StatType.RangedDamage: return "Dégâts à distance";
+                case StatType.ElementalDamage: return "Dégâts élémentaires";
+                case StatType.ShopDiscount: return "Remise boutique";
+                case StatType.SlopResistance: return "Résistance au Slop";
+                case StatType.HealingEfficiency: return "Efficacité des soins";
+                case StatType.TokenGain: return "Gain de Tokens";
                 default: return type.ToString();
             }
         }
@@ -123,6 +174,14 @@ namespace Slopocalypse
                 case StatType.MoneyGain:
                 case StatType.ProjectileSize:
                 case StatType.PickupRange:
+                case StatType.MaxHpPercent:
+                case StatType.MeleeDamage:
+                case StatType.RangedDamage:
+                case StatType.ElementalDamage:
+                case StatType.ShopDiscount:
+                case StatType.SlopResistance:
+                case StatType.HealingEfficiency:
+                case StatType.TokenGain:
                     return true;
                 default: return false;
             }

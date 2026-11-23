@@ -67,7 +67,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: b8a42fc341836fcb78ffd2a9a409fac6, type: 2}
+  - {fileID: 2100000, guid: c8650c4e9679c8c42b6a93a18346664a, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -104,3 +104,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.EnemyProjectile
   radius: 0.2
+  isText: 1

@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Slopocalypse
 {
-    /// <summary>HP, dodge, armor, regeneration and life steal (GDD 4.1 / 15).</summary>
+    /// <summary>HP, dodge, armor, regeneration and life steal (GDD 4.1 / 15), with item hooks.</summary>
     [RequireComponent(typeof(PlayerStats))]
     public class PlayerHealth : MonoBehaviour
     {
@@ -18,6 +18,7 @@ namespace Slopocalypse
         public event Action Died;
 
         PlayerStats stats;
+        ItemEffects effects;
         float invulnTimer;
         float regenTimer;
         float lifestealAccumulator;
@@ -28,6 +29,7 @@ namespace Slopocalypse
         void Awake()
         {
             stats = GetComponent<PlayerStats>();
+            effects = GetComponent<ItemEffects>();
             stats.Changed += OnStatsChanged;
             if (hitFlash == null) hitFlash = GetComponent<HitFlash>();
         }
@@ -49,7 +51,7 @@ namespace Slopocalypse
         {
             int max = Max;
             if (max > lastMax) Current += max - lastMax; // gaining max HP also heals that amount
-            Current = Mathf.Min(Current, max);
+            Current = Mathf.Clamp(Current, IsDead ? 0 : 1, max);
             lastMax = max;
             Changed?.Invoke();
         }
@@ -60,7 +62,6 @@ namespace Slopocalypse
             float dt = Time.deltaTime;
             if (invulnTimer > 0f) invulnTimer -= dt;
 
-            // Regeneration
             float interval = stats.RegenInterval;
             if (!float.IsInfinity(interval) && Current < Max)
             {
@@ -73,7 +74,6 @@ namespace Slopocalypse
             }
             else regenTimer = 0f;
 
-            // Life steal cap window
             lifestealWindow += dt;
             if (lifestealWindow >= 1f)
             {
@@ -82,10 +82,14 @@ namespace Slopocalypse
             }
         }
 
+        public void SetInvulnerable(float seconds) => invulnTimer = Mathf.Max(invulnTimer, seconds);
+
         /// <summary>Applies an enemy hit. Returns true if damage was dealt.</summary>
-        public bool TakeHit(int rawDamage)
+        public bool TakeHit(int rawDamage, HitSource source = HitSource.Contact)
         {
             if (IsDead || invulnTimer > 0f || rawDamage <= 0) return false;
+
+            if (effects != null && effects.TryBlockHit(source, ref rawDamage)) return false;
 
             if (stats.RollDodge())
             {
@@ -102,6 +106,11 @@ namespace Slopocalypse
 
             if (Current <= 0)
             {
+                if (effects != null && effects.TryPreventDeath())
+                {
+                    Changed?.Invoke();
+                    return true;
+                }
                 Current = 0;
                 IsDead = true;
                 Changed?.Invoke();
@@ -109,13 +118,24 @@ namespace Slopocalypse
                 return true;
             }
             Changed?.Invoke();
+            if (effects != null) effects.AfterHit();
             return true;
+        }
+
+        /// <summary>Sets HP directly (revives).</summary>
+        public void SetHp(int hp)
+        {
+            Current = Mathf.Clamp(hp, 1, Max);
+            IsDead = false;
+            Changed?.Invoke();
         }
 
         public void Heal(int amount, bool showPopup = true)
         {
             if (IsDead || amount <= 0 || Current >= Max) return;
-            int healed = Mathf.Min(amount, Max - Current);
+            int scaled = Mathf.Max(1, Mathf.RoundToInt(amount * stats.HealingMultiplier));
+            if (stats.HealingMultiplier <= 0f) return;
+            int healed = Mathf.Min(scaled, Max - Current);
             Current += healed;
             if (showPopup) DamagePopup.Spawn(transform.position, "+" + healed, DamagePopup.HealColor);
             Changed?.Invoke();

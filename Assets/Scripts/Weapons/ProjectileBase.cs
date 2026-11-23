@@ -21,6 +21,7 @@ namespace Slopocalypse
         protected float speed;
         protected float remainingDistance;
         protected float sizeMultiplier = 1f;
+        protected int bouncesLeft;
         Vector3 baseScale;
         bool scaleCached;
 
@@ -31,6 +32,8 @@ namespace Slopocalypse
 
         /// <summary>Return true to keep flying (pierce / ignored collider), false to stop.</summary>
         protected abstract bool OnHit(Collider other);
+
+        protected virtual void OnBounce() { }
 
         void CacheScale()
         {
@@ -45,6 +48,7 @@ namespace Slopocalypse
             direction = dir.normalized;
             speed = speedMeters;
             remainingDistance = rangeMeters;
+            bouncesLeft = 0;
             sizeMultiplier = Mathf.Max(0.1f, size);
             transform.SetPositionAndRotation(position, Quaternion.LookRotation(direction));
             transform.localScale = baseScale * sizeMultiplier;
@@ -72,9 +76,19 @@ namespace Slopocalypse
                 }
             }
 
-            transform.position = end;
             remainingDistance -= step;
             GameConfig cfg = GameManager.Instance.config;
+            if (bouncesLeft > 0 && cfg.IsOutsideArena(end, 0f))
+            {
+                // Bounce on the arena edge (Disquettes de Combat).
+                if (Mathf.Abs(end.x) > cfg.arenaHalfSize.x) direction.x = -direction.x;
+                if (Mathf.Abs(end.z) > cfg.arenaHalfSize.y) direction.z = -direction.z;
+                end = cfg.ClampToArena(end, 0.05f);
+                bouncesLeft--;
+                OnBounce();
+                transform.rotation = Quaternion.LookRotation(direction);
+            }
+            transform.position = end;
             if (remainingDistance <= 0f || cfg.IsOutsideArena(end, 1f)) Despawn();
         }
 

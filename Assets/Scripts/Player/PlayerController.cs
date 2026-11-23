@@ -5,7 +5,8 @@ namespace Slopocalypse
 {
     /// <summary>Free movement on the XZ plane (GDD 12.1). Keys are physical: WASD = ZQSD on AZERTY.</summary>
     [RequireComponent(typeof(Rigidbody), typeof(PlayerStats), typeof(PlayerHealth))]
-    [RequireComponent(typeof(PlayerWallet), typeof(WeaponHolder))]
+    [RequireComponent(typeof(PlayerWallet), typeof(WeaponHolder), typeof(PlayerInventory))]
+    [RequireComponent(typeof(ItemEffects), typeof(TokenSystem))]
     public class PlayerController : MonoBehaviour
     {
         [Tooltip("Body radius in meters (contact with enemies).")]
@@ -15,7 +16,11 @@ namespace Slopocalypse
         public PlayerHealth Health { get; private set; }
         public PlayerWallet Wallet { get; private set; }
         public WeaponHolder Weapons { get; private set; }
+        public PlayerInventory Inventory { get; private set; }
+        public ItemEffects Effects { get; private set; }
+        public TokenSystem Tokens { get; private set; }
         public Vector3 Position => transform.position;
+        public Vector3 Velocity => body != null ? body.linearVelocity : Vector3.zero;
 
         Rigidbody body;
         InputAction moveAction;
@@ -30,6 +35,9 @@ namespace Slopocalypse
             Health = GetComponent<PlayerHealth>();
             Wallet = GetComponent<PlayerWallet>();
             Weapons = GetComponent<WeaponHolder>();
+            Inventory = GetComponent<PlayerInventory>();
+            Effects = GetComponent<ItemEffects>();
+            Tokens = GetComponent<TokenSystem>();
 
             moveAction = new InputAction("Move", InputActionType.Value, expectedControlType: "Vector2");
             moveAction.AddCompositeBinding("2DVector")

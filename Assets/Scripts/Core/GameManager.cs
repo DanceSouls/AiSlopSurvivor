@@ -1,12 +1,13 @@
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 
 namespace Slopocalypse
 {
-    public enum GameState { Playing, WaveEnd, Paused, GameOver }
+    public enum GameState { Playing, Shop, Paused, GameOver }
 
-    /// <summary>Run loop (GDD 3.1): wave → (shop, later) → next wave → death.</summary>
+    /// <summary>Run loop (GDD 3.1): wave → shop → next wave → … → death.</summary>
     public class GameManager : MonoBehaviour
     {
         public static GameManager Instance { get; private set; }
@@ -19,26 +20,37 @@ namespace Slopocalypse
         public CharacterDefinition defaultCharacter;
         public PlayerController playerPrefab;
 
-        [Header("Scene")]
+        [Header("Systems")]
         public Transform playerSpawn;
         public WaveSpawner spawner;
+        public ShopSystem shop;
+        public StructureManager structures;
 
         [Header("UI")]
-        public WaveEndPanel waveEndPanel;
+        public ShopPanel shopPanel;
         public GameOverPanel gameOverPanel;
         public PausePanel pausePanel;
+        public StatsOverlay statsOverlay;
         public string mainMenuScene = "MainMenu";
 
         public GameState State { get; private set; }
         public PlayerController Player { get; private set; }
         public CharacterDefinition Character { get; private set; }
+        public SlopLevel Slop { get; } = new SlopLevel();
+        public int Temperature { get; private set; }
         public int Wave { get; private set; }
         public int Kills { get; private set; }
         public float WaveTimeLeft { get; private set; }
         public float WaveDuration { get; private set; }
         public float SurvivalTime { get; private set; }
+        public bool IsBossWave { get; private set; }
+        public Enemy CurrentBoss { get; private set; }
 
+        ArenaTheme arenaTheme;
+        bool bossDefeated;
+        int killsToFlush, scraperKillsToFlush, promptsToFlush;
         InputAction pauseAction;
+        InputAction statsAction;
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void ResetStatics() => Instance = null;
@@ -50,27 +62,45 @@ namespace Slopocalypse
             Layers.ApplyCollisionRules();
             EnemyRegistry.Clear();
             if (spawner == null) spawner = GetComponent<WaveSpawner>();
+            if (shop == null) shop = GetComponent<ShopSystem>();
+            if (structures == null) structures = GetComponent<StructureManager>();
 
             pauseAction = new InputAction("Pause", InputActionType.Button, "<Keyboard>/escape");
             pauseAction.AddBinding("<Gamepad>/start");
+            statsAction = new InputAction("Stats", InputActionType.Button, "<Keyboard>/tab");
+            statsAction.AddBinding("<Gamepad>/leftTrigger");
         }
 
-        void OnEnable() => pauseAction?.Enable();
-        void OnDisable() => pauseAction?.Disable();
+        void OnEnable()
+        {
+            pauseAction?.Enable();
+            statsAction?.Enable();
+        }
+
+        void OnDisable()
+        {
+            pauseAction?.Disable();
+            statsAction?.Disable();
+        }
 
         void OnDestroy()
         {
             pauseAction?.Dispose();
+            statsAction?.Dispose();
             if (Instance == this) Instance = null;
             Time.timeScale = 1f;
         }
 
         void Start()
         {
-            if (waveEndPanel) waveEndPanel.Hide();
+            if (shopPanel) shopPanel.Hide();
             if (gameOverPanel) gameOverPanel.Hide();
             if (pausePanel) pausePanel.Hide();
+            if (statsOverlay) statsOverlay.Hide();
 
+            Temperature = GameSession.Temperature;
+            Slop.residueRatio = 0.4f;
+            arenaTheme = FindAnyObjectByType<ArenaTheme>();
             Character = GameSession.SelectedCharacter != null ? GameSession.SelectedCharacter : defaultCharacter;
             SpawnPlayer();
             StartWave(1);
@@ -85,7 +115,10 @@ namespace Slopocalypse
             if (Character != null)
             {
                 Player.Stats.AddModifiers(Character.statModifiers);
-                if (Character.startingWeapon != null) Player.Weapons.Add(Character.startingWeapon);
+                Player.Tokens.Forbidden = Character.tokensForbidden;
+                if (Character.startingWeapon != null) Player.Weapons.Add(Character.startingWeapon, 0);
+                foreach (ItemDefinition item in Character.startingItems)
+                    if (item != null) Player.Inventory.AddItem(item, 0);
             }
             Player.Health.ResetToFull();
             Player.Health.Died += OnPlayerDied;
@@ -94,38 +127,84 @@ namespace Slopocalypse
         void Update()
         {
             if (pauseAction.WasPressedThisFrame()) TogglePause();
-            if (State != GameState.Playing) return;
 
+            if (statsOverlay != null)
+            {
+                bool show = State == GameState.Playing && statsAction.IsPressed();
+                if (show && !statsOverlay.gameObject.activeSelf) statsOverlay.Show(Player.Stats);
+                else if (!show && statsOverlay.gameObject.activeSelf) statsOverlay.Hide();
+            }
+
+            if (State != GameState.Playing) return;
             SurvivalTime += Time.deltaTime;
-            WaveTimeLeft -= Time.deltaTime;
-            if (WaveTimeLeft <= 0f) EndWave();
+
+            if (IsBossWave)
+            {
+                if (bossDefeated) EndWave();
+            }
+            else
+            {
+                WaveTimeLeft -= Time.deltaTime;
+                if (WaveTimeLeft <= 0f) EndWave();
+            }
         }
 
         public void StartWave(int wave)
         {
             Wave = wave;
             WaveTable.WaveSettings settings = waveTable.GetWave(wave);
+            IsBossWave = waveTable.IsBossWave(wave);
+            bossDefeated = false;
+            CurrentBoss = null;
             WaveDuration = WaveTimeLeft = settings.duration;
-            if (waveEndPanel) waveEndPanel.Hide();
+
+            if (arenaTheme != null) arenaTheme.ApplyZone((wave - 1) / 10);
+            if (shopPanel) shopPanel.Hide();
             SetState(GameState.Playing);
-            spawner.BeginWave(wave, settings, config);
+
+            Player.Effects.OnWaveStart();
+            if (structures) structures.OnWaveStart(Player);
+            EnemyDefinition boss = IsBossWave ? waveTable.GetBoss(wave) : null;
+            spawner.BeginWave(wave, settings, config, boss);
+
+            if (boss != null) ToastUI.Show("BOSS : " + boss.displayName, new Color(1f, 0.35f, 0.45f));
+            else ToastUI.Show("Vague " + wave, Color.white);
         }
 
-        /// <summary>End of countdown (GDD 3.1): remaining enemies vanish, coins are collected.</summary>
+        public void RegisterBoss(Enemy boss) => CurrentBoss = boss;
+
+        /// <summary>End of countdown (GDD 3.1): remaining enemies vanish, coins are collected, shop opens.</summary>
         void EndWave()
         {
             WaveTimeLeft = 0f;
             spawner.StopWave();
             EnemyRegistry.DespawnAll();
+            ClearWaveObjects();
+            if (structures) structures.Clear();
+            Pickup.CollectAll(Player);
+
+            Player.Tokens.OnWaveEnd();
+            Slop.EndWave();
+            Player.Effects.OnWaveEnd(Wave);
+            FlushProgress(Wave);
+
+            SetState(GameState.Shop);
+            if (shopPanel) shopPanel.Open(Wave);
+            else ContinueToNextWave();
+        }
+
+        public static void ClearWaveObjects()
+        {
             ProjectileBase.DespawnAll();
-            Coin.CollectAll(Player.Wallet);
-            SetState(GameState.WaveEnd);
-            if (waveEndPanel) waveEndPanel.Show(Wave, Player.Wallet.Coins);
+            LobProjectile.DespawnAll();
+            DamageZone.ClearAll();
+            BombMarker.ClearAll();
+            SpawnMarker.CancelAll();
         }
 
         public void ContinueToNextWave()
         {
-            if (State != GameState.WaveEnd) return;
+            if (State != GameState.Shop) return;
             StartWave(Wave + 1);
         }
 
@@ -135,9 +214,54 @@ namespace Slopocalypse
             spawner.StopWave();
             SetState(GameState.GameOver);
             int completed = Wave - 1;
+            FlushProgress(completed);
             bool newRecord = GameSession.SaveRecord(Character, completed);
-            if (gameOverPanel) gameOverPanel.Show(Wave, Kills, SurvivalTime, completed, newRecord);
+            int rank = Progress.AddScore(new Progress.Score
+            {
+                wave = Wave, kills = Kills, time = SurvivalTime,
+                character = Character != null ? Character.displayName : "?", temperature = Temperature,
+            });
+            if (gameOverPanel) gameOverPanel.Show(this, completed, newRecord, rank);
         }
+
+        void FlushProgress(int wavesCompleted)
+        {
+            var lockedBefore = new List<CharacterDefinition>();
+            ShopCatalog catalog = config != null ? config.catalog : null;
+            if (catalog != null && catalog.characters != null)
+                foreach (CharacterDefinition c in catalog.characters)
+                    if (c != null && !Progress.IsUnlocked(c)) lockedBefore.Add(c);
+
+            Progress.Flush(killsToFlush, scraperKillsToFlush, promptsToFlush, wavesCompleted, Player.Tokens.UsedThisRun);
+            killsToFlush = scraperKillsToFlush = promptsToFlush = 0;
+
+            foreach (CharacterDefinition c in lockedBefore)
+                if (Progress.IsUnlocked(c))
+                    ToastUI.Show("Personnage débloqué : " + c.displayName + " !", new Color(1f, 0.85f, 0.2f));
+        }
+
+        public void RegisterKill(Enemy enemy, Weapon weapon)
+        {
+            if (enemy.IsDecoy) return;
+            Kills++;
+            killsToFlush++;
+            if (enemy.Definition != null && enemy.Definition.id == "scraper") scraperKillsToFlush++;
+
+            if (Player != null)
+            {
+                Player.Tokens.OnKill(enemy);
+                Player.Effects.OnKill(enemy);
+            }
+            if (weapon != null) weapon.OnKill(enemy);
+
+            if (enemy.IsBoss && enemy == CurrentBoss)
+            {
+                bossDefeated = true;
+                CurrentBoss = null;
+            }
+        }
+
+        public void RegisterPrompt() => promptsToFlush++;
 
         public void TogglePause()
         {
@@ -153,8 +277,6 @@ namespace Slopocalypse
             }
         }
 
-        public void RegisterKill(Enemy enemy) => Kills++;
-
         public void Retry() => LoadScene(SceneManager.GetActiveScene().name);
         public void BackToMenu() => LoadScene(mainMenuScene);
 
@@ -169,5 +291,8 @@ namespace Slopocalypse
             State = state;
             Time.timeScale = state == GameState.Playing ? 1f : 0f;
         }
+
+        /// <summary>Enemy stat multiplier from the difficulty level.</summary>
+        public float TemperatureMultiplier => 1f + config.temperatureStatPerLevel * Temperature;
     }
 }

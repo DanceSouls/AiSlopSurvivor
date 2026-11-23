@@ -22,8 +22,11 @@ namespace Slopocalypse
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void ResetStatics() => Active.Clear();
 
-        public void Begin(float time, Action done)
+        float sizeMultiplier = 1f;
+
+        public void Begin(float time, Action done, float size = 1f)
         {
+            sizeMultiplier = size;
             duration = time;
             elapsed = 0f;
             onDone = done;
@@ -35,7 +38,7 @@ namespace Slopocalypse
             elapsed += Time.deltaTime;
             float grow = Mathf.Clamp01(elapsed / Mathf.Max(0.01f, duration));
             float pulse = 0.85f + 0.15f * Mathf.Sin(elapsed * pulseSpeed);
-            transform.localScale = new Vector3(baseScale.x * grow * pulse, baseScale.y, baseScale.z * grow * pulse);
+            transform.localScale = new Vector3(baseScale.x * grow * pulse * sizeMultiplier, baseScale.y, baseScale.z * grow * pulse * sizeMultiplier);
 
             if (elapsed >= duration)
             {

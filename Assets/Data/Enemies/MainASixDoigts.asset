@@ -12,16 +12,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09c497df64a613366874403fcc4a0223, type: 3}
   m_Name: MainASixDoigts
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.EnemyDefinition
+  id: six_fingers
   displayName: "Main \xE0 Six Doigts"
   description: Se jette sur le joueur et peut le ralentir en s'agrippant.
   prefab: {fileID: 2518244480707357141, guid: 2bd90dfc1c1add4ea943ea9bd5d397ee, type: 3}
+  tags: 260
+  isBoss: 0
   maxHp: 6
   damage: 2
   speed: 220
   knockbackResistance: 0
+  contactDamage: 1
   slowOnHit: 0.4
   slowDuration: 1
   coinDrop: 1
   coinDropChance: 1
   firstWave: 2
-  spawnWeight: 5
+  spawnWeight: 6
+  groupMin: 0
+  groupMax: 0
+  canBeElite: 1

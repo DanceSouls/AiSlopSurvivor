@@ -102,11 +102,14 @@ GameObject:
   - component: {fileID: 4780517821540870155}
   - component: {fileID: 7775915172828788516}
   - component: {fileID: 5535289267097250723}
-  - component: {fileID: 8745635778432699391}
   - component: {fileID: 3609752115660935103}
   - component: {fileID: 690862706235555654}
   - component: {fileID: 6955365521083307279}
+  - component: {fileID: 9039581657398596988}
+  - component: {fileID: 3741503738830585434}
+  - component: {fileID: 7909381004391485161}
   - component: {fileID: 2736166285234576715}
+  - component: {fileID: 8745635778432699391}
   m_Layer: 8
   m_Name: Player
   m_TagString: Untagged
@@ -192,21 +195,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 57f23f8316a8a53a7b54a1176df31b9d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.PlayerStats
---- !u!114 &8745635778432699391
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5055755566405779239}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 157d7c0807ef8e48bbe34103b401e28a, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.HitFlash
-  renderers:
-  - {fileID: 5570853286035117202}
-  flashColor: {r: 1, g: 0.3, b: 0.3, a: 1}
 --- !u!114 &3609752115660935103
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -246,7 +234,43 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.WeaponHolder
   maxSlots: 6
   orbitRadius: 0.8
-  weaponHeight: 0.6
+  weaponHeight: 0.45
+--- !u!114 &9039581657398596988
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5055755566405779239}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c39f3bd92bb41b6fb22f63eb0feb42f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.PlayerInventory
+--- !u!114 &3741503738830585434
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5055755566405779239}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ea8c27cc7209a14639ff907cdfc02518, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.ItemEffects
+--- !u!114 &7909381004391485161
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5055755566405779239}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f19ac392e76f84606b28461801ca8d07, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.TokenSystem
 --- !u!114 &2736166285234576715
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -260,3 +284,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.PlayerController
   radius: 0.4
+--- !u!114 &8745635778432699391
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5055755566405779239}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 157d7c0807ef8e48bbe34103b401e28a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.HitFlash
+  renderers:
+  - {fileID: 5570853286035117202}
+  flashColor: {r: 1, g: 0.3, b: 0.3, a: 1}

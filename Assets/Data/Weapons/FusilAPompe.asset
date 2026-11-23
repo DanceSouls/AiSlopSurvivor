@@ -16,10 +16,12 @@ MonoBehaviour:
   displayName: "Fusil \xE0 pompe"
   description: "Plusieurs plombs ; tr\xE8s fort de pr\xE8s."
   type: 1
+  attack: 0
   rarity: 0
-  basePrice: 15
-  tags:
-  - "M\xE9canique"
+  basePrice: 14
+  inShop: 1
+  tags: []
+  color: {r: 0.54901963, g: 0.3529412, b: 0.2, a: 1}
   damage: 6
   cooldown: 1.3
   range: 300
@@ -30,5 +32,22 @@ MonoBehaviour:
   spread: 35
   knockback: 3
   projectileSpeed: 1200
-  prefab: {fileID: 8963644930585271352, guid: 5a28c1d9e632e4c4fb9450c3b738c47f, type: 3}
+  meleeArc: 100
+  meleeWidth: 0.7
+  bounces: 0
+  explosionRadius: 0
+  areaRadius: 1.5
+  areaDuration: 0
+  slowPercent: 0
+  slowDuration: 0
+  stunDuration: 0
+  burnDps: 0
+  burnDuration: 0
+  bonusVsTag: 0
+  bonusVsTagMultiplier: 1
+  passive: 0
+  passiveText: 
+  prefab: {fileID: 4547276212552686317, guid: 5a28c1d9e632e4c4fb9450c3b738c47f, type: 3}
   projectilePrefab: {fileID: 6652101900788473743, guid: ea39fac78808bdc6b80a44ac9c2f83b3, type: 3}
+  lobPrefab: {fileID: 0}
+  areaPrefab: {fileID: 0}

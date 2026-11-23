@@ -16,10 +16,13 @@ MonoBehaviour:
   displayName: Pistolet
   description: "Arme de d\xE9part fiable. Un projectile, bonne cadence."
   type: 1
+  attack: 0
   rarity: 0
   basePrice: 10
+  inShop: 1
   tags:
   - "M\xE9canique"
+  color: {r: 0.8509804, g: 0.8509804, b: 0.8784314, a: 1}
   damage: 12
   cooldown: 0.7
   range: 450
@@ -30,5 +33,22 @@ MonoBehaviour:
   spread: 4
   knockback: 2
   projectileSpeed: 1500
-  prefab: {fileID: 9091212224232233763, guid: 74b55f8136d6a73d68183b42ee2bb2ec, type: 3}
+  meleeArc: 100
+  meleeWidth: 0.7
+  bounces: 0
+  explosionRadius: 0
+  areaRadius: 1.5
+  areaDuration: 0
+  slowPercent: 0
+  slowDuration: 0
+  stunDuration: 0
+  burnDps: 0
+  burnDuration: 0
+  bonusVsTag: 0
+  bonusVsTagMultiplier: 1
+  passive: 0
+  passiveText: 
+  prefab: {fileID: 5743307643459829925, guid: 74b55f8136d6a73d68183b42ee2bb2ec, type: 3}
   projectilePrefab: {fileID: 2604393369871717179, guid: 00b626edba5f95197bc6dc122d306f5f, type: 3}
+  lobPrefab: {fileID: 0}
+  areaPrefab: {fileID: 0}

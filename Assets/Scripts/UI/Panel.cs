@@ -10,6 +10,10 @@ namespace Slopocalypse
         public Selectable firstSelected;
 
         bool wired;
+        float shownAt = -10f;
+
+        /// <summary>Ignore button presses right after opening (a held attack/prompt button must not click through).</summary>
+        protected bool JustOpened => Time.unscaledTime - shownAt < 0.6f;
 
         /// <summary>Hook up button listeners once (panels may start inactive).</summary>
         protected abstract void Wire();
@@ -26,6 +30,7 @@ namespace Slopocalypse
         public virtual void Show()
         {
             EnsureWired();
+            shownAt = Time.unscaledTime;
             gameObject.SetActive(true);
             if (firstSelected != null && EventSystem.current != null)
                 EventSystem.current.SetSelectedGameObject(firstSelected.gameObject);

@@ -92,7 +92,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 661e13a6662346d3989bc7adcc792920, type: 2}
+  - {fileID: 2100000, guid: 6eb46e3e756e5825c8b1bd9e3a6e7e0d, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -191,3 +191,4 @@ MonoBehaviour:
   lungeSpeedMultiplier: 3
   lungeCooldown: 2.5
   windupColor: {r: 1, g: 0.2, b: 0.2, a: 1}
+  wobble: 0.25

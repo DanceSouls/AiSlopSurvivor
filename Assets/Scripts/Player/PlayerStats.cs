@@ -23,6 +23,18 @@ namespace Slopocalypse
             return values[(int)type];
         }
 
+        /// <summary>Value the stat would have with extra modifiers (shop preview).</summary>
+        public float GetWithExtra(StatType type, IEnumerable<StatModifier> extra)
+        {
+            float v = StatInfo.BaseValue(type);
+            foreach (StatModifier m in modifiers)
+                if (m.stat == type) v += m.value;
+            if (extra != null)
+                foreach (StatModifier m in extra)
+                    if (m.stat == type) v += m.value;
+            return StatInfo.Clamp(type, v);
+        }
+
         public void AddModifier(StatModifier mod)
         {
             modifiers.Add(mod);
@@ -60,23 +72,27 @@ namespace Slopocalypse
 
         // ---------- Derived values ----------
 
-        public int MaxHpValue => Mathf.RoundToInt(Get(StatType.MaxHp));
+        public int MaxHpValue => Mathf.Max(1, Mathf.RoundToInt(Get(StatType.MaxHp) * Get(StatType.MaxHpPercent) / 100f));
         public float DamageMultiplier => Get(StatType.Damage) / 100f;
         public float AttackSpeedMultiplier => Get(StatType.AttackSpeed) / 100f;
         public float SpeedMultiplier => Get(StatType.Speed) / 100f;
         public float ProjectileSizeMultiplier => Get(StatType.ProjectileSize) / 100f;
         public int BonusProjectiles => Mathf.RoundToInt(Get(StatType.ProjectileCount));
+        public float HealingMultiplier => Mathf.Max(0f, Get(StatType.HealingEfficiency) / 100f);
         public float MoneyMultiplier => Mathf.Max(0f, 1f + Get(StatType.MoneyGain) / 100f);
 
         /// <summary>Final cooldown = weapon cooldown ÷ attack speed (cap: 1 attack / 0.05 s).</summary>
         public float ComputeCooldown(float weaponCooldown) => Mathf.Max(0.05f, weaponCooldown / AttackSpeedMultiplier);
 
         /// <summary>Final damage = weapon damage × global damage % × crit multiplier.</summary>
-        public int ComputeWeaponDamage(float weaponDamage, float weaponCritChance, float weaponCritMultiplier, out bool crit)
+        public int ComputeWeaponDamage(float weaponDamage, float weaponCritChance, float weaponCritMultiplier, WeaponType type, out bool crit)
         {
             float chance = Mathf.Clamp(Get(StatType.CritChance) + weaponCritChance, 0f, 100f);
             crit = UnityEngine.Random.value * 100f < chance;
-            float dmg = weaponDamage * DamageMultiplier;
+            float percent = Get(StatType.Damage);
+            if (type == WeaponType.Melee) percent += Get(StatType.MeleeDamage);
+            else if (type == WeaponType.Ranged) percent += Get(StatType.RangedDamage);
+            float dmg = weaponDamage * Mathf.Max(0.05f, percent / 100f);
             if (crit) dmg *= weaponCritMultiplier + Get(StatType.CritDamage) / 100f;
             return Mathf.Max(1, Mathf.RoundToInt(dmg));
         }

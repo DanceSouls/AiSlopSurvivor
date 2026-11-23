@@ -16,10 +16,11 @@ MonoBehaviour:
   displayName: L'Artiste
   bonusText: "Chance de crit, \xE9vasion"
   malusText: "\u22128 PV max"
-  color: {r: 0.95, g: 0.5, b: 0.75, a: 1}
-  unlocked: 0
-  startingWeapon: {fileID: 0}
-  startingWeaponName: "Couteau \xE0 Palette"
+  color: {r: 0.9490196, g: 0.5019608, b: 0.7490196, a: 1}
+  unlockCondition: 4
+  unlockValue: 500
+  startingWeapon: {fileID: 11400000, guid: 0257e4d6bd311d5a3a7c8a02272cca5b, type: 2}
+  startingItems: []
   statModifiers:
   - stat: 5
     value: 10
@@ -27,3 +28,5 @@ MonoBehaviour:
     value: 5
   - stat: 0
     value: -8
+  tokensForbidden: 0
+  freeRerollsPerShop: 0

@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 10d9d9d59d648aabab69d76fb2fbc030, type: 3}
+  m_Name: LePrompteur
+  m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.WeaponDefinition
+  id: prompteur
+  displayName: Le Prompteur
+  description: 
+  type: 1
+  attack: 0
+  rarity: 3
+  basePrice: 20
+  inShop: 1
+  tags: []
+  color: {r: 1, g: 0.2, b: 0.8, a: 1}
+  damage: 20
+  cooldown: 0.5
+  range: 550
+  projectileCount: 1
+  pierce: 0
+  critChance: 3
+  critMultiplier: 2
+  spread: 3
+  knockback: 2
+  projectileSpeed: 1800
+  meleeArc: 100
+  meleeWidth: 0.7
+  bounces: 0
+  explosionRadius: 0
+  areaRadius: 1.5
+  areaDuration: 0
+  slowPercent: 0
+  slowDuration: 0
+  stunDuration: 0
+  burnDps: 0
+  burnDuration: 0
+  bonusVsTag: 0
+  bonusVsTagMultiplier: 1
+  passive: 16
+  passiveText: "change de mode de tir selon les Tokens d\xE9pens\xE9s (25 : rafale, 50 : explosif, 100 : laser)."
+  prefab: {fileID: 2072413643351391203, guid: f2987ea3b9d588b9a916559744dc82dd, type: 3}
+  projectilePrefab: {fileID: 8430091976965004010, guid: 9724684d5648a9e36883244b3cc77d3b, type: 3}
+  lobPrefab: {fileID: 0}
+  areaPrefab: {fileID: 0}

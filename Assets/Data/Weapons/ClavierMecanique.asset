@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 10d9d9d59d648aabab69d76fb2fbc030, type: 3}
+  m_Name: ClavierMecanique
+  m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.WeaponDefinition
+  id: clavier
+  displayName: "Clavier M\xE9canique"
+  description: "\xC9tourdit bri\xE8vement ; recul fort."
+  type: 0
+  attack: 1
+  rarity: 0
+  basePrice: 12
+  inShop: 1
+  tags: []
+  color: {r: 0.2509804, g: 0.2509804, b: 0.3019608, a: 1}
+  damage: 10
+  cooldown: 0.7
+  range: 130
+  projectileCount: 1
+  pierce: 0
+  critChance: 3
+  critMultiplier: 2
+  spread: 4
+  knockback: 5
+  projectileSpeed: 1500
+  meleeArc: 0
+  meleeWidth: 0.9
+  bounces: 0
+  explosionRadius: 0
+  areaRadius: 1.5
+  areaDuration: 0
+  slowPercent: 0
+  slowDuration: 0
+  stunDuration: 0.4
+  burnDps: 0
+  burnDuration: 0
+  bonusVsTag: 0
+  bonusVsTagMultiplier: 1
+  passive: 0
+  passiveText: 
+  prefab: {fileID: 7660200348751754291, guid: dc72883e4ff2a977d97b722bd6c8c16f, type: 3}
+  projectilePrefab: {fileID: 0}
+  lobPrefab: {fileID: 0}
+  areaPrefab: {fileID: 0}

@@ -16,12 +16,17 @@ MonoBehaviour:
   displayName: Le Luddite
   bonusText: "Armure, d\xE9g\xE2ts de m\xEAl\xE9e ; Tokens interdits"
   malusText: "\u2212Vitesse d'attaque"
-  color: {r: 0.65, g: 0.45, b: 0.3, a: 1}
-  unlocked: 0
-  startingWeapon: {fileID: 0}
-  startingWeaponName: Batte de baseball
+  color: {r: 0.6509804, g: 0.4509804, b: 0.3019608, a: 1}
+  unlockCondition: 3
+  unlockValue: 10
+  startingWeapon: {fileID: 11400000, guid: 352d7f68d6ae36240a915d5b214f8a27, type: 2}
+  startingItems: []
   statModifiers:
   - stat: 9
     value: 3
+  - stat: 21
+    value: 20
   - stat: 4
     value: -10
+  tokensForbidden: 1
+  freeRerollsPerShop: 0

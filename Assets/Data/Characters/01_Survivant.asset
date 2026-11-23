@@ -16,8 +16,11 @@ MonoBehaviour:
   displayName: Le Survivant
   bonusText: "\xC9quilibr\xE9, aucun bonus"
   malusText: Aucun malus
-  color: {r: 0.25, g: 0.55, b: 1, a: 1}
-  unlocked: 1
+  color: {r: 0.2509804, g: 0.54901963, b: 1, a: 1}
+  unlockCondition: 0
+  unlockValue: 0
   startingWeapon: {fileID: 11400000, guid: bb9afc3dc30cdfdb09571969cecc15b5, type: 2}
-  startingWeaponName: Pistolet
+  startingItems: []
   statModifiers: []
+  tokensForbidden: 0
+  freeRerollsPerShop: 0

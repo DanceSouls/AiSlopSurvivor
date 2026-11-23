@@ -1,0 +1,98 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4fe2d90df59f404ad83768d47657506c, type: 3}
+  m_Name: ShopCatalog
+  m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.ShopCatalog
+  weapons:
+  - {fileID: 11400000, guid: bb9afc3dc30cdfdb09571969cecc15b5, type: 2}
+  - {fileID: 11400000, guid: e0908ac5226afcbfca7e845b2e70adf7, type: 2}
+  - {fileID: 11400000, guid: 900078959c114fddaa9b577234583638, type: 2}
+  - {fileID: 11400000, guid: 91d47bcd91dc62b399ba03aaec0208b1, type: 2}
+  - {fileID: 11400000, guid: c48425aabd04e93679c642943c323603, type: 2}
+  - {fileID: 11400000, guid: 1e0e26e9af8c08db0b752e61ea29e5f9, type: 2}
+  - {fileID: 11400000, guid: 3b222bfd8f6ee17c49005fa0635d8ebc, type: 2}
+  - {fileID: 11400000, guid: 37879fcb615784761ba02babcfbea36b, type: 2}
+  - {fileID: 11400000, guid: 352d7f68d6ae36240a915d5b214f8a27, type: 2}
+  - {fileID: 11400000, guid: 9fbc94d7a785421bfa4f523ef7f49e15, type: 2}
+  - {fileID: 11400000, guid: 5574f22b61fcb49b783143d16a7d9b87, type: 2}
+  - {fileID: 11400000, guid: e1a2004a585d9152bac7f01a9e5d6fb8, type: 2}
+  - {fileID: 11400000, guid: dc83d94d57c4c7c5ab862d5458415388, type: 2}
+  - {fileID: 11400000, guid: 0257e4d6bd311d5a3a7c8a02272cca5b, type: 2}
+  - {fileID: 11400000, guid: 350c964467c5e8e42a71eb67999ca85c, type: 2}
+  - {fileID: 11400000, guid: e7ad2e06e41b49bca80f67096f98a4da, type: 2}
+  - {fileID: 11400000, guid: b671c630223c7261bbc844119dea59b2, type: 2}
+  - {fileID: 11400000, guid: 447617324a08f7fcb91a56f86a0b9bae, type: 2}
+  - {fileID: 11400000, guid: ab535e271b6d7931a957ad203106a6f4, type: 2}
+  - {fileID: 11400000, guid: 3721dcc17c5dfe7459ccd8c324b09e30, type: 2}
+  - {fileID: 11400000, guid: ec4c5f3a27a29981f9dccf86348486c4, type: 2}
+  - {fileID: 11400000, guid: ad200da4e3c1c7ae29d9c131777e00b5, type: 2}
+  - {fileID: 11400000, guid: ee91d20382450689bae8b94abd1431ad, type: 2}
+  - {fileID: 11400000, guid: 89ff3d3b83c8a7b409232b84540c958b, type: 2}
+  - {fileID: 11400000, guid: 3c4498940e15b51c09880018df58fa75, type: 2}
+  - {fileID: 11400000, guid: 5d9fccfd8dff1c267b520d15498ca4e3, type: 2}
+  - {fileID: 11400000, guid: 22988018a8a20475ba5bc795f92d5773, type: 2}
+  - {fileID: 11400000, guid: 66c15f8944607c9ca8af156345456d19, type: 2}
+  - {fileID: 11400000, guid: b2992fe311637ee33b8047a2f029434e, type: 2}
+  - {fileID: 11400000, guid: abe7728aa248d9cabb19e742f31703cf, type: 2}
+  - {fileID: 11400000, guid: 85afc2ce58b1dcbe5ae2075a7f2c8674, type: 2}
+  - {fileID: 11400000, guid: 04ed4fc1b39fb5846b99f36292ec3fe5, type: 2}
+  - {fileID: 11400000, guid: 9cd3015f78f408512841dd4bf561d437, type: 2}
+  items:
+  - {fileID: 11400000, guid: 34f69b169875b852ab8cb440e524ab57, type: 2}
+  - {fileID: 11400000, guid: 5d07d8ce1682f5fb7bfaf4b7f5db294e, type: 2}
+  - {fileID: 11400000, guid: 1effabf0e46e4bcf6a932f3feca9c6ed, type: 2}
+  - {fileID: 11400000, guid: 59d2bb0631df8a0d6b441506ec963aa3, type: 2}
+  - {fileID: 11400000, guid: 641eb154bb72d049aa0bdfd78bc33c74, type: 2}
+  - {fileID: 11400000, guid: 36be74a5a77b6993f975cb5b87535dc5, type: 2}
+  - {fileID: 11400000, guid: 4924869250c7e1f1895655a78015f3bd, type: 2}
+  - {fileID: 11400000, guid: 7c09f36c69d365c4c8937950343ff5ad, type: 2}
+  - {fileID: 11400000, guid: dc1984612b7aee54882a4d4a5f7c3af2, type: 2}
+  - {fileID: 11400000, guid: 41c081446b5e4c72f83fb87ca8ce1a4e, type: 2}
+  - {fileID: 11400000, guid: 15803e80b05864d10bf28859f2a46660, type: 2}
+  - {fileID: 11400000, guid: 56e9b6f4053f26dc9b8453fe7f5464df, type: 2}
+  - {fileID: 11400000, guid: 34809c89893e85a62a64fa20fa603fed, type: 2}
+  - {fileID: 11400000, guid: 4d9f9d2a580c35069ba7626508cadf69, type: 2}
+  - {fileID: 11400000, guid: b70d908f20837f702b3fde17d55470a9, type: 2}
+  - {fileID: 11400000, guid: dd1eb6ee03c0597048b81cb4e81f03e8, type: 2}
+  - {fileID: 11400000, guid: 965568141d59e63418c65d29f2e16adb, type: 2}
+  - {fileID: 11400000, guid: 425388dae1813f7ccafc5ed788b341a8, type: 2}
+  - {fileID: 11400000, guid: 548f3709fa8fe750fbb755ec213c4d06, type: 2}
+  - {fileID: 11400000, guid: db7d633570ce057cf8d490330aba6ad0, type: 2}
+  - {fileID: 11400000, guid: d7b7c0b55a8e1298786bcc9bd980d769, type: 2}
+  - {fileID: 11400000, guid: 1917dd8eb029e6542898a969f1ec9ff9, type: 2}
+  - {fileID: 11400000, guid: c9e8db0f060e072abb53f9adb2e5ed42, type: 2}
+  - {fileID: 11400000, guid: 16a7e39abdf65dc0faf93b90835fbe94, type: 2}
+  - {fileID: 11400000, guid: f409ea327d302222b8972ac025668251, type: 2}
+  - {fileID: 11400000, guid: e35941bbc0f6b9ac09f18caf0e299bce, type: 2}
+  - {fileID: 11400000, guid: 135893ceb022d5584ba5f9a857d51d38, type: 2}
+  - {fileID: 11400000, guid: 5e64a335f4bb54adb8bfb4560ff59419, type: 2}
+  - {fileID: 11400000, guid: 9749a934f70d4d1e49f3b3c68cfb86e2, type: 2}
+  - {fileID: 11400000, guid: f81751d3cea25daaeae40b22d5ff4e63, type: 2}
+  - {fileID: 11400000, guid: 21b700d73fa583cb58335544d4f06ddd, type: 2}
+  - {fileID: 11400000, guid: 84b752fc3e8b3f4f9a11e2b837d20c4d, type: 2}
+  - {fileID: 11400000, guid: 6950f72da692ae7cdaf19a97252a0fa2, type: 2}
+  - {fileID: 11400000, guid: 0a3c10f323f1eea93b12d8311b62eced, type: 2}
+  - {fileID: 11400000, guid: 223e81e050269568397bd44688eca551, type: 2}
+  - {fileID: 11400000, guid: fc220770573eeb06da953bdfc9cbfd44, type: 2}
+  - {fileID: 11400000, guid: f637fead12afbb2fe8162f98f5064669, type: 2}
+  - {fileID: 11400000, guid: 6d1fffecbdae78fb6b74c2cca3ee407f, type: 2}
+  characters:
+  - {fileID: 11400000, guid: 73234994f0e04beff8f06b5f276db66f, type: 2}
+  - {fileID: 11400000, guid: 660140dd7ac18b5c9b8ce63ead1548aa, type: 2}
+  - {fileID: 11400000, guid: 178cca624746a8063a454f823c9e67e2, type: 2}
+  - {fileID: 11400000, guid: a2e1c8958c55db110b2e74a6a64b7e81, type: 2}
+  - {fileID: 11400000, guid: a6fa3f50b3c270ea6bf50d26a1cfffb3, type: 2}
+  - {fileID: 11400000, guid: 6c1ff76b46f79cc48afef8dcd5a08c5f, type: 2}
+  offerCount: 4
+  weaponChance: 0.35
+  sellRatio: 0.4
+  pricePerWave: 0.08

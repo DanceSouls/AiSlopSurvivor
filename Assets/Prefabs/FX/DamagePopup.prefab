@@ -118,6 +118,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.DamagePopup
   text: {fileID: 4215878616346357931}
-  lifetime: 0.7
+  defaultLifetime: 0.7
   riseSpeed: 1.6
   critScale: 1.4

@@ -17,11 +17,14 @@ MonoBehaviour:
   bonusText: Chance, relance gratuite par boutique
   malusText: "\u2212Armure"
   color: {r: 0.4, g: 1, b: 0.4, a: 1}
-  unlocked: 0
-  startingWeapon: {fileID: 0}
-  startingWeaponName: Brouilleur Wi-Fi
+  unlockCondition: 5
+  unlockValue: 100
+  startingWeapon: {fileID: 11400000, guid: 3c4498940e15b51c09880018df58fa75, type: 2}
+  startingItems: []
   statModifiers:
   - stat: 12
     value: 10
   - stat: 9
     value: -2
+  tokensForbidden: 0
+  freeRerollsPerShop: 1

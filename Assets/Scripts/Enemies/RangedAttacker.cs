@@ -2,24 +2,22 @@ using UnityEngine;
 
 namespace Slopocalypse
 {
-    /// <summary>Keeps its distance and shoots slow projectiles (Chatbot Bavard).</summary>
+    /// <summary>Keeps its distance and shoots slow "text bubbles" (Chatbot Bavard).</summary>
     public class RangedAttacker : EnemyBehaviour
     {
         public EnemyProjectile projectilePrefab;
-        [Tooltip("Distance it tries to keep from the player (m).")]
         public float preferredDistance = 7f;
-        [Tooltip("Shoots only when the player is closer than this (m).")]
         public float fireRange = 10f;
         public float fireCooldown = 2.5f;
-        [Tooltip("Telegraph flash before each shot.")]
         public float windupTime = 0.35f;
         public float projectileSpeed = 6f;
         public float projectileRange = 12f;
-        public Color windupColor = new Color(1f, 1f, 1f);
+        public Color windupColor = Color.white;
+        [Tooltip("Chance to say a line when shooting (GDD 2.2).")]
+        [Range(0f, 1f)] public float talkChance = 0.25f;
+        public string[] lines = { "Bien sûr !", "Excellente question !", "Voici ce que j'ai trouvé…", "Je comprends tout à fait.", "En tant qu'IA…" };
 
-        float fireTimer;
-        float strafeSign = 1f;
-        float strafeTimer;
+        float fireTimer, strafeSign = 1f, strafeTimer;
         bool windingUp;
 
         public override void OnInit(Enemy owner)
@@ -33,12 +31,10 @@ namespace Slopocalypse
         public override Vector3 DesiredVelocity(Vector3 toPlayer, float dt)
         {
             float dist = toPlayer.magnitude;
-            Vector3 dir = dist > 0.001f ? toPlayer / dist : Vector3.forward;
-
-            // Shooting
             if (dist <= fireRange)
             {
-                fireTimer -= dt;
+                float rate = GameManager.Instance.Slop.FireRateMultiplier;
+                fireTimer -= dt * rate;
                 if (!windingUp && fireTimer <= windupTime)
                 {
                     windingUp = true;
@@ -46,33 +42,32 @@ namespace Slopocalypse
                 }
                 if (fireTimer <= 0f)
                 {
-                    Shoot(dir);
+                    Fire(toPlayer);
                     fireTimer = fireCooldown;
                     windingUp = false;
                 }
             }
 
-            // Movement: approach, flee or strafe
             strafeTimer -= dt;
             if (strafeTimer <= 0f)
             {
                 strafeTimer = Random.Range(1.5f, 3f);
                 if (Random.value < 0.4f) strafeSign = -strafeSign;
             }
-
-            if (dist > preferredDistance + 1f) return dir * enemy.Speed;
-            if (dist < preferredDistance - 1f) return -dir * enemy.Speed;
-            Vector3 side = new Vector3(-dir.z, 0f, dir.x) * strafeSign;
-            return side * enemy.Speed * 0.5f;
+            return KeepDistance(toPlayer, preferredDistance, ref strafeSign, enemy.CurrentSpeed);
         }
 
-        void Shoot(Vector3 dir)
+        void Fire(Vector3 toPlayer)
         {
-            if (projectilePrefab == null) return;
-            Vector3 origin = transform.position + dir * (enemy.radius + 0.2f);
-            origin.y = GameManager.Instance.config.projectileHeight;
-            EnemyProjectile p = PoolManager.Spawn(projectilePrefab, origin, Quaternion.LookRotation(dir));
-            p.Launch(origin, dir, projectileSpeed, projectileRange, enemy.Damage);
+            if (enemy.Mutation == Mutation.BurstFire)
+            {
+                for (int i = -1; i <= 1; i++)
+                    Shoot(projectilePrefab, Quaternion.Euler(0f, i * 15f, 0f) * toPlayer, projectileSpeed, projectileRange, enemy.CurrentDamage);
+            }
+            else Shoot(projectilePrefab, toPlayer, projectileSpeed, projectileRange, enemy.CurrentDamage);
+
+            if (lines != null && lines.Length > 0 && Random.value < talkChance)
+                DamagePopup.SpawnText(transform.position, lines[Random.Range(0, lines.Length)], new Color(0.75f, 1f, 1f), 1.4f);
         }
     }
 }

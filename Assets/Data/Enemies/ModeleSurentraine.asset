@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09c497df64a613366874403fcc4a0223, type: 3}
+  m_Name: ModeleSurentraine
+  m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.EnemyDefinition
+  id: surentraine
+  displayName: "Mod\xE8le Surentra\xEEn\xE9"
+  description: "Tr\xE8s lent, \xE9norme r\xE9serve de PV, charge en ligne droite."
+  prefab: {fileID: 6207247887696223253, guid: d2cc2a1b80574f7a7af66838d41ef6b8, type: 3}
+  tags: 3
+  isBoss: 0
+  maxHp: 150
+  damage: 4
+  speed: 80
+  knockbackResistance: 0.9
+  contactDamage: 1
+  slowOnHit: 0
+  slowDuration: 1
+  coinDrop: 8
+  coinDropChance: 1
+  firstWave: 10
+  spawnWeight: 1
+  groupMin: 1
+  groupMax: 1
+  canBeElite: 1

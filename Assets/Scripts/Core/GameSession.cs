@@ -11,6 +11,17 @@ namespace Slopocalypse
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void ResetStatics() => SelectedCharacter = null;
 
+        /// <summary>Difficulty 0-5 (GDD 14 "Niveaux de Température").</summary>
+        public static int Temperature
+        {
+            get => Mathf.Clamp(PlayerPrefs.GetInt("slop_temperature", 0), 0, 5);
+            set
+            {
+                PlayerPrefs.SetInt("slop_temperature", Mathf.Clamp(value, 0, 5));
+                PlayerPrefs.Save();
+            }
+        }
+
         static string RecordKey(CharacterDefinition c) => "slop_record_" + c.id;
 
         public static int GetRecord(CharacterDefinition c) => c == null ? 0 : PlayerPrefs.GetInt(RecordKey(c), 0);

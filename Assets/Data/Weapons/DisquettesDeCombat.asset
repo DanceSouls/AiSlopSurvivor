@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 10d9d9d59d648aabab69d76fb2fbc030, type: 3}
+  m_Name: DisquettesDeCombat
+  m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.WeaponDefinition
+  id: disquettes
+  displayName: Disquettes de Combat
+  description: "Shurikens r\xE9tro qui rebondissent sur les bords de l'ar\xE8ne."
+  type: 1
+  attack: 0
+  rarity: 0
+  basePrice: 12
+  inShop: 1
+  tags: []
+  color: {r: 0.2, g: 0.4, b: 1, a: 1}
+  damage: 9
+  cooldown: 0.9
+  range: 500
+  projectileCount: 1
+  pierce: 1
+  critChance: 3
+  critMultiplier: 1.5
+  spread: 8
+  knockback: 2
+  projectileSpeed: 1000
+  meleeArc: 100
+  meleeWidth: 0.7
+  bounces: 3
+  explosionRadius: 0
+  areaRadius: 1.5
+  areaDuration: 0
+  slowPercent: 0
+  slowDuration: 0
+  stunDuration: 0
+  burnDps: 0
+  burnDuration: 0
+  bonusVsTag: 0
+  bonusVsTagMultiplier: 1
+  passive: 0
+  passiveText: 
+  prefab: {fileID: 7548914140862968628, guid: 956efa6a16d4d6e789b280016e43d5de, type: 3}
+  projectilePrefab: {fileID: 6296785394105883022, guid: 1415744308ea387deae66093e371e459, type: 3}
+  lobPrefab: {fileID: 0}
+  areaPrefab: {fileID: 0}

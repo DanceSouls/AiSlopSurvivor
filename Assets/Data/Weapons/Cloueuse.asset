@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 10d9d9d59d648aabab69d76fb2fbc030, type: 3}
+  m_Name: Cloueuse
+  m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.WeaponDefinition
+  id: cloueuse
+  displayName: Cloueuse
+  description: "Rafales courtes de clous ; bonus de d\xE9g\xE2ts contre les ennemis blind\xE9s."
+  type: 1
+  attack: 0
+  rarity: 0
+  basePrice: 13
+  inShop: 1
+  tags: []
+  color: {r: 0.9490196, g: 0.7607843, b: 0.1882353, a: 1}
+  damage: 5
+  cooldown: 0.6
+  range: 350
+  projectileCount: 3
+  pierce: 0
+  critChance: 3
+  critMultiplier: 1.5
+  spread: 10
+  knockback: 1
+  projectileSpeed: 1700
+  meleeArc: 100
+  meleeWidth: 0.7
+  bounces: 0
+  explosionRadius: 0
+  areaRadius: 1.5
+  areaDuration: 0
+  slowPercent: 0
+  slowDuration: 0
+  stunDuration: 0
+  burnDps: 0
+  burnDuration: 0
+  bonusVsTag: 2
+  bonusVsTagMultiplier: 1.5
+  passive: 0
+  passiveText: 
+  prefab: {fileID: 6938392088019002169, guid: f7053d77561a773bf9eeb104787f29c4, type: 3}
+  projectilePrefab: {fileID: 260561438165823372, guid: 169339a16c84e3ae1afa8d24c7e8f8ab, type: 3}
+  lobPrefab: {fileID: 0}
+  areaPrefab: {fileID: 0}

@@ -12,7 +12,8 @@ namespace Slopocalypse
         public static readonly Color PlayerHitColor = new Color(1f, 0.3f, 0.3f);
 
         public TextMesh text;
-        public float lifetime = 0.7f;
+        public float defaultLifetime = 0.7f;
+        float lifetime = 0.7f;
         public float riseSpeed = 1.6f;
         public float critScale = 1.4f;
 
@@ -21,6 +22,15 @@ namespace Slopocalypse
         Color color;
         Vector3 baseScale;
         bool scaleCached;
+
+        /// <summary>Speech bubbles and short messages (smaller, longer).</summary>
+        public static void SpawnText(Vector3 worldPos, string message, Color color, float duration)
+        {
+            GameManager gm = GameManager.Instance;
+            if (gm == null || gm.config == null || gm.config.damagePopupPrefab == null) return;
+            DamagePopup p = PoolManager.Spawn(gm.config.damagePopupPrefab, worldPos + Vector3.up * 1.8f, Quaternion.identity);
+            p.Show(message, color, false, duration, 0.7f);
+        }
 
         public static void Spawn(Vector3 worldPos, string message, Color color, bool big = false)
         {
@@ -31,7 +41,9 @@ namespace Slopocalypse
             p.Show(message, color, big);
         }
 
-        public void Show(string message, Color c, bool big)
+        public void Show(string message, Color c, bool big) => Show(message, c, big, defaultLifetime, 1f);
+
+        public void Show(string message, Color c, bool big, float life, float scale)
         {
             if (!scaleCached)
             {
@@ -40,7 +52,8 @@ namespace Slopocalypse
             }
             elapsed = 0f;
             color = c;
-            transform.localScale = baseScale * (big ? critScale : 1f);
+            lifetime = life;
+            transform.localScale = baseScale * (big ? critScale : 1f) * scale;
             if (text != null)
             {
                 text.text = message;

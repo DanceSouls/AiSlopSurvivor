@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 10d9d9d59d648aabab69d76fb2fbc030, type: 3}
+  m_Name: PistoletAPromptNegatif
+  m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.WeaponDefinition
+  id: pistolet_prompt_negatif
+  displayName: "Pistolet \xE0 Prompt N\xE9gatif"
+  description: 
+  type: 1
+  attack: 0
+  rarity: 2
+  basePrice: 16
+  inShop: 1
+  tags: []
+  color: {r: 0.29411766, g: 0, b: 0.50980395, a: 1}
+  damage: 18
+  cooldown: 0.6
+  range: 500
+  projectileCount: 1
+  pierce: 0
+  critChance: 3
+  critMultiplier: 2
+  spread: 3
+  knockback: 2
+  projectileSpeed: 1700
+  meleeArc: 100
+  meleeWidth: 0.7
+  bounces: 0
+  explosionRadius: 0
+  areaRadius: 1.5
+  areaDuration: 0
+  slowPercent: 0
+  slowDuration: 0
+  stunDuration: 0
+  burnDps: 0
+  burnDuration: 0
+  bonusVsTag: 0
+  bonusVsTagMultiplier: 1
+  passive: 13
+  passiveText: "\xAB efface \xBB les ennemis sous 10 % de PV (hors boss)."
+  prefab: {fileID: 7192672969663727768, guid: 269ad9e4d5869dae398c7b7f9457acb5, type: 3}
+  projectilePrefab: {fileID: 8983857220097250940, guid: b71c7e4dfc873fe5d96c436cb72fd57b, type: 3}
+  lobPrefab: {fileID: 0}
+  areaPrefab: {fileID: 0}

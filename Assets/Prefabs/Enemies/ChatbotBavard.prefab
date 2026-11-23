@@ -94,7 +94,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 0e701e2c423adcd61999c6910cabbfbe, type: 2}
+  - {fileID: 2100000, guid: 63b562e3192f5a15bab50a351ada7c51, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -194,3 +194,10 @@ MonoBehaviour:
   projectileSpeed: 6
   projectileRange: 12
   windupColor: {r: 1, g: 1, b: 1, a: 1}
+  talkChance: 0.25
+  lines:
+  - "Bien s\xFBr !"
+  - Excellente question !
+  - "Voici ce que j'ai trouv\xE9\u2026"
+  - "Je comprends tout \xE0 fait."
+  - "En tant qu'IA\u2026"

@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 10d9d9d59d648aabab69d76fb2fbc030, type: 3}
+  m_Name: BrouilleurWiFi
+  m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.WeaponDefinition
+  id: brouilleur_wifi
+  displayName: Brouilleur Wi-Fi
+  description: Aura qui ralentit.
+  type: 2
+  attack: 3
+  rarity: 1
+  basePrice: 14
+  inShop: 1
+  tags:
+  - "\xC9lectrique"
+  color: {r: 0.2, g: 0.8, b: 0.4, a: 1}
+  damage: 3
+  cooldown: 0.5
+  range: 250
+  projectileCount: 1
+  pierce: 0
+  critChance: 0
+  critMultiplier: 2
+  spread: 4
+  knockback: 0
+  projectileSpeed: 1500
+  meleeArc: 100
+  meleeWidth: 0.7
+  bounces: 0
+  explosionRadius: 0
+  areaRadius: 1.5
+  areaDuration: 0
+  slowPercent: 0.3
+  slowDuration: 0.8
+  stunDuration: 0
+  burnDps: 0
+  burnDuration: 0
+  bonusVsTag: 0
+  bonusVsTagMultiplier: 1
+  passive: 8
+  passiveText: les ennemis dans l'aura ne peuvent plus invoquer.
+  prefab: {fileID: 1502021323382916905, guid: 8778bc522f83f79e3ae734f4782cca2c, type: 3}
+  projectilePrefab: {fileID: 0}
+  lobPrefab: {fileID: 0}
+  areaPrefab: {fileID: 0}

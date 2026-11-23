@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 10d9d9d59d648aabab69d76fb2fbc030, type: 3}
+  m_Name: CouteauAPalette
+  m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.WeaponDefinition
+  id: couteau_palette
+  displayName: "Couteau \xE0 Palette"
+  description: "Tr\xE8s rapide, bon taux de critique (arme de l'Artiste)."
+  type: 0
+  attack: 1
+  rarity: 0
+  basePrice: 11
+  inShop: 1
+  tags: []
+  color: {r: 0.9019608, g: 0.7019608, b: 0.8, a: 1}
+  damage: 7
+  cooldown: 0.35
+  range: 110
+  projectileCount: 1
+  pierce: 0
+  critChance: 20
+  critMultiplier: 2
+  spread: 4
+  knockback: 1
+  projectileSpeed: 1500
+  meleeArc: 0
+  meleeWidth: 0.6
+  bounces: 0
+  explosionRadius: 0
+  areaRadius: 1.5
+  areaDuration: 0
+  slowPercent: 0
+  slowDuration: 0
+  stunDuration: 0
+  burnDps: 0
+  burnDuration: 0
+  bonusVsTag: 0
+  bonusVsTagMultiplier: 1
+  passive: 0
+  passiveText: 
+  prefab: {fileID: 671918351285777331, guid: 076e1bc9528a0b7e08a7cb148fbbabec, type: 3}
+  projectilePrefab: {fileID: 0}
+  lobPrefab: {fileID: 0}
+  areaPrefab: {fileID: 0}

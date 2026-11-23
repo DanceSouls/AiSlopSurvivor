@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 10d9d9d59d648aabab69d76fb2fbc030, type: 3}
+  m_Name: CanonIEM
+  m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.WeaponDefinition
+  id: canon_iem
+  displayName: "Canon \xE0 IEM"
+  description: "Impulsion \xE9lectromagn\xE9tique."
+  type: 2
+  attack: 4
+  rarity: 2
+  basePrice: 16
+  inShop: 1
+  tags:
+  - "\xC9lectrique"
+  color: {r: 0.3019608, g: 0.8235294, b: 1, a: 1}
+  damage: 20
+  cooldown: 2.5
+  range: 300
+  projectileCount: 1
+  pierce: 0
+  critChance: 3
+  critMultiplier: 2
+  spread: 4
+  knockback: 3
+  projectileSpeed: 1500
+  meleeArc: 100
+  meleeWidth: 0.7
+  bounces: 0
+  explosionRadius: 0
+  areaRadius: 1.5
+  areaDuration: 0
+  slowPercent: 0
+  slowDuration: 0
+  stunDuration: 0
+  burnDps: 0
+  burnDuration: 0
+  bonusVsTag: 0
+  bonusVsTagMultiplier: 1
+  passive: 14
+  passiveText: "d\xE9sactive les ennemis m\xE9caniques 2 s."
+  prefab: {fileID: 3350712260653450566, guid: 41cd9abefa9bb1445ad299994ac1ce31, type: 3}
+  projectilePrefab: {fileID: 0}
+  lobPrefab: {fileID: 0}
+  areaPrefab: {fileID: 0}

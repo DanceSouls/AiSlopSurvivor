@@ -10,6 +10,8 @@ GameObject:
   m_Component:
   - component: {fileID: 1860812183474070671}
   - component: {fileID: 7624959892800692080}
+  - component: {fileID: 8450511951000671760}
+  - component: {fileID: 8207436558843113260}
   - component: {fileID: 2474323663799749658}
   - component: {fileID: 2555376305239443956}
   m_Layer: 0
@@ -47,6 +49,31 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.WaveSpawner
   waveTable: {fileID: 11400000, guid: 269e2fb31cc05ba0d938ca2d3938a495, type: 2}
+  summonDefinition: {fileID: 11400000, guid: 7c3f86f9ea4196faebdaa3304b645745, type: 2}
+--- !u!114 &8450511951000671760
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4172217195282689571}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4d792c7fdd59ed202ba4ac4c60632037, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.ShopSystem
+--- !u!114 &8207436558843113260
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4172217195282689571}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 10c56a5413a4106788b97271102c33b7, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.StructureManager
 --- !u!114 &2474323663799749658
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -65,9 +92,12 @@ MonoBehaviour:
   playerPrefab: {fileID: 2736166285234576715, guid: 148e94847ae172a8bbb5561acee34fac, type: 3}
   playerSpawn: {fileID: 0}
   spawner: {fileID: 7624959892800692080}
-  waveEndPanel: {fileID: 0}
+  shop: {fileID: 8450511951000671760}
+  structures: {fileID: 8207436558843113260}
+  shopPanel: {fileID: 0}
   gameOverPanel: {fileID: 0}
   pausePanel: {fileID: 0}
+  statsOverlay: {fileID: 0}
   mainMenuScene: MainMenu
 --- !u!114 &2555376305239443956
 MonoBehaviour:

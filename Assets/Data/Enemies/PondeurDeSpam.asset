@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 09c497df64a613366874403fcc4a0223, type: 3}
+  m_Name: PondeurDeSpam
+  m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.EnemyDefinition
+  id: pondeur
+  displayName: Pondeur de Spam
+  description: "G\xE9n\xE8re de petits spams en continu tant qu'il vit."
+  prefab: {fileID: 8802357858346284182, guid: ba604da4fbb803d5296ed8b381edefa1, type: 3}
+  tags: 128
+  isBoss: 0
+  maxHp: 30
+  damage: 1
+  speed: 100
+  knockbackResistance: 0
+  contactDamage: 1
+  slowOnHit: 0
+  slowDuration: 1
+  coinDrop: 3
+  coinDropChance: 1
+  firstWave: 5
+  spawnWeight: 2
+  groupMin: 0
+  groupMax: 0
+  canBeElite: 1

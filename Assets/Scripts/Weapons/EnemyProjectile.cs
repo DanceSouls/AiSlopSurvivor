@@ -2,9 +2,12 @@ using UnityEngine;
 
 namespace Slopocalypse
 {
-    /// <summary>Slow projectile fired by ranged enemies (Chatbot Bavard's "Bien sûr !" bubbles).</summary>
+    /// <summary>Projectile fired by enemies and bosses.</summary>
     public class EnemyProjectile : ProjectileBase
     {
+        [Tooltip("\"Text\" attacks (chatbot bubbles) can be cancelled by the Bouclier Anti-Prompt.")]
+        public bool isText;
+
         int damage;
 
         protected override int HitMask => Layers.PlayerMask;
@@ -19,7 +22,7 @@ namespace Slopocalypse
         {
             PlayerHealth health = other.GetComponentInParent<PlayerHealth>();
             if (health == null) return true;
-            health.TakeHit(damage);
+            health.TakeHit(damage, isText ? HitSource.TextProjectile : HitSource.Projectile);
             return false;
         }
     }

@@ -16,10 +16,12 @@ MonoBehaviour:
   displayName: Mitraillette
   description: "Cadence \xE9norme, d\xE9g\xE2ts faibles, tir dispers\xE9."
   type: 1
+  attack: 0
   rarity: 0
-  basePrice: 15
-  tags:
-  - "M\xE9canique"
+  basePrice: 14
+  inShop: 1
+  tags: []
+  color: {r: 0.4, g: 0.4509804, b: 0.54901963, a: 1}
   damage: 4
   cooldown: 0.15
   range: 400
@@ -30,5 +32,22 @@ MonoBehaviour:
   spread: 18
   knockback: 0.5
   projectileSpeed: 1600
-  prefab: {fileID: 7944532548110217397, guid: a3ab4e4b4cf3d5f27adf07309ae5ba5c, type: 3}
+  meleeArc: 100
+  meleeWidth: 0.7
+  bounces: 0
+  explosionRadius: 0
+  areaRadius: 1.5
+  areaDuration: 0
+  slowPercent: 0
+  slowDuration: 0
+  stunDuration: 0
+  burnDps: 0
+  burnDuration: 0
+  bonusVsTag: 0
+  bonusVsTagMultiplier: 1
+  passive: 0
+  passiveText: 
+  prefab: {fileID: 8761887712408060164, guid: a3ab4e4b4cf3d5f27adf07309ae5ba5c, type: 3}
   projectilePrefab: {fileID: 4389240399916547825, guid: 10bf5ba255e29f231b523cdf6e0b7236, type: 3}
+  lobPrefab: {fileID: 0}
+  areaPrefab: {fileID: 0}

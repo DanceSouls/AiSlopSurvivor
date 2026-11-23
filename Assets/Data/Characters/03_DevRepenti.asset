@@ -16,10 +16,12 @@ MonoBehaviour:
   displayName: Le Dev Repenti
   bonusText: "Capacit\xE9 de Tokens, ing\xE9nierie, 1 tourelle gratuite"
   malusText: "\u22125 PV max"
-  color: {r: 0.3, g: 0.85, b: 0.85, a: 1}
-  unlocked: 0
-  startingWeapon: {fileID: 0}
-  startingWeaponName: Disquettes de Combat
+  color: {r: 0.3019608, g: 0.8509804, b: 0.8509804, a: 1}
+  unlockCondition: 2
+  unlockValue: 10
+  startingWeapon: {fileID: 11400000, guid: 3b222bfd8f6ee17c49005fa0635d8ebc, type: 2}
+  startingItems:
+  - {fileID: 11400000, guid: e35941bbc0f6b9ac09f18caf0e299bce, type: 2}
   statModifiers:
   - stat: 18
     value: 25
@@ -27,3 +29,5 @@ MonoBehaviour:
     value: 2
   - stat: 0
     value: -5
+  tokensForbidden: 0
+  freeRerollsPerShop: 0

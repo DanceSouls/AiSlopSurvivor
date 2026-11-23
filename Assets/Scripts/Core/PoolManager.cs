@@ -10,13 +10,6 @@ namespace Slopocalypse
         void OnDespawned();
     }
 
-    /// <summary>Added automatically to every pooled instance.</summary>
-    public class PooledObject : MonoBehaviour
-    {
-        [HideInInspector] public GameObject sourcePrefab;
-        [HideInInspector] public bool inPool;
-    }
-
     /// <summary>Simple per-prefab object pool (GDD 16.1: pooling for projectiles, enemies, coins, effects).</summary>
     public class PoolManager : MonoBehaviour
     {

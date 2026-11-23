@@ -12,16 +12,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 09c497df64a613366874403fcc4a0223, type: 3}
   m_Name: BlobDeSlop
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.EnemyDefinition
+  id: blob
   displayName: Blob de Slop
   description: Fonce lentement sur le joueur ; nombreux, peu de PV.
   prefab: {fileID: 4820183247593332098, guid: ff6830c0d6fe305ecafd617b95ab30e8, type: 3}
+  tags: 0
+  isBoss: 0
   maxHp: 10
   damage: 1
   speed: 150
   knockbackResistance: 0
+  contactDamage: 1
   slowOnHit: 0
   slowDuration: 1
   coinDrop: 1
   coinDropChance: 1
   firstWave: 1
   spawnWeight: 10
+  groupMin: 0
+  groupMax: 0
+  canBeElite: 1

@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 661fc8b8890e9eb37adc20ffddfe67c3, type: 3}
+  m_Name: CafeFort
+  m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.ItemDefinition
+  id: cafe_fort
+  displayName: "Caf\xE9 fort"
+  description: "Torr\xE9fi\xE9 par un humain."
+  rarity: 0
+  basePrice: 11
+  inShop: 1
+  limited: 0
+  color: {r: 0.41960785, g: 0.25882354, b: 0.14901961, a: 1}
+  modifiers:
+  - stat: 11
+    value: 8
+  - stat: 4
+    value: 5
+  - stat: 0
+    value: -1
+  passive: 0
+  passiveText: 
+  structure: 0
+  structureCount: 1

@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 10d9d9d59d648aabab69d76fb2fbc030, type: 3}
+  m_Name: Grenade
+  m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.WeaponDefinition
+  id: grenade
+  displayName: Grenade
+  description: "Explosion apr\xE8s un court d\xE9lai."
+  type: 2
+  attack: 2
+  rarity: 0
+  basePrice: 13
+  inShop: 1
+  tags: []
+  color: {r: 0.23921569, g: 0.36078432, b: 0.18039216, a: 1}
+  damage: 20
+  cooldown: 1.6
+  range: 400
+  projectileCount: 1
+  pierce: 0
+  critChance: 3
+  critMultiplier: 1.5
+  spread: 4
+  knockback: 4
+  projectileSpeed: 1500
+  meleeArc: 100
+  meleeWidth: 0.7
+  bounces: 0
+  explosionRadius: 2
+  areaRadius: 1.5
+  areaDuration: 0
+  slowPercent: 0
+  slowDuration: 0
+  stunDuration: 0
+  burnDps: 0
+  burnDuration: 0
+  bonusVsTag: 0
+  bonusVsTagMultiplier: 1
+  passive: 0
+  passiveText: 
+  prefab: {fileID: 1427125899230106855, guid: 7b65b56ad43dc5c1c95d7176b88d2434, type: 3}
+  projectilePrefab: {fileID: 0}
+  lobPrefab: {fileID: 9098279038516371818, guid: 934394a6570b93704bd47a6c23256151, type: 3}
+  areaPrefab: {fileID: 0}

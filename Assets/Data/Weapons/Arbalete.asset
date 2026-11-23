@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 10d9d9d59d648aabab69d76fb2fbc030, type: 3}
+  m_Name: Arbalete
+  m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.WeaponDefinition
+  id: arbalete
+  displayName: "Arbal\xE8te"
+  description: "Carreau perforant, lent mais pr\xE9cis."
+  type: 1
+  attack: 0
+  rarity: 0
+  basePrice: 12
+  inShop: 1
+  tags: []
+  color: {r: 0.6509804, g: 0.4862745, b: 0.32156864, a: 1}
+  damage: 20
+  cooldown: 1.2
+  range: 500
+  projectileCount: 1
+  pierce: 2
+  critChance: 5
+  critMultiplier: 2
+  spread: 0
+  knockback: 3
+  projectileSpeed: 1800
+  meleeArc: 100
+  meleeWidth: 0.7
+  bounces: 0
+  explosionRadius: 0
+  areaRadius: 1.5
+  areaDuration: 0
+  slowPercent: 0
+  slowDuration: 0
+  stunDuration: 0
+  burnDps: 0
+  burnDuration: 0
+  bonusVsTag: 0
+  bonusVsTagMultiplier: 1
+  passive: 0
+  passiveText: 
+  prefab: {fileID: 4476931132066522418, guid: b9f996c08fd276a8aa082349dae2a13a, type: 3}
+  projectilePrefab: {fileID: 677093090571888247, guid: 8b15394161e7f73f4947d8b4f3b46998, type: 3}
+  lobPrefab: {fileID: 0}
+  areaPrefab: {fileID: 0}
