@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Slopocalypse
 {
-    /// <summary>The player's "sous" (GDD 8.1).</summary>
+    /// <summary>The player's coins (GDD 8.1).</summary>
     [RequireComponent(typeof(PlayerStats))]
     public class PlayerWallet : MonoBehaviour
     {
@@ -15,7 +15,7 @@ namespace Slopocalypse
 
         void Awake() => stats = GetComponent<PlayerStats>();
 
-        /// <summary>Coins picked up during the wave benefit from "Gain de sous".</summary>
+        /// <summary>Coins picked up during the wave benefit from the coin gain stat.</summary>
         public void AddFromPickup(int amount)
         {
             fraction += amount * stats.MoneyMultiplier;

@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: CafeFort
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.ItemDefinition
   id: cafe_fort
-  displayName: "Caf\xE9 fort"
-  description: "Torr\xE9fi\xE9 par un humain."
+  displayName: "Strong Coffee"
+  description: "Roasted by a human."
   rarity: 0
   basePrice: 11
   inShop: 1

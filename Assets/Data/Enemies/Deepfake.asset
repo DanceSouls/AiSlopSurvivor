@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Deepfake
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.EnemyDefinition
   id: deepfake
-  displayName: Deepfake
-  description: "Copie les d\xE9placements du joueur et tire avec une arme vol\xE9e."
+  displayName: "Deepfake"
+  description: "Copies the player's movement and shoots with a stolen weapon."
   prefab: {fileID: 730798998246440551, guid: 7865ff22f940c940496c542610e746de, type: 3}
   tags: 0
   isBoss: 0

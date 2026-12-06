@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Aiguiseur
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.ItemDefinition
   id: aiguiseur
-  displayName: Aiguiseur
+  displayName: "Sharpener"
   description: 
   rarity: 0
   basePrice: 11

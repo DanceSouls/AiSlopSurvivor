@@ -93,7 +93,7 @@ namespace Slopocalypse
 
             if (stats.RollDodge())
             {
-                DamagePopup.Spawn(transform.position, "Esquive", DamagePopup.DodgeColor);
+                DamagePopup.Spawn(transform.position, "Dodge", DamagePopup.DodgeColor);
                 return false;
             }
 

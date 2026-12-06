@@ -10,7 +10,7 @@ namespace Slopocalypse
     {
         [Header("Identity")]
         public string id = "weapon";
-        public string displayName = "Arme";
+        public string displayName = "Weapon";
         [TextArea] public string description;
         public WeaponType type = WeaponType.Ranged;
         public AttackKind attack = AttackKind.Projectile;

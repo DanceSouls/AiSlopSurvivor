@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: AltF4
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.ItemDefinition
   id: alt_f4
-  displayName: Alt+F4
+  displayName: "Alt+F4"
   description: 
   rarity: 3
   basePrice: 18
@@ -24,6 +24,6 @@ MonoBehaviour:
   - stat: 20
     value: -20
   passive: 18
-  passiveText: "une fois par vague, sous 35 % de PV : d\xE9truit tous les ennemis basiques \xE0 l'\xE9cran (hors \xE9lites et boss)."
+  passiveText: "once per wave, below 35% HP: destroys all basic enemies on screen (except elites and bosses)."
   structure: 0
   structureCount: 1

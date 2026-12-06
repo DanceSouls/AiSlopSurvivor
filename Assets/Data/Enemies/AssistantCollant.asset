@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: AssistantCollant
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.EnemyDefinition
   id: assistant
-  displayName: Assistant Collant
-  description: "Suit les autres ennemis et leur \xAB propose son aide \xBB : +20 % vitesse et d\xE9g\xE2ts."
+  displayName: "Clingy Assistant"
+  description: "Follows other enemies and \u201coffers to help\u201d: +20% speed and damage."
   prefab: {fileID: 8471975678181218899, guid: 6d7162fe398c14b458a6e56447f51058, type: 3}
   tags: 0
   isBoss: 0

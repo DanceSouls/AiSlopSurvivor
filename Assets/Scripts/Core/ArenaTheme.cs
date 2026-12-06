@@ -37,7 +37,7 @@ namespace Slopocalypse
                 foreach (Renderer w in walls) SetColor(w, z.wallColor);
             for (int i = 0; i < zones.Length; i++)
                 if (zones[i].obstacles != null) zones[i].obstacles.SetActive(i == index);
-            if (announce) ToastUI.Show("Nouvelle zone : " + z.name, new Color(0.6f, 0.9f, 1f));
+            if (announce) ToastUI.Show("New area: " + z.name, new Color(0.6f, 0.9f, 1f));
         }
 
         void SetColor(Renderer r, Color c)

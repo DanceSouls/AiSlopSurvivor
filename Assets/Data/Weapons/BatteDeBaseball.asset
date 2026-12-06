@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: BatteDeBaseball
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.WeaponDefinition
   id: batte
-  displayName: Batte de baseball
-  description: Gros recul, balayage large.
+  displayName: "Baseball Bat"
+  description: "Heavy knockback, wide sweep."
   type: 0
   attack: 1
   rarity: 0

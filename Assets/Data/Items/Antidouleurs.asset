@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Antidouleurs
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.ItemDefinition
   id: antidouleurs
-  displayName: Antidouleurs
-  description: "\xC7a passe, \xE7a passe."
+  displayName: "Painkillers"
+  description: "It'll be fine, it'll be fine."
   rarity: 0
   basePrice: 10
   inShop: 1

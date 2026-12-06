@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: BlobDeSlop
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.EnemyDefinition
   id: blob
-  displayName: Blob de Slop
-  description: Fonce lentement sur le joueur ; nombreux, peu de PV.
+  displayName: "Slop Blob"
+  description: "Slowly charges at the player; numerous, low HP."
   prefab: {fileID: 4820183247593332098, guid: ff6830c0d6fe305ecafd617b95ab30e8, type: 3}
   tags: 0
   isBoss: 0

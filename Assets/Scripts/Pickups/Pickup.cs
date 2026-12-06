@@ -7,7 +7,7 @@ namespace Slopocalypse
 
     /// <summary>
     /// Things on the ground, magnetized toward the player (GDD 8.1 / 8.3 / 5.1):
-    /// coins ("sous"), supply crates (free item) and rare Tokens.
+    /// coins, supply crates (free item) and rare Tokens.
     /// </summary>
     public class Pickup : MonoBehaviour, IPoolable
     {

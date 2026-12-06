@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: EntiteSlop
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.EnemyDefinition
   id: boss_entite
-  displayName: "L'Entit\xE9 Slop"
-  description: Boss final en plusieurs phases ; la run continue ensuite en mode infini.
+  displayName: "The Slop Entity"
+  description: "Multi-phase final boss; the run continues in endless mode afterward."
   prefab: {fileID: 3333617611369632863, guid: 02c180b70a43dbc07bb22790e90340cc, type: 3}
   tags: 0
   isBoss: 1

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: CarteGraphiqueVolee
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.ItemDefinition
   id: carte_graphique
-  displayName: "Carte Graphique Vol\xE9e"
+  displayName: "Stolen Graphics Card"
   description: 
   rarity: 2
   basePrice: 16
@@ -26,6 +26,6 @@ MonoBehaviour:
   - stat: 3
     value: 15
   passive: 14
-  passiveText: "le r\xE9sidu permanent des boosts passe de 40 % \xE0 60 %, mais le Niveau de Slop monte 2\xD7 plus vite."
+  passiveText: "boost residue increases from 40% to 60%, but Slop level rises 2\u00d7 faster."
   structure: 0
   structureCount: 1

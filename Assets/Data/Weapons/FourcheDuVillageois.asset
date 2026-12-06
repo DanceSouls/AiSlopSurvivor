@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: FourcheDuVillageois
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.WeaponDefinition
   id: fourche
-  displayName: Fourche du Villageois
-  description: "Longue port\xE9e, perce l'ennemi ; clin d'\u0153il aux Luddites."
+  displayName: "Villager's Pitchfork"
+  description: "Long reach, pierces enemies; a nod to the Luddites."
   type: 0
   attack: 1
   rarity: 0

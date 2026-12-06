@@ -45,7 +45,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8736719389230459089}
-  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+  m_Mesh: {fileID: -2432090755550338912, guid: 4c6346ef0391b154faea57841ea5c219, type: 3}
 --- !u!65 &1815611084735145691
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -92,7 +92,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: fec8698359334cc98b2dea62f1dffa56, type: 2}
+  - {fileID: 2100000, guid: 3dab96bbf0f3346418009fd8d7dd3ba4, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -192,3 +192,5 @@ MonoBehaviour:
   lungeCooldown: 2.5
   windupColor: {r: 1, g: 0.2, b: 0.2, a: 1}
   wobble: 0.15
+  turnSpeed: 720
+  invertForward: 0

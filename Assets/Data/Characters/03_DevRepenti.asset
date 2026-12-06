@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: 03_DevRepenti
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.CharacterDefinition
   id: dev_repenti
-  displayName: Le Dev Repenti
-  bonusText: "Capacit\xE9 de Tokens, ing\xE9nierie, 1 tourelle gratuite"
-  malusText: "\u22125 PV max"
+  displayName: "The Repentant Developer"
+  bonusText: "Token capacity, engineering, 1 free turret"
+  malusText: "-5 Max HP"
   color: {r: 0.3019608, g: 0.8509804, b: 0.8509804, a: 1}
   unlockCondition: 2
   unlockValue: 10

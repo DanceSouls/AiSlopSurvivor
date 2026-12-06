@@ -6,7 +6,7 @@ using UnityEngine.UI;
 
 namespace Slopocalypse
 {
-    /// <summary>Character selection (GDD 10), Température (GDD 14) and local scores (GDD 3.3).</summary>
+    /// <summary>Character selection (GDD 10), temperature (GDD 14) and local scores (GDD 3.3).</summary>
     public class MainMenuUI : MonoBehaviour
     {
         public CharacterDefinition[] characters;
@@ -16,7 +16,7 @@ namespace Slopocalypse
         public Button quitButton;
         public string gameScene = "Game";
 
-        [Header("Température")]
+        [Header("Temperature")]
         public Text temperatureText;
         public Button temperatureMinus;
         public Button temperaturePlus;
@@ -62,19 +62,19 @@ namespace Slopocalypse
         {
             if (temperatureText == null) return;
             int t = GameSession.Temperature;
-            temperatureText.text = "Température : " + t + "  <size=20>(" + (t == 0 ? "normale" : "+" + t * 10 + " % PV/dégâts ennemis, apparitions plus rapides") + ")</size>";
+            temperatureText.text = "Temperature: " + t + "  <size=20>(" + (t == 0 ? "Normal" : "+" + t * 10 + "% enemy HP/damage, faster spawns") + ")</size>";
         }
 
         void RefreshScores()
         {
             if (scoresText == null) return;
-            var sb = new StringBuilder("<b>Meilleurs scores</b>\n");
+            var sb = new StringBuilder("<b>High Scores</b>\n");
             var scores = Progress.GetScores();
-            if (scores.Count == 0) sb.Append("Aucune partie pour l'instant.");
+            if (scores.Count == 0) sb.Append("No runs yet.");
             for (int i = 0; i < scores.Count; i++)
             {
                 Progress.Score s = scores[i];
-                sb.Append(i + 1).Append(". Vague ").Append(s.wave).Append(" · ").Append(s.kills).Append(" kills · ")
+                sb.Append(i + 1).Append(". Wave ").Append(s.wave).Append(" · ").Append(s.kills).Append(" kills · ")
                   .Append(Progress.FormatTime(s.time)).Append(" · ").Append(s.character);
                 if (s.temperature > 0) sb.Append(" · T").Append(s.temperature);
                 sb.Append('\n');
@@ -85,7 +85,7 @@ namespace Slopocalypse
         void ShowDetails(CharacterDefinition def)
         {
             if (detailText == null || def == null) return;
-            string status = Progress.IsUnlocked(def) ? "Cliquez pour jouer" : "Verrouillé : " + Progress.UnlockText(def);
+            string status = Progress.IsUnlocked(def) ? "Click to play" : "Locked: " + Progress.UnlockText(def);
             detailText.text = def.displayName + "  —  " + status;
         }
 

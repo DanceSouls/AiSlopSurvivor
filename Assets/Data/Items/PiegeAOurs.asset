@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: PiegeAOurs
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.ItemDefinition
   id: piege_ours
-  displayName: "Pi\xE8ge \xE0 Ours"
+  displayName: "Bear Trap"
   description: 
   rarity: 0
   basePrice: 11
@@ -22,6 +22,6 @@ MonoBehaviour:
   color: {r: 0.43137255, g: 0.43137255, b: 0.47058824, a: 1}
   modifiers: []
   passive: 0
-  passiveText: immobilise 2 s.
+  passiveText: "immobilizes for 2 s."
   structure: 2
   structureCount: 1

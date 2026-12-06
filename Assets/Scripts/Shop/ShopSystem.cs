@@ -67,7 +67,7 @@ namespace Slopocalypse
             int cost = RerollCost;
             if (!Player.Wallet.TrySpend(cost))
             {
-                ToastUI.Show("Pas assez de sous pour relancer", Color.gray);
+                ToastUI.Show("Not enough coins to reroll", Color.gray);
                 return false;
             }
             if (FreeRerolls > 0) FreeRerolls--;
@@ -96,7 +96,7 @@ namespace Slopocalypse
             if (o == null || o.sold) return false;
             if (Player.Wallet.Coins < o.price)
             {
-                ToastUI.Show("Pas assez de sous", Color.gray);
+                ToastUI.Show("Not enough coins", Color.gray);
                 return false;
             }
 
@@ -109,20 +109,20 @@ namespace Slopocalypse
                     Weapon target = holder.FindFusionTargetForPurchase(o.weapon);
                     if (target == null)
                     {
-                        ToastUI.Show("Plus d'emplacement d'arme (vendez ou fusionnez)", Color.gray);
+                        ToastUI.Show("No free weapon slot (sell or fuse one)", Color.gray);
                         return false;
                     }
                     target.LevelUp();
                     target.PurchasePrice += o.price;
                     holder.NotifyChanged();
-                    ToastUI.Show(o.weapon.displayName + " fusionné (niveau " + target.Level + ")", new Color(0.6f, 0.9f, 1f));
+                    ToastUI.Show(o.weapon.displayName + " fused (level " + target.Level + ")", new Color(0.6f, 0.9f, 1f));
                 }
             }
             else
             {
                 if (o.item.limited && Player.Inventory.Count(o.item) > 0)
                 {
-                    ToastUI.Show("Objet limité : déjà possédé", Color.gray);
+                    ToastUI.Show("Limited item: already owned", Color.gray);
                     return false;
                 }
                 Player.Inventory.AddItem(o.item, o.price);
@@ -140,7 +140,7 @@ namespace Slopocalypse
             if (w == null) return;
             if (Player.Weapons.Weapons.Count <= 1)
             {
-                ToastUI.Show("Impossible de vendre votre dernière arme", Color.gray);
+                ToastUI.Show("You cannot sell your last weapon", Color.gray);
                 return;
             }
             Player.Wallet.AddRaw(SellPrice(w.PurchasePrice));
@@ -159,8 +159,8 @@ namespace Slopocalypse
         public bool FuseWeapon(Weapon w)
         {
             bool ok = Player.Weapons.Fuse(w);
-            if (ok) ToastUI.Show(w.Definition.displayName + " passe au niveau " + w.Level, new Color(0.6f, 0.9f, 1f));
-            else ToastUI.Show("Il faut deux armes identiques du même niveau", Color.gray);
+            if (ok) ToastUI.Show(w.Definition.displayName + " upgraded to level " + w.Level, new Color(0.6f, 0.9f, 1f));
+            else ToastUI.Show("You need two identical weapons of the same level", Color.gray);
             Changed?.Invoke();
             return ok;
         }
@@ -235,7 +235,7 @@ namespace Slopocalypse
                 if (list.Count == 0) continue;
                 ItemDefinition item = list[UnityEngine.Random.Range(0, list.Count)];
                 player.Inventory.AddItem(item, 0);
-                ToastUI.Show("Caisse : " + item.displayName + " (" + RarityInfo.Label(item.rarity) + ")", RarityInfo.Color(item.rarity));
+                ToastUI.Show("Crate: " + item.displayName + " (" + RarityInfo.Label(item.rarity) + ")", RarityInfo.Color(item.rarity));
                 return;
             }
         }

@@ -8,7 +8,7 @@ namespace Slopocalypse
     public class ItemDefinition : ScriptableObject
     {
         public string id = "item";
-        public string displayName = "Objet";
+        public string displayName = "Item";
         [TextArea] public string description;
         public Rarity rarity = Rarity.Common;
         public int basePrice = 12;

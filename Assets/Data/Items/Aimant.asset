@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Aimant
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.ItemDefinition
   id: aimant
-  displayName: Aimant
+  displayName: "Magnet"
   description: 
   rarity: 0
   basePrice: 9

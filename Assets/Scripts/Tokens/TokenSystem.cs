@@ -14,7 +14,7 @@ namespace Slopocalypse
         static readonly float[] BacklashChance = { 0.30f, 0.55f, 0.85f };
         static readonly float[] HallucinationChance = { 0.03f, 0.08f, 0.15f };
         static readonly float[] Power = { 0.5f, 1f, 1.6f };
-        static readonly string[] PowerLabel = { "Faible", "Moyen", "Fort" };
+        static readonly string[] PowerLabel = { "Weak", "Medium", "Strong" };
 
         public float Tokens { get; private set; }
         public int TierIndex { get; private set; }
@@ -95,13 +95,13 @@ namespace Slopocalypse
         {
             if (Forbidden)
             {
-                ToastUI.Show("Le Luddite refuse les Tokens.", Color.gray);
+                ToastUI.Show("The Luddite refuses Tokens.", Color.gray);
                 return;
             }
             int cost = SelectedCost;
             if (Tokens < cost)
             {
-                ToastUI.Show("Pas assez de Tokens (" + cost + " requis)", Color.gray);
+                ToastUI.Show("Not enough Tokens (" + cost + " required)", Color.gray);
                 return;
             }
 
@@ -176,18 +176,18 @@ namespace Slopocalypse
                 case 4:
                     float pierce = Mathf.Max(1f, Mathf.Round(2f * power));
                     foreach (Weapon w in weapons) w.Boosts.AddTemporary(BoostType.Pierce, pierce);
-                    text = "+" + pierce + " transpercement sur toutes les armes";
+                    text = "+" + pierce + " pierce on all weapons";
                     break;
                 default:
                     GameManager gm = GameManager.Instance;
                     if (gm.structures != null) gm.structures.AddTokenTurret(player, power);
-                    text = "Une tourelle en plus";
+                    text = "One extra turret";
                     break;
             }
-            ToastUI.Show("Prompt (" + SelectedPowerLabel + ") : " + text, new Color(0.75f, 0.55f, 1f));
+            ToastUI.Show("Prompt (" + SelectedPowerLabel + "): " + text, new Color(0.75f, 0.55f, 1f));
         }
 
-        static string BoostText(BoostType t, float v, Weapon w) => WeaponBoosts.Describe(t, v) + " sur " + w.Definition.displayName;
+        static string BoostText(BoostType t, float v, Weapon w) => WeaponBoosts.Describe(t, v) + " on " + w.Definition.displayName;
 
         void Hallucinate(float power)
         {
@@ -196,12 +196,12 @@ namespace Slopocalypse
             {
                 Weapon w = weapons[Random.Range(0, weapons.Count)];
                 w.Disable(5f);
-                ToastUI.Show("Hallucination ! " + w.Definition.displayName + " désactivé 5 s", new Color(1f, 0.4f, 0.4f));
+                ToastUI.Show("Hallucination! " + w.Definition.displayName + " disabled for 5 s", new Color(1f, 0.4f, 0.4f));
             }
             else
             {
                 GameManager.Instance.Slop.AddTemporary(SlopEffect.EnemyDamage, 15f * power);
-                ToastUI.Show("Hallucination ! Le boost profite aux ennemis", new Color(1f, 0.4f, 0.4f));
+                ToastUI.Show("Hallucination! The boost benefits enemies", new Color(1f, 0.4f, 0.4f));
             }
         }
 
@@ -224,7 +224,7 @@ namespace Slopocalypse
                 default: value = Mathf.Max(1f, Mathf.Round(2f * intensity)); break;
             }
             gm.Slop.AddTemporary(effect, value);
-            ToastUI.Show("Contrecoup : " + SlopLevel.Format(effect, value), new Color(1f, 0.45f, 0.45f));
+            ToastUI.Show("Backlash: " + SlopLevel.Format(effect, value), new Color(1f, 0.45f, 0.45f));
         }
 
         /// <summary>End of wave: boosts become residues (40 %, 60 % with the Carte Graphique Volée).</summary>

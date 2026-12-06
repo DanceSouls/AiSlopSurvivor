@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Tirelire
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.ItemDefinition
   id: tirelire
-  displayName: Tirelire
+  displayName: "Piggy Bank"
   description: 
   rarity: 0
   basePrice: 10

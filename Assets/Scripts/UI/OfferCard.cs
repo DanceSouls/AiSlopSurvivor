@@ -30,12 +30,12 @@ namespace Slopocalypse
             if (swatch != null) swatch.color = o.Color;
             if (nameText != null) nameText.text = o.Name;
             if (typeText != null)
-                typeText.text = (o.IsWeapon ? "Arme · " + TextFormat.TypeLabel(o.weapon.type) : "Objet") + " · " +
+                typeText.text = (o.IsWeapon ? "Weapon · " + TextFormat.TypeLabel(o.weapon.type) : "Item") + " · " +
                                 "<color=" + TextFormat.Hex(rc) + ">" + RarityInfo.Label(o.Rarity) + "</color>";
             if (descriptionText != null) descriptionText.text = o.IsWeapon ? TextFormat.Weapon(o.weapon) : TextFormat.Item(o.item);
             if (priceText != null)
             {
-                priceText.text = o.sold ? "Vendu" : o.price + " sous";
+                priceText.text = o.sold ? "Sold" : o.price + " coins";
                 priceText.color = o.sold || coins >= o.price ? new Color(1f, 0.85f, 0.2f) : new Color(1f, 0.4f, 0.4f);
             }
             if (soldOverlay != null) soldOverlay.SetActive(o.sold);
@@ -53,7 +53,7 @@ namespace Slopocalypse
                 lockButton.onClick.RemoveAllListeners();
                 lockButton.onClick.AddListener(() => panel.ToggleLock(offer));
             }
-            if (lockText != null) lockText.text = o.locked ? "Verrouillé" : "Verrouiller";
+            if (lockText != null) lockText.text = o.locked ? "Locked" : "Lock";
         }
 
         public void OnPointerEnter(PointerEventData eventData)

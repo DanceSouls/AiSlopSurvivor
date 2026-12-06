@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: CasqueDeChantier
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.ItemDefinition
   id: casque
-  displayName: Casque de Chantier
+  displayName: "Hard Hat"
   description: 
   rarity: 0
   basePrice: 10

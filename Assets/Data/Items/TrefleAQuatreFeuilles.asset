@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: TrefleAQuatreFeuilles
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.ItemDefinition
   id: trefle
-  displayName: "Tr\xE8fle \xE0 Quatre Feuilles"
+  displayName: "Four-Leaf Clover"
   description: 
   rarity: 0
   basePrice: 10

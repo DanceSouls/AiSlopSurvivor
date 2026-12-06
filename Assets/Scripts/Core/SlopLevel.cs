@@ -6,7 +6,7 @@ namespace Slopocalypse
     public enum SlopEffect { EnemyHp, EnemySpeed, EnemyDamage, RangedFireRate, ExtraElites, ArmoredChance, ExtraDecoys }
 
     /// <summary>
-    /// "Niveau de Slop" (GDD 5): enemy power added by Token backlashes.
+    /// Slop level (GDD 5): enemy power added by Token backlashes.
     /// Full power during the wave, then 40 % stays permanently (capped).
     /// </summary>
     public class SlopLevel
@@ -56,13 +56,13 @@ namespace Slopocalypse
         {
             switch (e)
             {
-                case SlopEffect.EnemyHp: return "PV ennemis";
-                case SlopEffect.EnemySpeed: return "Vitesse ennemis";
-                case SlopEffect.EnemyDamage: return "Dégâts ennemis";
-                case SlopEffect.RangedFireRate: return "Cadence ennemis à distance";
-                case SlopEffect.ExtraElites: return "Élites en plus";
-                case SlopEffect.ArmoredChance: return "Ennemis Surentraînés";
-                default: return "Hallucinations en plus";
+                case SlopEffect.EnemyHp: return "Enemy HP";
+                case SlopEffect.EnemySpeed: return "Enemy speed";
+                case SlopEffect.EnemyDamage: return "Enemy damage";
+                case SlopEffect.RangedFireRate: return "Enemy ranged fire rate";
+                case SlopEffect.ExtraElites: return "Extra elites";
+                case SlopEffect.ArmoredChance: return "Overtrained enemies";
+                default: return "Extra Hallucinations";
             }
         }
 
@@ -76,8 +76,8 @@ namespace Slopocalypse
 
         public string Describe()
         {
-            if (IsZero) return "Niveau de Slop : 0";
-            var sb = new StringBuilder("Niveau de Slop : ");
+            if (IsZero) return "Slop level: 0";
+            var sb = new StringBuilder("Slop level: ");
             bool first = true;
             for (int i = 0; i < Count; i++)
             {

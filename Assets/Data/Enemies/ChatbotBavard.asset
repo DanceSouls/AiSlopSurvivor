@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: ChatbotBavard
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.EnemyDefinition
   id: chatbot
-  displayName: Chatbot Bavard
-  description: "Tire des bulles de texte (\xAB Bien s\xFBr ! \xBB) en gardant ses distances."
+  displayName: "Chatterbox Chatbot"
+  description: "Shoots speech bubbles (\u201cOf course!\u201d) while keeping its distance."
   prefab: {fileID: 3264748235778752812, guid: c910f5c7b369e4c8ab65e95c1bcf7a64, type: 3}
   tags: 1
   isBoss: 0

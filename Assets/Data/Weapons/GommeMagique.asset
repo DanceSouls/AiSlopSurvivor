@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: GommeMagique
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.WeaponDefinition
   id: gomme
-  displayName: Gomme Magique
+  displayName: "Magic Eraser"
   description: 
   type: 0
   attack: 1
@@ -46,7 +46,7 @@ MonoBehaviour:
   bonusVsTag: 0
   bonusVsTagMultiplier: 1
   passive: 6
-  passiveText: efface les projectiles ennemis dans sa zone.
+  passiveText: "erases enemy projectiles in its area."
   prefab: {fileID: 3161588226385600008, guid: 5a2ac6248012e443aa5e3bd19a7b2daa, type: 3}
   projectilePrefab: {fileID: 0}
   lobPrefab: {fileID: 0}

@@ -141,15 +141,15 @@ namespace Slopocalypse.EditorTools
             hud.hpText = Txt(hpBack.transform, "HpText", "20 / 20", 26, TextAnchor.MiddleCenter, Color.white, FontStyle.Bold);
             Stretch(hud.hpText.gameObject);
 
-            hud.coinsText = Txt(root.transform, "CoinsText", "Sous : 0", 30, TextAnchor.MiddleLeft, Gold, FontStyle.Bold);
+            hud.coinsText = Txt(root.transform, "CoinsText", "Coins: 0", 30, TextAnchor.MiddleLeft, Gold, FontStyle.Bold);
             Place(hud.coinsText.gameObject, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(32f, -82f), new Vector2(420f, 40f));
 
-            hud.waveText = Txt(root.transform, "WaveText", "VAGUE 1", 40, TextAnchor.MiddleCenter, Accent, FontStyle.Bold);
+            hud.waveText = Txt(root.transform, "WaveText", "WAVE 1", 40, TextAnchor.MiddleCenter, Accent, FontStyle.Bold);
             Place(hud.waveText.gameObject, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -20f), new Vector2(500f, 50f));
             hud.timerText = Txt(root.transform, "TimerText", "20", 60, TextAnchor.MiddleCenter, Color.white, FontStyle.Bold);
             Place(hud.timerText.gameObject, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -70f), new Vector2(300f, 75f));
 
-            hud.killsText = Txt(root.transform, "KillsText", "Ennemis tués : 0", 28, TextAnchor.MiddleRight, Muted);
+            hud.killsText = Txt(root.transform, "KillsText", "Enemies killed: 0", 28, TextAnchor.MiddleRight, Muted);
             Place(hud.killsText.gameObject, new Vector2(1f, 1f), new Vector2(1f, 1f), new Vector2(-30f, -30f), new Vector2(420f, 40f));
 
             // Boss bar
@@ -167,10 +167,10 @@ namespace Slopocalypse.EditorTools
             hud.tokenFill = Bar(tokens.transform, "TokenBar", new Vector2(0f, 1f), new Vector2(0f, 1f), Vector2.zero, new Vector2(420f, 32f), TokenPurple, out Image tokenBack);
             hud.tokenText = Txt(tokenBack.transform, "TokenText", "Tokens 0 / 100", 20, TextAnchor.MiddleCenter, Color.white, FontStyle.Bold);
             Stretch(hud.tokenText.gameObject);
-            hud.tierText = Txt(tokens.transform, "TierText", "Palier : 25", 20, TextAnchor.MiddleLeft, new Color(0.85f, 0.7f, 1f));
+            hud.tierText = Txt(tokens.transform, "TierText", "Tier: 25", 20, TextAnchor.MiddleLeft, new Color(0.85f, 0.7f, 1f));
             Place(hud.tierText.gameObject, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(0f, -38f), new Vector2(620f, 28f));
             hud.tokenRoot = tokens;
-            hud.slopText = Txt(root.transform, "SlopText", "Niveau de Slop : 0", 18, TextAnchor.MiddleLeft, Muted);
+            hud.slopText = Txt(root.transform, "SlopText", "Slop level: 0", 18, TextAnchor.MiddleLeft, Muted);
             Place(hud.slopText.gameObject, new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(30f, 40f), new Vector2(1100f, 26f));
 
             // Toasts
@@ -181,7 +181,7 @@ namespace Slopocalypse.EditorTools
             Stretch(toast.text.gameObject);
 
             Text help = Txt(root.transform, "ControlsHint",
-                "Déplacement : ZQSD / WASD / flèches / stick   ·   Prompter : Espace / A   ·   Palier : 1 2 3 / molette / LB RB   ·   Stats : Tab   ·   Pause : Échap",
+                "Move: WASD / arrows / stick   ·   Prompter: Space / A   ·   Tier: 1 2 3 / scroll / LB RB   ·   Stats: Tab   ·   Pause: Esc",
                 18, TextAnchor.MiddleCenter, new Color(1f, 1f, 1f, 0.4f));
             Place(help.gameObject, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 10f), new Vector2(1700f, 26f));
 
@@ -229,7 +229,7 @@ namespace Slopocalypse.EditorTools
             StatsOverlay overlay = root.AddComponent<StatsOverlay>();
             Image box = Img(root.transform, "Box", new Color(0.08f, 0.07f, 0.12f, 0.92f));
             Place(box.gameObject, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(30f, 0f), new Vector2(390f, 880f));
-            Text title = Txt(box.transform, "Title", "Statistiques  (Tab)", 26, TextAnchor.MiddleCenter, Accent, FontStyle.Bold);
+            Text title = Txt(box.transform, "Title", "Stats  (Tab)", 26, TextAnchor.MiddleCenter, Accent, FontStyle.Bold);
             Place(title.gameObject, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -10f), new Vector2(370f, 40f));
             overlay.statsView = AddStatsView(box.transform, row, new Vector2(0f, -55f), new Vector2(360f, 810f));
             SavePrefab(root, StatsOverlayPrefabPath);
@@ -249,18 +249,18 @@ namespace Slopocalypse.EditorTools
 
             card.swatch = Img(root.transform, "Swatch", Color.white);
             Place(card.swatch.gameObject, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(14f, -14f), new Vector2(36f, 36f));
-            card.nameText = Txt(root.transform, "Name", "Offre", 21, TextAnchor.MiddleLeft, Color.white, FontStyle.Bold);
+            card.nameText = Txt(root.transform, "Name", "Offer", 21, TextAnchor.MiddleLeft, Color.white, FontStyle.Bold);
             Place(card.nameText.gameObject, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(58f, -10f), new Vector2(185f, 44f));
             card.typeText = Txt(root.transform, "Type", "", 15, TextAnchor.MiddleLeft, Muted);
             Place(card.typeText.gameObject, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(14f, -58f), new Vector2(227f, 24f));
             card.descriptionText = Txt(root.transform, "Description", "", 15, TextAnchor.UpperLeft, new Color(0.88f, 0.88f, 0.92f));
             Place(card.descriptionText.gameObject, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(14f, -88f), new Vector2(227f, 230f));
 
-            card.priceText = Txt(root.transform, "Price", "10 sous", 24, TextAnchor.MiddleCenter, Gold, FontStyle.Bold);
+            card.priceText = Txt(root.transform, "Price", "10 coins", 24, TextAnchor.MiddleCenter, Gold, FontStyle.Bold);
             Place(card.priceText.gameObject, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 92f), new Vector2(230f, 32f));
-            card.buyButton = Btn(root.transform, "BuyButton", "Acheter", new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 44f), new Vector2(180f, 44f), 22);
+            card.buyButton = Btn(root.transform, "BuyButton", "Buy", new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 44f), new Vector2(180f, 44f), 22);
             card.buyButton.gameObject.AddComponent<SelectRelay>();
-            card.lockButton = Btn(root.transform, "LockButton", "Verrouiller", new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 10f), new Vector2(180f, 28f), 16);
+            card.lockButton = Btn(root.transform, "LockButton", "Lock", new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 10f), new Vector2(180f, 28f), 16);
             ColorBlock cb = card.lockButton.colors;
             cb.normalColor = new Color(0.25f, 0.24f, 0.32f);
             cb.highlightedColor = new Color(0.4f, 0.38f, 0.5f);
@@ -270,7 +270,7 @@ namespace Slopocalypse.EditorTools
 
             Image sold = Img(root.transform, "SoldOverlay", new Color(0f, 0f, 0f, 0.65f));
             Stretch(sold.gameObject, 4f);
-            Text soldText = Txt(sold.transform, "Text", "VENDU", 36, TextAnchor.MiddleCenter, new Color(1f, 1f, 1f, 0.7f), FontStyle.Bold);
+            Text soldText = Txt(sold.transform, "Text", "SOLD", 36, TextAnchor.MiddleCenter, new Color(1f, 1f, 1f, 0.7f), FontStyle.Bold);
             Stretch(soldText.gameObject);
             card.soldOverlay = sold.gameObject;
             sold.gameObject.SetActive(false);
@@ -320,7 +320,7 @@ namespace Slopocalypse.EditorTools
             lrt.pivot = new Vector2(0f, 0.5f);
             lrt.offsetMin = new Vector2(20f, 20f);
             lrt.offsetMax = new Vector2(400f, -20f);
-            Text statsTitle = Txt(left.transform, "Title", "Statistiques", 26, TextAnchor.MiddleCenter, Accent, FontStyle.Bold);
+            Text statsTitle = Txt(left.transform, "Title", "Stats", 26, TextAnchor.MiddleCenter, Accent, FontStyle.Bold);
             Place(statsTitle.gameObject, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -10f), new Vector2(360f, 40f));
             shop.statsView = AddStatsView(left.transform, row, new Vector2(0f, -55f), new Vector2(360f, 960f));
 
@@ -336,16 +336,16 @@ namespace Slopocalypse.EditorTools
             Place(shop.detailTitle.gameObject, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(18f, -14f), new Vector2(364f, 60f));
             shop.detailBody = Txt(right.transform, "Body", "", 19, TextAnchor.UpperLeft, new Color(0.88f, 0.88f, 0.92f));
             Place(shop.detailBody.gameObject, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(18f, -84f), new Vector2(364f, 700f));
-            shop.sellButton = Btn(right.transform, "SellButton", "Vendre", new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 90f), new Vector2(340f, 52f), 22);
+            shop.sellButton = Btn(right.transform, "SellButton", "Sell", new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 90f), new Vector2(340f, 52f), 22);
             shop.sellText = ButtonLabel(shop.sellButton);
-            shop.fuseButton = Btn(right.transform, "FuseButton", "Fusionner", new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 26f), new Vector2(340f, 52f), 22);
+            shop.fuseButton = Btn(right.transform, "FuseButton", "Fuse", new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 26f), new Vector2(340f, 52f), 22);
             shop.fuseText = ButtonLabel(shop.fuseButton);
 
             // Center (between the two columns): center x offset = (400 - 420) / 2
             const float cx = -10f;
-            shop.titleText = Txt(root.transform, "Title", "BOUTIQUE", 34, TextAnchor.MiddleCenter, Accent, FontStyle.Bold);
+            shop.titleText = Txt(root.transform, "Title", "SHOP", 34, TextAnchor.MiddleCenter, Accent, FontStyle.Bold);
             Place(shop.titleText.gameObject, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(cx, -24f), new Vector2(1060f, 46f));
-            shop.coinsText = Txt(root.transform, "Coins", "0 sous", 38, TextAnchor.MiddleCenter, Gold, FontStyle.Bold);
+            shop.coinsText = Txt(root.transform, "Coins", "0 coins", 38, TextAnchor.MiddleCenter, Gold, FontStyle.Bold);
             Place(shop.coinsText.gameObject, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(cx, -74f), new Vector2(600f, 46f));
             shop.slopText = Txt(root.transform, "Slop", "", 17, TextAnchor.MiddleCenter, new Color(1f, 0.55f, 0.6f));
             Place(shop.slopText.gameObject, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(cx, -112f), new Vector2(1060f, 26f));
@@ -362,12 +362,12 @@ namespace Slopocalypse.EditorTools
             shop.offersContainer = offers.transform;
             shop.offerCardPrefab = card;
 
-            shop.rerollButton = Btn(root.transform, "RerollButton", "Relancer", new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(cx - 180f, -598f), new Vector2(340f, 58f), 24);
+            shop.rerollButton = Btn(root.transform, "RerollButton", "Reroll", new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(cx - 180f, -598f), new Vector2(340f, 58f), 24);
             shop.rerollText = ButtonLabel(shop.rerollButton);
-            shop.nextWaveButton = Btn(root.transform, "NextWaveButton", "Vague suivante ▶", new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(cx + 180f, -598f), new Vector2(340f, 58f), 24);
+            shop.nextWaveButton = Btn(root.transform, "NextWaveButton", "Next wave ▶", new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(cx + 180f, -598f), new Vector2(340f, 58f), 24);
             shop.firstSelected = shop.nextWaveButton;
 
-            shop.weaponsLabel = Txt(root.transform, "WeaponsLabel", "Armes", 22, TextAnchor.MiddleLeft, Color.white, FontStyle.Bold);
+            shop.weaponsLabel = Txt(root.transform, "WeaponsLabel", "Weapons", 22, TextAnchor.MiddleLeft, Color.white, FontStyle.Bold);
             Place(shop.weaponsLabel.gameObject, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(cx, -672f), new Vector2(1065f, 30f));
             GameObject weapons = UIObject("Weapons", root.transform);
             Place(weapons, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(cx, -704f), new Vector2(1065f, 62f));
@@ -381,7 +381,7 @@ namespace Slopocalypse.EditorTools
             shop.weaponsContainer = weapons.transform;
             shop.weaponSlotPrefab = weaponSlot;
 
-            Text itemsLabel = Txt(root.transform, "ItemsLabel", "Objets", 22, TextAnchor.MiddleLeft, Color.white, FontStyle.Bold);
+            Text itemsLabel = Txt(root.transform, "ItemsLabel", "Items", 22, TextAnchor.MiddleLeft, Color.white, FontStyle.Bold);
             Place(itemsLabel.gameObject, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(cx, -778f), new Vector2(1065f, 30f));
             GameObject items = UIObject("Items", root.transform);
             Place(items, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(cx, -810f), new Vector2(1065f, 250f));
@@ -404,13 +404,13 @@ namespace Slopocalypse.EditorTools
             Transform box = PanelFrame(root, new Vector2(1100f, 800f));
             GameOverPanel p = root.AddComponent<GameOverPanel>();
 
-            p.titleText = Txt(box, "Title", "Submergé par le Slop…", 50, TextAnchor.MiddleCenter, new Color(1f, 0.35f, 0.45f), FontStyle.Bold);
+            p.titleText = Txt(box, "Title", "Overwhelmed by Slop...", 50, TextAnchor.MiddleCenter, new Color(1f, 0.35f, 0.45f), FontStyle.Bold);
             Place(p.titleText.gameObject, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -36f), new Vector2(1040f, 70f));
             p.statsText = Txt(box, "Stats", "", 26, TextAnchor.UpperCenter, Color.white);
             Place(p.statsText.gameObject, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -120f), new Vector2(1040f, 330f));
             p.buildText = Txt(box, "Build", "", 20, TextAnchor.UpperLeft, new Color(0.85f, 0.85f, 0.9f));
             Place(p.buildText.gameObject, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -460f), new Vector2(1000f, 200f));
-            p.retryButton = Btn(box, "RetryButton", "Rejouer", new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(-175f, 36f), new Vector2(300f, 66f));
+            p.retryButton = Btn(box, "RetryButton", "Retry", new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(-175f, 36f), new Vector2(300f, 66f));
             p.menuButton = Btn(box, "MenuButton", "Menu", new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(175f, 36f), new Vector2(300f, 66f));
             p.firstSelected = p.retryButton;
 
@@ -425,8 +425,8 @@ namespace Slopocalypse.EditorTools
 
             Text title = Txt(box, "Title", "PAUSE", 56, TextAnchor.MiddleCenter, Accent, FontStyle.Bold);
             Place(title.gameObject, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -40f), new Vector2(500f, 80f));
-            p.resumeButton = Btn(box, "ResumeButton", "Reprendre", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, -10f), new Vector2(340f, 72f));
-            p.menuButton = Btn(box, "MenuButton", "Menu principal", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, -100f), new Vector2(340f, 72f));
+            p.resumeButton = Btn(box, "ResumeButton", "Resume", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, -10f), new Vector2(340f, 72f));
+            p.menuButton = Btn(box, "MenuButton", "Main Menu", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(0f, -100f), new Vector2(340f, 72f));
             p.firstSelected = p.resumeButton;
 
             SavePrefab(root, PausePrefabPath);
@@ -449,16 +449,16 @@ namespace Slopocalypse.EditorTools
 
             card.colorSwatch = Img(root.transform, "ColorSwatch", Color.white);
             Place(card.colorSwatch.gameObject, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(22f, -22f), new Vector2(46f, 46f));
-            card.nameText = Txt(root.transform, "Name", "Personnage", 30, TextAnchor.MiddleLeft, Color.white, FontStyle.Bold);
+            card.nameText = Txt(root.transform, "Name", "Character", 30, TextAnchor.MiddleLeft, Color.white, FontStyle.Bold);
             Place(card.nameText.gameObject, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(82f, -20f), new Vector2(280f, 50f));
             card.infoText = Txt(root.transform, "Info", "", 19, TextAnchor.UpperLeft, Muted);
             Place(card.infoText.gameObject, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(22f, -82f), new Vector2(336f, 110f));
-            card.recordText = Txt(root.transform, "Record", "I  Gris  ·  Record : 0", 18, TextAnchor.MiddleLeft, Color.white);
+            card.recordText = Txt(root.transform, "Record", "I  Gray  ·  Record: 0", 18, TextAnchor.MiddleLeft, Color.white);
             Place(card.recordText.gameObject, new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(22f, 14f), new Vector2(336f, 28f));
 
             Image lockImg = Img(root.transform, "LockOverlay", new Color(0f, 0f, 0f, 0.72f));
             Stretch(lockImg.gameObject, 6f);
-            card.lockText = Txt(lockImg.transform, "LockText", "VERROUILLÉ", 30, TextAnchor.MiddleCenter, new Color(1f, 1f, 1f, 0.85f), FontStyle.Bold);
+            card.lockText = Txt(lockImg.transform, "LockText", "LOCKED", 30, TextAnchor.MiddleCenter, new Color(1f, 1f, 1f, 0.85f), FontStyle.Bold);
             Stretch(card.lockText.gameObject, 10f);
             card.lockOverlay = lockImg.gameObject;
 
@@ -490,10 +490,10 @@ namespace Slopocalypse.EditorTools
 
             Text title = Txt(root.transform, "Title", "SLOPOCALYPSE", 110, TextAnchor.MiddleCenter, Accent, FontStyle.Bold);
             Place(title.gameObject, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -50f), new Vector2(1400f, 140f));
-            Text subtitle = Txt(root.transform, "Subtitle", "Un humain. Un déluge de contenu généré. Survivez aux vagues d'IA Slop.",
+            Text subtitle = Txt(root.transform, "Subtitle", "One human. A flood of AI-generated content. Survive the waves of AI Slop.",
                 30, TextAnchor.MiddleCenter, Muted);
             Place(subtitle.gameObject, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -190f), new Vector2(1400f, 44f));
-            Text choose = Txt(root.transform, "ChooseLabel", "Choisissez votre personnage", 38, TextAnchor.MiddleCenter, Color.white, FontStyle.Bold);
+            Text choose = Txt(root.transform, "ChooseLabel", "Choose your character", 38, TextAnchor.MiddleCenter, Color.white, FontStyle.Bold);
             Place(choose.gameObject, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -255f), new Vector2(1000f, 50f));
 
             GameObject grid = UIObject("CharacterGrid", root.transform);
@@ -506,10 +506,10 @@ namespace Slopocalypse.EditorTools
             layout.childAlignment = TextAnchor.MiddleCenter;
             menu.cardContainer = grid.transform;
 
-            // Température (GDD 14)
+            // Temperature (GDD 14)
             menu.temperatureMinus = Btn(root.transform, "TemperatureMinus", "−", new Vector2(0.5f, 0f), new Vector2(0.5f, 0.5f), new Vector2(-400f, 140f), new Vector2(56f, 48f), 32);
             menu.temperaturePlus = Btn(root.transform, "TemperaturePlus", "+", new Vector2(0.5f, 0f), new Vector2(0.5f, 0.5f), new Vector2(400f, 140f), new Vector2(56f, 48f), 32);
-            menu.temperatureText = Txt(root.transform, "TemperatureText", "Température : 0", 28, TextAnchor.MiddleCenter, new Color(1f, 0.6f, 0.4f), FontStyle.Bold);
+            menu.temperatureText = Txt(root.transform, "TemperatureText", "Temperature: 0", 28, TextAnchor.MiddleCenter, new Color(1f, 0.6f, 0.4f), FontStyle.Bold);
             Place(menu.temperatureText.gameObject, new Vector2(0.5f, 0f), new Vector2(0.5f, 0.5f), new Vector2(0f, 140f), new Vector2(720f, 48f));
 
             menu.detailText = Txt(root.transform, "DetailText", "", 28, TextAnchor.MiddleCenter, Color.white);
@@ -518,7 +518,7 @@ namespace Slopocalypse.EditorTools
             menu.scoresText = Txt(root.transform, "ScoresText", "", 19, TextAnchor.LowerLeft, Muted);
             Place(menu.scoresText.gameObject, new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(30f, 30f), new Vector2(440f, 190f));
 
-            menu.quitButton = Btn(root.transform, "QuitButton", "Quitter", new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(-40f, 40f), new Vector2(220f, 64f));
+            menu.quitButton = Btn(root.transform, "QuitButton", "Quit", new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(-40f, 40f), new Vector2(220f, 64f));
 
             SavePrefab(root, MenuPrefabPath);
         }

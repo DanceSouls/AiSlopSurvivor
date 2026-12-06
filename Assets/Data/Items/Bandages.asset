@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Bandages
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.ItemDefinition
   id: bandages
-  displayName: Bandages
-  description: Fait main, sans IA.
+  displayName: "Bandages"
+  description: "Handmade, no AI."
   rarity: 0
   basePrice: 11
   inShop: 1

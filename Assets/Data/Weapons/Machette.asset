@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.WeaponDefinition
   id: machette
   displayName: Machette
-  description: "Rapide, port\xE9e courte."
+  description: "Fast, short range."
   type: 0
   attack: 1
   rarity: 0

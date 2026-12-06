@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: 05_Artiste
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.CharacterDefinition
   id: artiste
-  displayName: L'Artiste
-  bonusText: "Chance de crit, \xE9vasion"
-  malusText: "\u22128 PV max"
+  displayName: "The Artist"
+  bonusText: "Crit chance, dodge"
+  malusText: "-8 Max HP"
   color: {r: 0.9490196, g: 0.5019608, b: 0.7490196, a: 1}
   unlockCondition: 4
   unlockValue: 500

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: CarteDeFidelite
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.ItemDefinition
   id: carte_fidelite
-  displayName: "Carte de Fid\xE9lit\xE9"
+  displayName: "Loyalty Card"
   description: 
   rarity: 1
   basePrice: 12
@@ -24,6 +24,6 @@ MonoBehaviour:
   - stat: 24
     value: 10
   passive: 13
-  passiveText: "la premi\xE8re relance de chaque boutique est gratuite."
+  passiveText: "the first reroll in each shop is free."
   structure: 0
   structureCount: 1

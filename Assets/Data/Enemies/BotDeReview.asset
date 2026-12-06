@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: BotDeReview
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.EnemyDefinition
   id: review_bot
-  displayName: Bot de Review
-  description: "Arrive en groupes tr\xE8s rapides, tr\xE8s fragiles. \u2605\u2605\u2605\u2605\u2605"
+  displayName: "Review Bot"
+  description: "Arrives in very fast, very fragile groups. \u2605\u2605\u2605\u2605\u2605"
   prefab: {fileID: 4807357223357966001, guid: 3f9cefa88b789337790063e3390f58f3, type: 3}
   tags: 4
   isBoss: 0

@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: BrouilleurWiFi
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.WeaponDefinition
   id: brouilleur_wifi
-  displayName: Brouilleur Wi-Fi
-  description: Aura qui ralentit.
+  displayName: "Wi-Fi Jammer"
+  description: "Slowing aura."
   type: 2
   attack: 3
   rarity: 1
@@ -47,7 +47,7 @@ MonoBehaviour:
   bonusVsTag: 0
   bonusVsTagMultiplier: 1
   passive: 8
-  passiveText: les ennemis dans l'aura ne peuvent plus invoquer.
+  passiveText: "enemies in the aura can no longer summon."
   prefab: {fileID: 1502021323382916905, guid: 8778bc522f83f79e3ae734f4782cca2c, type: 3}
   projectilePrefab: {fileID: 0}
   lobPrefab: {fileID: 0}

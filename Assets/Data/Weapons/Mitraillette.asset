@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Mitraillette
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.WeaponDefinition
   id: mitraillette
-  displayName: Mitraillette
-  description: "Cadence \xE9norme, d\xE9g\xE2ts faibles, tir dispers\xE9."
+  displayName: "Submachine Gun"
+  description: "Very high fire rate, low damage, wide spread."
   type: 1
   attack: 0
   rarity: 0

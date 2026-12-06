@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: 01_Survivant
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.CharacterDefinition
   id: survivant
-  displayName: Le Survivant
-  bonusText: "\xC9quilibr\xE9, aucun bonus"
-  malusText: Aucun malus
+  displayName: "The Survivor"
+  bonusText: "Balanced, no bonuses"
+  malusText: "No penalties"
   color: {r: 0.2509804, g: 0.54901963, b: 1, a: 1}
   unlockCondition: 0
   unlockValue: 0

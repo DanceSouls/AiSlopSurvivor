@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Conserves
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.ItemDefinition
   id: conserves
-  displayName: Conserves
-  description: "Date de p\xE9remption : avant l'IA."
+  displayName: "Canned Food"
+  description: "Expiration date: before AI."
   rarity: 0
   basePrice: 10
   inShop: 1

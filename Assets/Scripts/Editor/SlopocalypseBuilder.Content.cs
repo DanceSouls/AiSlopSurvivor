@@ -334,9 +334,9 @@ namespace Slopocalypse.EditorTools
 
             theme.zones = new[]
             {
-                new ArenaTheme.Zone { name = "Ancien open space", floorColor = Hex("292633"), wallColor = Hex("5C5773"), obstacles = office },
-                new ArenaTheme.Zone { name = "Centre de données", floorColor = Hex("17202B"), wallColor = Hex("2E4A66"), obstacles = datacenter },
-                new ArenaTheme.Zone { name = "Ville saturée de pubs", floorColor = Hex("2B1F29"), wallColor = Hex("6E3A5C"), obstacles = city },
+                new ArenaTheme.Zone { name = "Old Office", floorColor = Hex("292633"), wallColor = Hex("5C5773"), obstacles = office },
+                new ArenaTheme.Zone { name = "Data Center", floorColor = Hex("17202B"), wallColor = Hex("2E4A66"), obstacles = datacenter },
+                new ArenaTheme.Zone { name = "Ad-Saturated City", floorColor = Hex("2B1F29"), wallColor = Hex("6E3A5C"), obstacles = city },
             };
             datacenter.SetActive(false);
             city.SetActive(false);

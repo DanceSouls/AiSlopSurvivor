@@ -66,11 +66,11 @@ namespace Slopocalypse
             int v = Mathf.Min(CurrentValue(c.unlockCondition), c.unlockValue);
             switch (c.unlockCondition)
             {
-                case UnlockCondition.ReachWave: return "Terminer la vague " + c.unlockValue + " (" + v + "/" + c.unlockValue + ")";
-                case UnlockCondition.PromptCount: return "Prompter " + c.unlockValue + " fois (" + v + "/" + c.unlockValue + ")";
-                case UnlockCondition.WaveWithoutTokens: return "Terminer la vague " + c.unlockValue + " sans Token (" + v + "/" + c.unlockValue + ")";
-                case UnlockCondition.TotalKills: return "Tuer " + c.unlockValue + " ennemis (" + v + "/" + c.unlockValue + ")";
-                case UnlockCondition.ScraperKills: return "Tuer " + c.unlockValue + " Scrapers (" + v + "/" + c.unlockValue + ")";
+                case UnlockCondition.ReachWave: return "Complete wave " + c.unlockValue + " (" + v + "/" + c.unlockValue + ")";
+                case UnlockCondition.PromptCount: return "Use the Prompter " + c.unlockValue + " times (" + v + "/" + c.unlockValue + ")";
+                case UnlockCondition.WaveWithoutTokens: return "Complete wave " + c.unlockValue + " without Tokens (" + v + "/" + c.unlockValue + ")";
+                case UnlockCondition.TotalKills: return "Kill " + c.unlockValue + " enemies (" + v + "/" + c.unlockValue + ")";
+                case UnlockCondition.ScraperKills: return "Kill " + c.unlockValue + " Scrapers (" + v + "/" + c.unlockValue + ")";
                 default: return "";
             }
         }
@@ -97,9 +97,23 @@ namespace Slopocalypse
                 if (!int.TryParse(p[0], out int wave) || !int.TryParse(p[1], out int kills)) continue;
                 float.TryParse(p[2], NumberStyles.Float, CultureInfo.InvariantCulture, out float time);
                 int.TryParse(p[4], out int temp);
-                list.Add(new Score { wave = wave, kills = kills, time = time, character = p[3], temperature = temp });
+                list.Add(new Score { wave = wave, kills = kills, time = time, character = EnglishCharacterName(p[3]), temperature = temp });
             }
             return list;
+        }
+
+        static string EnglishCharacterName(string name)
+        {
+            switch (name)
+            {
+                case "Le Survivant": return "The Survivor";
+                case "La Fermière": return "The Farmer";
+                case "Le Dev Repenti": return "The Repentant Developer";
+                case "Le Luddite": return "The Luddite";
+                case "L'Artiste": return "The Artist";
+                case "Le Hacker": return "The Hacker";
+                default: return name;
+            }
         }
 
         /// <summary>Keeps the top 5 (wave, then kills).</summary>

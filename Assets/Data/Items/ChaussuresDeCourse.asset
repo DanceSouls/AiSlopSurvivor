@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: ChaussuresDeCourse
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.ItemDefinition
   id: chaussures
-  displayName: Chaussures de Course
+  displayName: "Running Shoes"
   description: 
   rarity: 0
   basePrice: 11

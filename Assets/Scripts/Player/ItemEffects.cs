@@ -30,7 +30,7 @@ namespace Slopocalypse
                 int coins = Mathf.Min(3 * wave, 45) * farms;
                 P.Wallet.AddRaw(coins);
                 P.Health.Heal(Mathf.Max(1, Mathf.RoundToInt(P.Health.Max * 0.05f * farms)), false);
-                ToastUI.Show("Récolte de la ferme : +" + coins + " sous", new Color(0.5f, 0.9f, 0.4f));
+                ToastUI.Show("Farm harvest: +" + coins + " coins", new Color(0.5f, 0.9f, 0.4f));
             }
         }
 
@@ -40,7 +40,7 @@ namespace Slopocalypse
             if (firewallCharges > 0)
             {
                 firewallCharges--;
-                DamagePopup.SpawnText(P.Position, "Pare-feu", new Color(0.5f, 0.8f, 1f), 0.8f);
+                DamagePopup.SpawnText(P.Position, "Firewall", new Color(0.5f, 0.8f, 1f), 0.8f);
                 P.Health.SetInvulnerable(0.3f);
                 return true;
             }
@@ -49,7 +49,7 @@ namespace Slopocalypse
                 int shields = Count(ItemPassive.AntiPromptShield);
                 if (shields > 0 && Random.value < 1f - Mathf.Pow(0.75f, shields))
                 {
-                    DamagePopup.SpawnText(P.Position, "Prompt annulé", new Color(0.5f, 0.8f, 1f), 0.8f);
+                    DamagePopup.SpawnText(P.Position, "Prompt blocked", new Color(0.5f, 0.8f, 1f), 0.8f);
                     return true;
                 }
             }
@@ -67,7 +67,7 @@ namespace Slopocalypse
             {
                 firstAidUsed = true;
                 h.Heal(Mathf.Max(1, Mathf.RoundToInt(h.Max * 0.25f * Count(ItemPassive.FirstAidKit))));
-                ToastUI.Show("Kit de premiers secours !", DamagePopup.HealColor);
+                ToastUI.Show("First aid kit!", DamagePopup.HealColor);
             }
 
             if (!altF4Used && ratio < 0.35f && Count(ItemPassive.AltF4) > 0)
@@ -81,7 +81,7 @@ namespace Slopocalypse
                     e.Kill();
                     n++;
                 }
-                ToastUI.Show("Alt+F4 ! " + n + " ennemis fermés", new Color(1f, 0.55f, 0.1f));
+                ToastUI.Show("Alt+F4! " + n + " enemies closed", new Color(1f, 0.55f, 0.1f));
             }
         }
 
@@ -93,7 +93,7 @@ namespace Slopocalypse
             P.Health.SetHp(Mathf.Max(1, P.Health.Max / 2));
             P.Health.SetInvulnerable(2f);
             Combat.EraseEnemyProjectiles(P.Position, 200f);
-            ToastUI.Show("Ctrl+Z : mort annulée !", new Color(1f, 0.55f, 0.1f));
+            ToastUI.Show("Ctrl+Z: death undone!", new Color(1f, 0.55f, 0.1f));
             return true;
         }
 
@@ -105,7 +105,7 @@ namespace Slopocalypse
             float elemental = Mathf.Max(0f, 1f + P.Stats.Get(StatType.ElementalDamage) / 100f);
             Combat.EnemiesInRadius(e.transform.position, 2.5f, scratch, e);
             foreach (Enemy other in scratch) other.ApplyBurn(4f * elemental, 3f, null);
-            if (scratch.Count > 0) DamagePopup.SpawnText(e.transform.position, "Virus !", new Color(0.4f, 1f, 0.4f), 0.6f);
+            if (scratch.Count > 0) DamagePopup.SpawnText(e.transform.position, "Virus!", new Color(0.4f, 1f, 0.4f), 0.6f);
         }
     }
 }

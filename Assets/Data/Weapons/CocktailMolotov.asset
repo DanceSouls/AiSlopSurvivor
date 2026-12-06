@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.WeaponDefinition
   id: molotov
   displayName: Cocktail Molotov
-  description: "Cr\xE9e une flaque enflamm\xE9e."
+  description: "Creates a pool of fire."
   type: 2
   attack: 2
   rarity: 0

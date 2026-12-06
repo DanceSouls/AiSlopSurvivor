@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: 02_Fermiere
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.CharacterDefinition
   id: fermiere
-  displayName: "La Fermi\xE8re"
-  bonusText: "Gain de sous, r\xE9g\xE9n\xE9ration, d\xE9marre avec un Potager"
-  malusText: "\u221210 % d\xE9g\xE2ts"
+  displayName: "The Farmer"
+  bonusText: "Coin gain, regeneration, starts with a Garden"
+  malusText: "-10% damage"
   color: {r: 0.4, g: 0.8, b: 0.3019608, a: 1}
   unlockCondition: 1
   unlockValue: 5

@@ -46,7 +46,7 @@ namespace Slopocalypse
         public float mutationBaseChance = 0.05f;
         public float mutationChancePerWave = 0.01f;
 
-        [Header("Difficulty (Température, GDD 14)")]
+        [Header("Difficulty (Temperature, GDD 14)")]
         public float temperatureStatPerLevel = 0.1f;
         public float temperatureSpawnPerLevel = 0.06f;
 

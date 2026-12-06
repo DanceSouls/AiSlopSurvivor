@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Hallucination
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.EnemyDefinition
   id: hallucination
-  displayName: Hallucination
-  description: "Appara\xEEt et dispara\xEEt ; certaines copies sont inoffensives, une seule est r\xE9elle."
+  displayName: "Hallucination"
+  description: "Appears and disappears; some copies are harmless, only one is real."
   prefab: {fileID: 2043200980808864180, guid: 6118def9c1f8f05ceb664a38db6dd7cb, type: 3}
   tags: 64
   isBoss: 0

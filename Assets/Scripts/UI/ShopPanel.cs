@@ -78,7 +78,7 @@ namespace Slopocalypse
             }
             selectedWeapon = null;
             selectedItem = null;
-            if (titleText != null) titleText.text = "BOUTIQUE  ·  Vague " + wave + " terminée";
+            if (titleText != null) titleText.text = "SHOP  ·  Wave " + wave + " complete";
             shop.Open(wave);
             ShowNothing();
             if (EventSystem.current != null && nextWaveButton != null) EventSystem.current.SetSelectedGameObject(nextWaveButton.gameObject);
@@ -96,9 +96,9 @@ namespace Slopocalypse
             spawned.Clear();
 
             int coins = Player.Wallet.Coins;
-            if (coinsText != null) coinsText.text = coins + " sous";
+            if (coinsText != null) coinsText.text = coins + " coins";
             if (slopText != null) slopText.text = GM.Slop.Describe();
-            if (rerollText != null) rerollText.text = shop.RerollCost == 0 ? "Relancer (gratuit)  [R]" : "Relancer (" + shop.RerollCost + ")  [R]";
+            if (rerollText != null) rerollText.text = shop.RerollCost == 0 ? "Reroll (free)  [R]" : "Reroll (" + shop.RerollCost + ")  [R]";
 
             foreach (ShopOffer o in shop.Offers)
             {
@@ -109,13 +109,13 @@ namespace Slopocalypse
 
             // Weapons
             IReadOnlyList<Weapon> weapons = Player.Weapons.Weapons;
-            if (weaponsLabel != null) weaponsLabel.text = "Armes (" + weapons.Count + "/" + Player.Weapons.maxSlots + ")";
+            if (weaponsLabel != null) weaponsLabel.text = "Weapons (" + weapons.Count + "/" + Player.Weapons.maxSlots + ")";
             if (selectedWeapon != null && !ContainsWeapon(weapons, selectedWeapon)) selectedWeapon = null;
             foreach (Weapon w in weapons)
             {
                 Weapon captured = w;
                 InventorySlot slot = Instantiate(weaponSlotPrefab, weaponsContainer);
-                slot.Bind(TextFormat.WeaponTitle(w.Definition, w.Level), "Niv. " + w.Level, RarityInfo.Color(w.Definition.rarity),
+                slot.Bind(TextFormat.WeaponTitle(w.Definition, w.Level), "Lv. " + w.Level, RarityInfo.Color(w.Definition.rarity),
                     w.Definition.color, w == selectedWeapon, () => SelectWeapon(captured), () => ShowWeapon(captured));
                 spawned.Add(slot.gameObject);
             }
@@ -159,8 +159,8 @@ namespace Slopocalypse
 
         void ShowNothing()
         {
-            if (detailTitle != null) detailTitle.text = "Survolez une offre";
-            if (detailBody != null) detailBody.text = "Les flèches vertes et rouges à gauche montrent l'effet d'un achat sur vos stats.\n\nCliquez sur une arme ou un objet de votre inventaire pour le vendre (40 %) ou fusionner deux armes identiques.";
+            if (detailTitle != null) detailTitle.text = "Hover over an offer";
+            if (detailBody != null) detailBody.text = "The green and red arrows on the left show how a purchase affects your stats.\n\nClick a weapon or item in your inventory to sell it (40%) or fuse two identical weapons.";
             Refresh();
         }
 
@@ -173,8 +173,8 @@ namespace Slopocalypse
                 string body = o.IsWeapon ? TextFormat.Weapon(o.weapon) : TextFormat.Item(o.item);
                 if (o.IsWeapon && !Player.Weapons.HasFreeSlot)
                     body += Player.Weapons.FindFusionTargetForPurchase(o.weapon) != null
-                        ? "\n\n<color=#9AD8FF>Emplacements pleins : l'achat fusionnera avec votre exemplaire.</color>"
-                        : "\n\n<color=#FF8080>Emplacements pleins.</color>";
+                        ? "\n\n<color=#9AD8FF>Slots full: this purchase will fuse with your copy.</color>"
+                        : "\n\n<color=#FF8080>Slots full.</color>";
                 detailBody.text = body;
             }
             if (statsView != null) statsView.Refresh(Player.Stats, o.IsWeapon ? null : o.item.modifiers);
@@ -219,12 +219,12 @@ namespace Slopocalypse
             if (sellText != null && hasSel)
             {
                 int paid = selectedWeapon != null ? selectedWeapon.PurchasePrice : selectedItem.price;
-                sellText.text = "Vendre (+" + shop.SellPrice(paid) + ")  [V]";
+                sellText.text = "Sell (+" + shop.SellPrice(paid) + ")  [V]";
             }
             bool canFuse = selectedWeapon != null && Player.Weapons.FindFusionPartner(selectedWeapon) != null;
             if (fuseButton != null) fuseButton.gameObject.SetActive(selectedWeapon != null);
             if (fuseButton != null) fuseButton.interactable = canFuse;
-            if (fuseText != null) fuseText.text = canFuse ? "Fusionner  [F]" : "Fusion : 2 armes identiques";
+            if (fuseText != null) fuseText.text = canFuse ? "Fuse  [F]" : "Fuse: 2 identical weapons";
         }
 
         void SellSelected()

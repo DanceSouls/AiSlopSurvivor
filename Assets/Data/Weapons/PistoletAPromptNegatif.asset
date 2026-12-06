@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: PistoletAPromptNegatif
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.WeaponDefinition
   id: pistolet_prompt_negatif
-  displayName: "Pistolet \xE0 Prompt N\xE9gatif"
+  displayName: "Negative Prompt Pistol"
   description: 
   type: 1
   attack: 0
@@ -46,7 +46,7 @@ MonoBehaviour:
   bonusVsTag: 0
   bonusVsTagMultiplier: 1
   passive: 13
-  passiveText: "\xAB efface \xBB les ennemis sous 10 % de PV (hors boss)."
+  passiveText: "\u201cerases\u201d enemies below 10% HP (except bosses)."
   prefab: {fileID: 7192672969663727768, guid: 269ad9e4d5869dae398c7b7f9457acb5, type: 3}
   projectilePrefab: {fileID: 8983857220097250940, guid: b71c7e4dfc873fe5d96c436cb72fd57b, type: 3}
   lobPrefab: {fileID: 0}

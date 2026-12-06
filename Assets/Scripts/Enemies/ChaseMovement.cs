@@ -21,6 +21,12 @@ namespace Slopocalypse
         [Tooltip("Sideways wandering so swarms don't form a single line.")]
         public float wobble = 0.25f;
 
+        [Header("Facing")]
+        [Tooltip("How fast the enemy turns toward its movement direction (deg/sec).")]
+        public float turnSpeed = 720f;
+        [Tooltip("Set to true if the mesh's front faces -Z instead of +Z.")]
+        public bool invertForward;
+
         enum State { Chase, Windup, Lunge }
         State state;
         float timer, cooldown, phase;
@@ -39,39 +45,65 @@ namespace Slopocalypse
             Vector3 dir = toPlayer.sqrMagnitude > 0.0001f ? toPlayer.normalized : Vector3.zero;
             phase += dt;
             Vector3 side = new Vector3(-dir.z, 0f, dir.x) * Mathf.Sin(phase * 2f) * wobble;
-            if (!canLunge) return (dir + side).normalized * enemy.CurrentSpeed;
 
-            switch (state)
+            Vector3 velocity;
+            Vector3 faceDir = dir;
+
+            if (!canLunge)
             {
-                case State.Windup:
-                    timer -= dt;
-                    if (timer <= 0f)
-                    {
-                        state = State.Lunge;
-                        timer = lungeDuration;
-                        lungeDir = dir;
-                    }
-                    return Vector3.zero;
-
-                case State.Lunge:
-                    timer -= dt;
-                    if (timer <= 0f)
-                    {
-                        state = State.Chase;
-                        cooldown = lungeCooldown;
-                    }
-                    return lungeDir * enemy.CurrentSpeed * lungeSpeedMultiplier;
-
-                default:
-                    cooldown -= dt;
-                    if (cooldown <= 0f && toPlayer.sqrMagnitude < lungeTriggerDistance * lungeTriggerDistance)
-                    {
-                        state = State.Windup;
-                        timer = windupTime;
-                        if (enemy.Flash != null) enemy.Flash.Flash(windupTime, windupColor);
-                    }
-                    return (dir + side).normalized * enemy.CurrentSpeed;
+                velocity = (dir + side).normalized * enemy.CurrentSpeed;
             }
+            else
+            {
+                switch (state)
+                {
+                    case State.Windup:
+                        timer -= dt;
+                        if (timer <= 0f)
+                        {
+                            state = State.Lunge;
+                            timer = lungeDuration;
+                            lungeDir = dir;
+                        }
+                        velocity = Vector3.zero;
+                        break;
+
+                    case State.Lunge:
+                        timer -= dt;
+                        if (timer <= 0f)
+                        {
+                            state = State.Chase;
+                            cooldown = lungeCooldown;
+                        }
+                        velocity = lungeDir * enemy.CurrentSpeed * lungeSpeedMultiplier;
+                        faceDir = lungeDir.sqrMagnitude > 0.0001f ? lungeDir.normalized : dir;
+                        break;
+
+                    default:
+                        cooldown -= dt;
+                        if (cooldown <= 0f && toPlayer.sqrMagnitude < lungeTriggerDistance * lungeTriggerDistance)
+                        {
+                            state = State.Windup;
+                            timer = windupTime;
+                            if (enemy.Flash != null) enemy.Flash.Flash(windupTime, windupColor);
+                        }
+                        velocity = (dir + side).normalized * enemy.CurrentSpeed;
+                        break;
+                }
+            }
+
+            RotateToward(faceDir, dt);
+            return velocity;
+        }
+
+        void RotateToward(Vector3 dir, float dt)
+        {
+            if (dir.sqrMagnitude <= 0.0001f) return;
+            Vector3 flatDir = new Vector3(dir.x, 0f, dir.z).normalized;
+            if (invertForward) flatDir = -flatDir;
+
+            Quaternion targetRot = Quaternion.LookRotation(flatDir, Vector3.up);
+            transform.rotation = Quaternion.RotateTowards(transform.rotation, targetRot, turnSpeed * dt);
         }
     }
 }

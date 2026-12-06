@@ -49,10 +49,10 @@ namespace Slopocalypse
             }
 
             int coins = p.Wallet.Coins;
-            if (coins != lastCoins && coinsText != null) coinsText.text = "Sous : " + coins;
+            if (coins != lastCoins && coinsText != null) coinsText.text = "Coins: " + coins;
             lastCoins = coins;
 
-            if (gm.Wave != lastWave && waveText != null) waveText.text = "VAGUE " + gm.Wave;
+            if (gm.Wave != lastWave && waveText != null) waveText.text = "WAVE " + gm.Wave;
             lastWave = gm.Wave;
 
             if (timerText != null)
@@ -75,7 +75,7 @@ namespace Slopocalypse
                 }
             }
 
-            if (gm.Kills != lastKills && killsText != null) killsText.text = "Ennemis tués : " + gm.Kills;
+            if (gm.Kills != lastKills && killsText != null) killsText.text = "Enemies killed: " + gm.Kills;
             lastKills = gm.Kills;
 
             TokenSystem tk = p.Tokens;
@@ -88,7 +88,7 @@ namespace Slopocalypse
                 if (tierText != null)
                 {
                     bool ready = tk.Tokens >= tk.SelectedCost;
-                    tierText.text = "Palier : " + tk.SelectedCost + " (" + tk.SelectedPowerLabel + ")   [1/2/3]  Prompter : Espace";
+                    tierText.text = "Tier: " + tk.SelectedCost + " (" + tk.SelectedPowerLabel + ")   [1/2/3]  Prompter: Space";
                     tierText.color = ready ? new Color(0.85f, 0.7f, 1f) : new Color(0.6f, 0.6f, 0.65f);
                 }
             }

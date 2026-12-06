@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: DataCenterAmbulant
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.EnemyDefinition
   id: boss_datacenter
-  displayName: Le Data Center Ambulant
-  description: "Immense machine qui lib\xE8re des vagues de drones et de spams, avec des zones de chaleur au sol."
+  displayName: "The Walking Data Center"
+  description: "Huge machine that unleashes waves of drones and spam, with heat zones on the ground."
   prefab: {fileID: 1301831048555126304, guid: 133d0b6a4283c11f994f3ca1cfeaed23, type: 3}
   tags: 1
   isBoss: 1

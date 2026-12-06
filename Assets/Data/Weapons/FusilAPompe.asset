@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: FusilAPompe
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.WeaponDefinition
   id: fusil_a_pompe
-  displayName: "Fusil \xE0 pompe"
-  description: "Plusieurs plombs ; tr\xE8s fort de pr\xE8s."
+  displayName: "Shotgun"
+  description: "Multiple pellets; devastating up close."
   type: 1
   attack: 0
   rarity: 0

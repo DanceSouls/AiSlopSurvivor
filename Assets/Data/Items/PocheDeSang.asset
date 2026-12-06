@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: PocheDeSang
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.ItemDefinition
   id: poche_sang
-  displayName: Poche de Sang
+  displayName: "Blood Bag"
   description: 
   rarity: 0
   basePrice: 11

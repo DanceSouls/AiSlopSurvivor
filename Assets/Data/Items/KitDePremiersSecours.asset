@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: KitDePremiersSecours
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.ItemDefinition
   id: kit_secours
-  displayName: Kit de Premiers Secours
+  displayName: "First Aid Kit"
   description: 
   rarity: 1
   basePrice: 13
@@ -24,6 +24,6 @@ MonoBehaviour:
   - stat: 1
     value: 3
   passive: 2
-  passiveText: 'sous 30 % de PV : soigne 25 % (une fois par vague).'
+  passiveText: "below 30% HP: heals 25% (once per wave)."
   structure: 0
   structureCount: 1

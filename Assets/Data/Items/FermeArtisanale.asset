@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: FermeArtisanale
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.ItemDefinition
   id: ferme
-  displayName: Ferme Artisanale
-  description: Bio, locale, authentique.
+  displayName: "Homemade Farm"
+  description: "Organic, local, authentic."
   rarity: 1
   basePrice: 13
   inShop: 1
@@ -26,6 +26,6 @@ MonoBehaviour:
   - stat: 11
     value: -5
   passive: 1
-  passiveText: "fin de vague : r\xE9colte (+3 sous par vague \xE9coul\xE9e, plafonn\xE9) et soin de 5 % des PV."
+  passiveText: "end of wave: harvest (+3 coins per wave elapsed, capped) and heal 5% HP."
   structure: 0
   structureCount: 1

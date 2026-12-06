@@ -15,7 +15,7 @@ namespace Slopocalypse
         public Color windupColor = Color.white;
         [Tooltip("Chance to say a line when shooting (GDD 2.2).")]
         [Range(0f, 1f)] public float talkChance = 0.25f;
-        public string[] lines = { "Bien sûr !", "Excellente question !", "Voici ce que j'ai trouvé…", "Je comprends tout à fait.", "En tant qu'IA…" };
+        public string[] lines = { "Of course!", "Excellent question!", "Here's what I found...", "I completely understand.", "As an AI..." };
 
         float fireTimer, strafeSign = 1f, strafeTimer;
         bool windingUp;

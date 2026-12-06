@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: LePrompteur
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.WeaponDefinition
   id: prompteur
-  displayName: Le Prompteur
+  displayName: "The Prompter"
   description: 
   type: 1
   attack: 0
@@ -46,7 +46,7 @@ MonoBehaviour:
   bonusVsTag: 0
   bonusVsTagMultiplier: 1
   passive: 16
-  passiveText: "change de mode de tir selon les Tokens d\xE9pens\xE9s (25 : rafale, 50 : explosif, 100 : laser)."
+  passiveText: "changes firing mode based on Tokens spent (25: burst, 50: explosive, 100: laser)."
   prefab: {fileID: 2072413643351391203, guid: f2987ea3b9d588b9a916559744dc82dd, type: 3}
   projectilePrefab: {fileID: 8430091976965004010, guid: 9724684d5648a9e36883244b3cc77d3b, type: 3}
   lobPrefab: {fileID: 0}

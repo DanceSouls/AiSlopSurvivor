@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: PondeurDeSpam
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.EnemyDefinition
   id: pondeur
-  displayName: Pondeur de Spam
-  description: "G\xE9n\xE8re de petits spams en continu tant qu'il vit."
+  displayName: "Spam Spawner"
+  description: "Continuously spawns small spam as long as it lives."
   prefab: {fileID: 8802357858346284182, guid: ba604da4fbb803d5296ed8b381edefa1, type: 3}
   tags: 128
   isBoss: 0

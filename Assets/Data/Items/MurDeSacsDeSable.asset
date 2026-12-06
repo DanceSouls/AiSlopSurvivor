@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: MurDeSacsDeSable
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.ItemDefinition
   id: sacs_sable
-  displayName: Mur de Sacs de Sable
+  displayName: "Sandbag Wall"
   description: 
   rarity: 0
   basePrice: 10

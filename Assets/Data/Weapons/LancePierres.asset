@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: LancePierres
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.WeaponDefinition
   id: lance_pierres
-  displayName: Lance-pierres
-  description: "Bon march\xE9 ; id\xE9al pour d\xE9buter un build \xE0 projectiles."
+  displayName: "Slingshot"
+  description: "Cheap; ideal for a projectile build."
   type: 1
   attack: 0
   rarity: 0

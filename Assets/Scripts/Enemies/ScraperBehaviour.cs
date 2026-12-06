@@ -32,7 +32,7 @@ namespace Slopocalypse
                         stolen += target.value;
                         target.Steal();
                         target = null;
-                        DamagePopup.SpawnText(transform.position, "Données aspirées", new Color(0.5f, 1f, 0.6f), 0.6f);
+                        DamagePopup.SpawnText(transform.position, "Data vacuumed", new Color(0.5f, 1f, 0.6f), 0.6f);
                     }
                     else return to.normalized * enemy.CurrentSpeed;
                 }

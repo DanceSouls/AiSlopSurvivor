@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: BouclierAntiPrompt
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.ItemDefinition
   id: bouclier_anti_prompt
-  displayName: Bouclier Anti-Prompt
+  displayName: "Anti-Prompt Shield"
   description: 
   rarity: 1
   basePrice: 13
@@ -24,6 +24,6 @@ MonoBehaviour:
   - stat: 10
     value: 8
   passive: 5
-  passiveText: "les attaques \xAB texte \xBB des chatbots ont 25 % de chance d'\xEAtre annul\xE9es."
+  passiveText: "chatbot \u201ctext\u201d attacks have a 25% chance to be canceled."
   structure: 0
   structureCount: 1

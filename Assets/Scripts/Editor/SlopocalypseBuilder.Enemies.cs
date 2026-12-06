@@ -19,51 +19,51 @@ namespace Slopocalypse.EditorTools
             var set = new EnemySet();
             var regular = new List<EnemyDefinition>();
 
-            // Blob de Slop
+            // Slop Blob
             Enemy blob = EnemyPrefab("BlobDeSlop", PrimitiveType.Sphere, Vector3.one, "8C40D9", 0.5f, 0.5f, go => go.AddComponent<ChaseMovement>());
-            EnemyDefinition blobDef = E("BlobDeSlop", "blob", "Blob de Slop", "Fonce lentement sur le joueur ; nombreux, peu de PV.", blob,
+            EnemyDefinition blobDef = E("BlobDeSlop", "blob", "Slop Blob", "Slowly charges at the player; numerous, low HP.", blob,
                 10, 1, 150f, 1, 1, 10f, EnemyTag.None, null);
             regular.Add(blobDef);
 
-            // Main à Six Doigts
+            // Six-Fingered Hand
             Enemy hand = EnemyPrefab("MainASixDoigts", PrimitiveType.Cube, Vector3.one * 0.7f, "FF73B3", 0.35f, 0.35f, go =>
             {
                 ChaseMovement c = go.AddComponent<ChaseMovement>();
                 c.canLunge = true;
             });
-            regular.Add(E("MainASixDoigts", "six_fingers", "Main à Six Doigts", "Se jette sur le joueur et peut le ralentir en s'agrippant.", hand,
+            regular.Add(E("MainASixDoigts", "six_fingers", "Six-Fingered Hand", "Lunges at the player and can slow them by grabbing on.", hand,
                 6, 2, 220f, 1, 2, 6f, EnemyTag.SixFingers | EnemyTag.Small, d =>
                 {
                     d.slowOnHit = 0.4f;
                     d.slowDuration = 1f;
                 }));
 
-            // Chatbot Bavard
+            // Chatterbox Chatbot
             Enemy chatbot = EnemyPrefab("ChatbotBavard", PrimitiveType.Cylinder, new Vector3(0.9f, 0.6f, 0.9f), "26BFBF", 0.45f, 0.6f, go =>
                 go.AddComponent<RangedAttacker>().projectilePrefab = s.chatBubble);
-            regular.Add(E("ChatbotBavard", "chatbot", "Chatbot Bavard", "Tire des bulles de texte (« Bien sûr ! ») en gardant ses distances.", chatbot,
+            regular.Add(E("ChatbotBavard", "chatbot", "Chatterbox Chatbot", "Shoots speech bubbles (“Of course!”) while keeping its distance.", chatbot,
                 14, 1, 125f, 2, 3, 4f, EnemyTag.Mechanical, null));
 
             // Scraper Voleur
             Enemy scraper = EnemyPrefab("Scraper", PrimitiveType.Cube, new Vector3(0.6f, 0.7f, 0.9f), "2E8B57", 0.4f, 0.35f, go => go.AddComponent<ScraperBehaviour>());
-            regular.Add(E("Scraper", "scraper", "Scraper", "Vole des sous au sol, puis s'enfuit ; tuez-le pour les récupérer.", scraper,
+            regular.Add(E("Scraper", "scraper", "Scraper", "Steals coins from the ground, then flees; kill it to get them back.", scraper,
                 12, 1, 260f, 2, 4, 3f, EnemyTag.Mechanical, null));
 
-            // Pondeur de Spam + Spam minion
+            // Spam Spawner + Spam minion
             Enemy pondeur = EnemyPrefab("PondeurDeSpam", PrimitiveType.Cylinder, new Vector3(1.2f, 0.5f, 1.2f), "B36B2E", 0.6f, 0.5f, go => go.AddComponent<SummonerBehaviour>());
-            regular.Add(E("PondeurDeSpam", "pondeur", "Pondeur de Spam", "Génère de petits spams en continu tant qu'il vit.", pondeur,
+            regular.Add(E("PondeurDeSpam", "pondeur", "Spam Spawner", "Continuously spawns small spam as long as it lives.", pondeur,
                 30, 1, 100f, 3, 5, 2f, EnemyTag.Summoner, null));
 
             Enemy spam = EnemyPrefab("Spam", PrimitiveType.Sphere, Vector3.one * 0.45f, "D9B3FF", 0.225f, 0.225f, go => go.AddComponent<ChaseMovement>().wobble = 0.4f);
-            set.spam = E("Spam", "spam", "Spam", "Message indésirable.", spam, 3, 1, 280f, 1, 1, 0f, EnemyTag.Small, d =>
+            set.spam = E("Spam", "spam", "Spam", "Unwanted message.", spam, 3, 1, 280f, 1, 1, 0f, EnemyTag.Small, d =>
             {
                 d.coinDropChance = 0.3f;
                 d.canBeElite = false;
             });
 
-            // Bot de Review (swarm)
+            // Review Bot (swarm)
             Enemy review = EnemyPrefab("BotDeReview", PrimitiveType.Cube, Vector3.one * 0.45f, "FFE14D", 0.225f, 0.225f, go => go.AddComponent<ChaseMovement>().wobble = 0.15f);
-            regular.Add(E("BotDeReview", "review_bot", "Bot de Review", "Arrive en groupes très rapides, très fragiles. ★★★★★", review,
+            regular.Add(E("BotDeReview", "review_bot", "Review Bot", "Arrives in very fast, very fragile groups. ★★★★★", review,
                 3, 1, 350f, 1, 6, 3f, EnemyTag.Small, d =>
                 {
                     d.coinDropChance = 0.6f;
@@ -73,24 +73,24 @@ namespace Slopocalypse.EditorTools
 
             // Hallucination (decoys)
             Enemy hallu = EnemyPrefab("Hallucination", PrimitiveType.Capsule, Vector3.one * 0.7f, "BFD9FF", 0.35f, 0.7f, go => go.AddComponent<HallucinationBehaviour>());
-            regular.Add(E("Hallucination", "hallucination", "Hallucination", "Apparaît et disparaît ; certaines copies sont inoffensives, une seule est réelle.", hallu,
+            regular.Add(E("Hallucination", "hallucination", "Hallucination", "Appears and disappears; some copies are harmless, only one is real.", hallu,
                 16, 2, 170f, 2, 6, 2f, EnemyTag.Hallucination, null));
 
             // Deepfake
             Enemy deepfake = EnemyPrefab("Deepfake", PrimitiveType.Capsule, Vector3.one * 0.8f, "992E2E", 0.4f, 0.8f, go =>
                 go.AddComponent<DeepfakeBehaviour>().projectilePrefab = s.enemyBullet);
-            regular.Add(E("Deepfake", "deepfake", "Deepfake", "Copie les déplacements du joueur et tire avec une arme volée.", deepfake,
+            regular.Add(E("Deepfake", "deepfake", "Deepfake", "Copies the player's movement and shoots with a stolen weapon.", deepfake,
                 24, 2, 200f, 3, 7, 2f, EnemyTag.None, null));
 
-            // Générateur d'Images
+            // Image Generator
             Enemy imageGen = EnemyPrefab("GenerateurDImages", PrimitiveType.Cube, new Vector3(1.2f, 1f, 1.2f), "E040E0", 0.6f, 0.5f, go =>
                 go.AddComponent<ImageGeneratorBehaviour>().puddlePrefab = s.slopPuddle);
-            regular.Add(E("GenerateurDImages", "image_gen", "Générateur d'Images", "Crée des flaques de slop au sol qui infligent des dégâts.", imageGen,
+            regular.Add(E("GenerateurDImages", "image_gen", "Image Generator", "Creates pools of Slop on the ground that deal damage.", imageGen,
                 35, 2, 90f, 3, 8, 2f, EnemyTag.Mechanical, null));
 
-            // Drone Livreur (flies through walls: trigger collider)
+            // Delivery Drone (flies through walls: trigger collider)
             Enemy droneE = EnemyPrefab("DroneLivreur", PrimitiveType.Sphere, new Vector3(1.2f, 0.4f, 1.2f), "C8CCD4", 0.6f, 0.6f, go => go.AddComponent<DeliveryDroneBehaviour>(), true);
-            EnemyDefinition droneDef = E("DroneLivreur", "drone_livreur", "Drone Livreur", "Survole l'arène et largue des colis (caisses ou bombes).", droneE,
+            EnemyDefinition droneDef = E("DroneLivreur", "drone_livreur", "Delivery Drone", "Flies over the arena and drops packages (crates or bombs).", droneE,
                 15, 1, 250f, 2, 9, 1.5f, EnemyTag.Flying | EnemyTag.Mechanical, d =>
                 {
                     d.contactDamage = false;
@@ -100,9 +100,9 @@ namespace Slopocalypse.EditorTools
                 });
             regular.Add(droneDef);
 
-            // Modèle Surentraîné
+            // Overtrained Model
             Enemy tank = EnemyPrefab("ModeleSurentraine", PrimitiveType.Cube, Vector3.one * 1.6f, "3D4B5C", 0.8f, 0.8f, go => go.AddComponent<ChargerBehaviour>(), false, 5f);
-            regular.Add(E("ModeleSurentraine", "surentraine", "Modèle Surentraîné", "Très lent, énorme réserve de PV, charge en ligne droite.", tank,
+            regular.Add(E("ModeleSurentraine", "surentraine", "Overtrained Model", "Very slow, enormous HP pool, charges in a straight line.", tank,
                 150, 4, 80f, 8, 10, 1f, EnemyTag.Mechanical | EnemyTag.Armored, d =>
                 {
                     d.knockbackResistance = 0.9f;
@@ -110,9 +110,9 @@ namespace Slopocalypse.EditorTools
                     d.groupMax = 1;
                 }));
 
-            // Assistant Collant
+            // Clingy Assistant
             Enemy assistant = EnemyPrefab("AssistantCollant", PrimitiveType.Cylinder, new Vector3(0.6f, 0.5f, 0.6f), "FFF066", 0.3f, 0.5f, go => go.AddComponent<SupportBehaviour>());
-            regular.Add(E("AssistantCollant", "assistant", "Assistant Collant", "Suit les autres ennemis et leur « propose son aide » : +20 % vitesse et dégâts.", assistant,
+            regular.Add(E("AssistantCollant", "assistant", "Clingy Assistant", "Follows other enemies and “offers to help”: +20% speed and damage.", assistant,
                 20, 1, 180f, 2, 12, 1.5f, EnemyTag.None, d =>
                 {
                     d.groupMin = 1;
@@ -125,10 +125,10 @@ namespace Slopocalypse.EditorTools
                 DataCenterBoss b = go.AddComponent<DataCenterBoss>();
                 b.heatZonePrefab = s.heatZone;
                 b.droneDefinition = droneDef;
-                b.phaseLines = new[] { "Le Data Center surchauffe !", "Refroidissement critique !" };
+                b.phaseLines = new[] { "The Data Center is overheating!", "Critical cooling!" };
             }, false, 50f, "Bosses");
-            EnemyDefinition dcDef = E("DataCenterAmbulant", "boss_datacenter", "Le Data Center Ambulant",
-                "Immense machine qui libère des vagues de drones et de spams, avec des zones de chaleur au sol.", dc,
+            EnemyDefinition dcDef = E("DataCenterAmbulant", "boss_datacenter", "The Walking Data Center",
+                "Huge machine that unleashes waves of drones and spam, with heat zones on the ground.", dc,
                 1200, 4, 60f, 40, 10, 0f, EnemyTag.Mechanical, BossSettings);
 
             Enemy fake = EnemyPrefab("FauxHumain", PrimitiveType.Capsule, Vector3.one * 1.3f, "CC3344", 0.65f, 1.3f, go =>
@@ -137,8 +137,8 @@ namespace Slopocalypse.EditorTools
                 b.projectilePrefab = s.enemyBullet;
                 b.phaseLines = new[] { "« Je suis plus humain que toi. »", "« Ton build m'appartient. »" };
             }, false, 50f, "Bosses");
-            EnemyDefinition fakeDef = E("FauxHumain", "boss_faux_humain", "Le Faux Humain",
-                "Un double parfait du joueur qui utilise des armes similaires aux siennes.", fake,
+            EnemyDefinition fakeDef = E("FauxHumain", "boss_faux_humain", "The Fake Human",
+                "A perfect double of the player that uses similar weapons.", fake,
                 2600, 5, 200f, 60, 20, 0f, EnemyTag.None, BossSettings);
 
             Enemy entity = EnemyPrefab("EntiteSlop", PrimitiveType.Sphere, Vector3.one * 4f, "6A0DAD", 2f, 2f, go =>
@@ -147,10 +147,10 @@ namespace Slopocalypse.EditorTools
                 b.projectilePrefab = s.bossOrb;
                 b.puddlePrefab = s.slopPuddle;
                 b.minionDefinition = blobDef;
-                b.phaseLines = new[] { "L'Entité Slop se démultiplie…", "PHASE FINALE : tout est contenu." };
+                b.phaseLines = new[] { "The Slop Entity is multiplying...", "FINAL PHASE: everything is contained." };
             }, false, 80f, "Bosses");
-            EnemyDefinition entityDef = E("EntiteSlop", "boss_entite", "L'Entité Slop",
-                "Boss final en plusieurs phases ; la run continue ensuite en mode infini.", entity,
+            EnemyDefinition entityDef = E("EntiteSlop", "boss_entite", "The Slop Entity",
+                "Multi-phase final boss; the run continues in endless mode afterward.", entity,
                 5200, 6, 100f, 100, 30, 0f, EnemyTag.None, BossSettings);
 
             set.regular = regular.ToArray();

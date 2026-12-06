@@ -185,8 +185,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.SlopEntityBoss
   phaseLines:
-  - "L'Entit\xE9 Slop se d\xE9multiplie\u2026"
-  - 'PHASE FINALE : tout est contenu.'
+  - "The Slop Entity is multiplying..."
+  - "FINAL PHASE: everything is contained."
   projectilePrefab: {fileID: 7902687270818082467, guid: b8f39c0eb75d4516cbe89a1b69d70827, type: 3}
   puddlePrefab: {fileID: 8472175626789263068, guid: fd71152a85ea09d11bebc2598c087493, type: 3}
   minionDefinition: {fileID: 11400000, guid: 5e7381da9df83bb43aacb2a8a6d9b106, type: 2}

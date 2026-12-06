@@ -36,9 +36,9 @@ namespace Slopocalypse
             switch (rarity)
             {
                 case Rarity.Rare: return "Rare";
-                case Rarity.Epic: return "Épique";
-                case Rarity.Legendary: return "Légendaire";
-                default: return "Commun";
+                case Rarity.Epic: return "Epic";
+                case Rarity.Legendary: return "Legendary";
+                default: return "Common";
             }
         }
     }

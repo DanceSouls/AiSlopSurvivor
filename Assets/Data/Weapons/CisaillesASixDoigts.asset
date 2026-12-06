@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: CisaillesASixDoigts
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.WeaponDefinition
   id: cisailles
-  displayName: "Cisailles \xE0 Six Doigts"
-  description: "Coupe les \xAB mains en trop \xBB."
+  displayName: "Six-Fingered Shears"
+  description: "Cuts off those extra hands."
   type: 0
   attack: 1
   rarity: 1
@@ -46,7 +46,7 @@ MonoBehaviour:
   bonusVsTag: 256
   bonusVsTagMultiplier: 1.5
   passive: 0
-  passiveText: "+50 % d\xE9g\xE2ts contre les Mains \xE0 Six Doigts."
+  passiveText: "+50% damage against Six-Fingered Hands."
   prefab: {fileID: 8244956254679734548, guid: 028cb97b546d6331e86969abb34775f6, type: 3}
   projectilePrefab: {fileID: 0}
   lobPrefab: {fileID: 0}

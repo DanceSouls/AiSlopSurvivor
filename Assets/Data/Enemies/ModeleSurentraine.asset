@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: ModeleSurentraine
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.EnemyDefinition
   id: surentraine
-  displayName: "Mod\xE8le Surentra\xEEn\xE9"
-  description: "Tr\xE8s lent, \xE9norme r\xE9serve de PV, charge en ligne droite."
+  displayName: "Overtrained Model"
+  description: "Very slow, enormous HP pool, charges in a straight line."
   prefab: {fileID: 6207247887696223253, guid: d2cc2a1b80574f7a7af66838d41ef6b8, type: 3}
   tags: 3
   isBoss: 0

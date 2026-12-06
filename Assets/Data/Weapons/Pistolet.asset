@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Pistolet
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.WeaponDefinition
   id: pistolet
-  displayName: Pistolet
-  description: "Arme de d\xE9part fiable. Un projectile, bonne cadence."
+  displayName: "Pistol"
+  description: "Reliable starter weapon. One projectile, good fire rate."
   type: 1
   attack: 0
   rarity: 0

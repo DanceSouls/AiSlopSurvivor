@@ -45,7 +45,7 @@ MeshFilter:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6927924645960965074}
-  m_Mesh: {fileID: 10206, guid: 0000000000000000e000000000000000, type: 0}
+  m_Mesh: {fileID: -2432090755550338912, guid: 1937bf7e0e76c6f41a23fdecf84814b8, type: 3}
 --- !u!136 &9779677089214282
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -94,7 +94,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 63b562e3192f5a15bab50a351ada7c51, type: 2}
+  - {fileID: 2100000, guid: 1c5f439ee927eff48b33a6b4fd432416, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -196,8 +196,8 @@ MonoBehaviour:
   windupColor: {r: 1, g: 1, b: 1, a: 1}
   talkChance: 0.25
   lines:
-  - "Bien s\xFBr !"
-  - Excellente question !
-  - "Voici ce que j'ai trouv\xE9\u2026"
-  - "Je comprends tout \xE0 fait."
-  - "En tant qu'IA\u2026"
+  - Of course!
+  - Excellent question!
+  - Here's what I found...
+  - I completely understand.
+  - As an AI...

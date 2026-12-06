@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: FiligraneInverse
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.ItemDefinition
   id: filigrane
-  displayName: "Filigrane Invers\xE9"
+  displayName: "Inverted Watermark"
   description: 
   rarity: 1
   basePrice: 13
@@ -24,6 +24,6 @@ MonoBehaviour:
   - stat: 5
     value: 5
   passive: 9
-  passiveText: "marque les ennemis touch\xE9s : +10 % d\xE9g\xE2ts subis."
+  passiveText: "marks enemies hit: they take +10% damage."
   structure: 0
   structureCount: 1

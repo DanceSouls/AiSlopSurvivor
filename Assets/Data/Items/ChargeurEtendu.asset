@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: ChargeurEtendu
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.ItemDefinition
   id: chargeur_etendu
-  displayName: "Chargeur \xC9tendu"
+  displayName: "Extended Magazine"
   description: 
   rarity: 1
   basePrice: 13
@@ -26,6 +26,6 @@ MonoBehaviour:
   - stat: 3
     value: -8
   passive: 8
-  passiveText: "les armes \xE0 distance ont +10 % de temps de rechargement."
+  passiveText: "ranged weapons have +10% reload time."
   structure: 0
   structureCount: 1

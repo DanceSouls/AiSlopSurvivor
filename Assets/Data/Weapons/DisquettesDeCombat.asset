@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: DisquettesDeCombat
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.WeaponDefinition
   id: disquettes
-  displayName: Disquettes de Combat
-  description: "Shurikens r\xE9tro qui rebondissent sur les bords de l'ar\xE8ne."
+  displayName: "Combat Floppies"
+  description: "Retro shurikens that bounce off arena walls."
   type: 1
   attack: 0
   rarity: 0

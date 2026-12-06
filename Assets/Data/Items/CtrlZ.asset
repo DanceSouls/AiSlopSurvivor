@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: CtrlZ
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.ItemDefinition
   id: ctrl_z
-  displayName: Ctrl+Z
+  displayName: "Ctrl+Z"
   description: 
   rarity: 3
   basePrice: 18
@@ -22,6 +22,6 @@ MonoBehaviour:
   color: {r: 0.2901961, g: 0.5647059, b: 0.8862745, a: 1}
   modifiers: []
   passive: 17
-  passiveText: 'une fois par run : annule votre mort, rend 50 % des PV et efface les projectiles ennemis.'
+  passiveText: "once per run: undo your death, restore 50% HP, and erase enemy projectiles."
   structure: 0
   structureCount: 1

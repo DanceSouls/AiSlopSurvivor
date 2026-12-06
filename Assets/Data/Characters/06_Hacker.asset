@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: 06_Hacker
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.CharacterDefinition
   id: hacker
-  displayName: Le Hacker
-  bonusText: Chance, relance gratuite par boutique
-  malusText: "\u2212Armure"
+  displayName: "The Hacker"
+  bonusText: "Luck, one free shop reroll"
+  malusText: "-Armor"
   color: {r: 0.4, g: 1, b: 0.4, a: 1}
   unlockCondition: 5
   unlockValue: 100

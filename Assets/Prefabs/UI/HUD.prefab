@@ -273,7 +273,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: 'Palier : 25'
+  m_Text: 'Tier: 25'
 --- !u!1 &1763076019040470421
 GameObject:
   m_ObjectHideFlags: 0
@@ -352,7 +352,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: "Ennemis tu\xE9s : 0"
+  m_Text: "Enemies killed: 0"
 --- !u!1 &1826287643763128342
 GameObject:
   m_ObjectHideFlags: 0
@@ -817,7 +817,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: VAGUE 1
+  m_Text: WAVE 1
 --- !u!1 &3866730543387236741
 GameObject:
   m_ObjectHideFlags: 0
@@ -971,7 +971,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: 'Niveau de Slop : 0'
+  m_Text: 'Slop level: 0'
 --- !u!1 &4022006623259382085
 GameObject:
   m_ObjectHideFlags: 0
@@ -1086,7 +1086,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: 'Sous : 0'
+  m_Text: 'Coins: 0'
 --- !u!1 &5794315048016824167
 GameObject:
   m_ObjectHideFlags: 0
@@ -1329,7 +1329,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: "D\xE9placement : ZQSD / WASD / fl\xE8ches / stick   \xB7   Prompter : Espace / A   \xB7   Palier : 1 2 3 / molette / LB RB   \xB7   Stats : Tab   \xB7   Pause : \xC9chap"
+  m_Text: "Move: WASD / arrows / stick   \xB7   Prompter: Space / A   \xB7   Tier: 1 2 3 / scroll / LB RB   \xB7   Stats: Tab   \xB7   Pause: Esc"
 --- !u!1 &7793216648682987916
 GameObject:
   m_ObjectHideFlags: 0

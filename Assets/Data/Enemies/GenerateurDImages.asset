@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: GenerateurDImages
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.EnemyDefinition
   id: image_gen
-  displayName: "G\xE9n\xE9rateur d'Images"
-  description: "Cr\xE9e des flaques de slop au sol qui infligent des d\xE9g\xE2ts."
+  displayName: "Image Generator"
+  description: "Creates pools of Slop on the ground that deal damage."
   prefab: {fileID: 8753663517552238066, guid: 3c723925c58a19b64ae501282805bd82, type: 3}
   tags: 1
   isBoss: 0

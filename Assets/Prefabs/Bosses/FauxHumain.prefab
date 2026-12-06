@@ -187,8 +187,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.FakeHumanBoss
   phaseLines:
-  - "\xAB Je suis plus humain que toi. \xBB"
-  - "\xAB Ton build m'appartient. \xBB"
+  - "I am more human than you."
+  - "Your build belongs to me."
   projectilePrefab: {fileID: 698529742896921583, guid: 0317b51be9cadf4a59cecb296347b1b2, type: 3}
   fireCooldown: 1.2
   projectileSpeed: 9

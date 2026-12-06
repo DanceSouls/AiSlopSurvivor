@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: VieuxLivrePapier
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.ItemDefinition
   id: vieux_livre
-  displayName: Vieux Livre Papier
-  description: Aucune hallucination dedans.
+  displayName: "Old Paper Book"
+  description: "No hallucinations inside."
   rarity: 0
   basePrice: 10
   inShop: 1

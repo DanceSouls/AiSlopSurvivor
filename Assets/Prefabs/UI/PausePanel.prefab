@@ -570,7 +570,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: Reprendre
+  m_Text: Resume
 --- !u!1 &7925894115890071438
 GameObject:
   m_ObjectHideFlags: 0
@@ -724,4 +724,4 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: Menu principal
+  m_Text: Main Menu

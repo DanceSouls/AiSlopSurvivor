@@ -278,7 +278,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: "Submerg\xE9 par le Slop\u2026"
+  m_Text: "Overwhelmed by Slop..."
 --- !u!1 &3227967737388333080
 GameObject:
   m_ObjectHideFlags: 0
@@ -436,7 +436,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: Rejouer
+  m_Text: Retry
 --- !u!1 &5350300731091564265
 GameObject:
   m_ObjectHideFlags: 0

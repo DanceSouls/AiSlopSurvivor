@@ -32,91 +32,91 @@ namespace Slopocalypse.EditorTools
             LobProjectile molotov = BuildLob("Molotov", PrimitiveType.Cylinder, new Vector3(0.15f, 0.15f, 0.15f), Mat("L_Molotov", Hex("FF8C1A"), true));
 
             // ---------- Ranged commons ----------
-            Add(W("Pistolet", "pistolet", "Pistolet", WeaponType.Ranged, AttackKind.Projectile, Rarity.Common, 10, "D9D9E0",
+            Add(W("Pistolet", "pistolet", "Pistol", WeaponType.Ranged, AttackKind.Projectile, Rarity.Common, 10, "D9D9E0",
                 PrimitiveType.Cube, new Vector3(0.16f, 0.16f, 0.45f), 12f, 0.7f, 450f, bullet, d =>
                 {
-                    d.description = "Arme de départ fiable. Un projectile, bonne cadence.";
+                    d.description = "Reliable starter weapon. One projectile, good fire rate.";
                     d.critMultiplier = 2f; d.spread = 4f; d.knockback = 2f; d.projectileSpeed = 1500f; d.tags = new[] { "Mécanique" };
                 }));
-            Add(W("FusilAPompe", "fusil_a_pompe", "Fusil à pompe", WeaponType.Ranged, AttackKind.Projectile, Rarity.Common, 14, "8C5A33",
+            Add(W("FusilAPompe", "fusil_a_pompe", "Shotgun", WeaponType.Ranged, AttackKind.Projectile, Rarity.Common, 14, "8C5A33",
                 PrimitiveType.Cube, new Vector3(0.24f, 0.2f, 0.6f), 6f, 1.3f, 300f, pellet, d =>
                 {
-                    d.description = "Plusieurs plombs ; très fort de près.";
+                    d.description = "Multiple pellets; devastating up close.";
                     d.projectileCount = 5; d.critMultiplier = 1.5f; d.spread = 35f; d.knockback = 3f; d.projectileSpeed = 1200f;
                 }));
-            Add(W("Mitraillette", "mitraillette", "Mitraillette", WeaponType.Ranged, AttackKind.Projectile, Rarity.Common, 14, "66738C",
+            Add(W("Mitraillette", "mitraillette", "Submachine Gun", WeaponType.Ranged, AttackKind.Projectile, Rarity.Common, 14, "66738C",
                 PrimitiveType.Cube, new Vector3(0.16f, 0.16f, 0.5f), 4f, 0.15f, 400f, smg, d =>
                 {
-                    d.description = "Cadence énorme, dégâts faibles, tir dispersé.";
+                    d.description = "Very high fire rate, low damage, wide spread.";
                     d.critMultiplier = 1.5f; d.spread = 18f; d.knockback = 0.5f; d.projectileSpeed = 1600f;
                 }));
-            Add(W("Arbalete", "arbalete", "Arbalète", WeaponType.Ranged, AttackKind.Projectile, Rarity.Common, 12, "A67C52",
+            Add(W("Arbalete", "arbalete", "Crossbow", WeaponType.Ranged, AttackKind.Projectile, Rarity.Common, 12, "A67C52",
                 PrimitiveType.Cube, new Vector3(0.4f, 0.1f, 0.4f), 20f, 1.2f, 500f, bolt, d =>
                 {
-                    d.description = "Carreau perforant, lent mais précis.";
+                    d.description = "Piercing bolt, slow but accurate.";
                     d.pierce = 2; d.critChance = 5f; d.spread = 0f; d.knockback = 3f; d.projectileSpeed = 1800f;
                 }));
-            Add(W("LancePierres", "lance_pierres", "Lance-pierres", WeaponType.Ranged, AttackKind.Projectile, Rarity.Common, 7, "C2A878",
+            Add(W("LancePierres", "lance_pierres", "Slingshot", WeaponType.Ranged, AttackKind.Projectile, Rarity.Common, 7, "C2A878",
                 PrimitiveType.Cube, new Vector3(0.25f, 0.1f, 0.25f), 8f, 0.8f, 380f, pebble, d =>
                 {
-                    d.description = "Bon marché ; idéal pour débuter un build à projectiles.";
+                    d.description = "Cheap; ideal for a projectile build.";
                     d.spread = 6f; d.knockback = 1.5f; d.projectileSpeed = 1300f;
                 }));
-            Add(W("Cloueuse", "cloueuse", "Cloueuse", WeaponType.Ranged, AttackKind.Projectile, Rarity.Common, 13, "F2C230",
+            Add(W("Cloueuse", "cloueuse", "Nail Gun", WeaponType.Ranged, AttackKind.Projectile, Rarity.Common, 13, "F2C230",
                 PrimitiveType.Cube, new Vector3(0.2f, 0.25f, 0.4f), 5f, 0.6f, 350f, nail, d =>
                 {
-                    d.description = "Rafales courtes de clous ; bonus de dégâts contre les ennemis blindés.";
+                    d.description = "Short nail bursts; bonus damage against armored enemies.";
                     d.projectileCount = 3; d.spread = 10f; d.critMultiplier = 1.5f; d.knockback = 1f; d.projectileSpeed = 1700f;
                     d.bonusVsTag = EnemyTag.Armored; d.bonusVsTagMultiplier = 1.5f;
                 }));
-            Add(W("DisquettesDeCombat", "disquettes", "Disquettes de Combat", WeaponType.Ranged, AttackKind.Projectile, Rarity.Common, 12, "3366FF",
+            Add(W("DisquettesDeCombat", "disquettes", "Combat Floppies", WeaponType.Ranged, AttackKind.Projectile, Rarity.Common, 12, "3366FF",
                 PrimitiveType.Cube, new Vector3(0.3f, 0.05f, 0.3f), 9f, 0.9f, 500f, floppy, d =>
                 {
-                    d.description = "Shurikens rétro qui rebondissent sur les bords de l'arène.";
+                    d.description = "Retro shurikens that bounce off arena walls.";
                     d.bounces = 3; d.pierce = 1; d.critMultiplier = 1.5f; d.spread = 8f; d.projectileSpeed = 1000f;
                 }));
-            Add(W("PistoletAEau", "pistolet_eau", "Pistolet à Eau de Refroidissement", WeaponType.Ranged, AttackKind.Projectile, Rarity.Common, 11, "4DB8FF",
+            Add(W("PistoletAEau", "pistolet_eau", "Cooling Water Pistol", WeaponType.Ranged, AttackKind.Projectile, Rarity.Common, 11, "4DB8FF",
                 PrimitiveType.Cube, new Vector3(0.2f, 0.2f, 0.4f), 5f, 0.5f, 380f, water, d =>
                 {
-                    d.description = "Ralentit les ennemis (les data centers ont soif).";
+                    d.description = "Slows enemies (data centers get thirsty).";
                     d.slowPercent = 0.3f; d.slowDuration = 1.5f; d.knockback = 1f; d.projectileSpeed = 1100f;
                 }));
 
             // ---------- Melee commons ----------
-            Add(W("BatteDeBaseball", "batte", "Batte de baseball", WeaponType.Melee, AttackKind.Melee, Rarity.Common, 12, "B38A5C",
+            Add(W("BatteDeBaseball", "batte", "Baseball Bat", WeaponType.Melee, AttackKind.Melee, Rarity.Common, 12, "B38A5C",
                 PrimitiveType.Cylinder, new Vector3(0.12f, 0.12f, 0.9f), 18f, 0.9f, 150f, null, d =>
                 {
-                    d.description = "Gros recul, balayage large.";
+                    d.description = "Heavy knockback, wide sweep.";
                     d.meleeArc = 120f; d.knockback = 6f; d.critMultiplier = 2f;
                 }));
             Add(W("Machette", "machette", "Machette", WeaponType.Melee, AttackKind.Melee, Rarity.Common, 11, "C8CCD4",
                 PrimitiveType.Cube, new Vector3(0.06f, 0.03f, 0.6f), 9f, 0.45f, 120f, null, d =>
                 {
-                    d.description = "Rapide, portée courte.";
+                    d.description = "Fast, short range.";
                     d.meleeArc = 90f; d.critMultiplier = 1.5f; d.knockback = 2f;
                 }));
-            Add(W("PoeleAFrire", "poele", "Poêle à frire", WeaponType.Melee, AttackKind.Melee, Rarity.Common, 12, "26262B",
+            Add(W("PoeleAFrire", "poele", "Frying Pan", WeaponType.Melee, AttackKind.Melee, Rarity.Common, 12, "26262B",
                 PrimitiveType.Cylinder, new Vector3(0.4f, 0.4f, 0.04f), 12f, 0.8f, 130f, null, d =>
                 {
-                    d.description = "Renvoie les petits projectiles ennemis (son « bong » satisfaisant).";
+                    d.description = "Reflects small enemy projectiles (with a satisfying “bong”).";
                     d.meleeArc = 110f; d.knockback = 4f; d.passive = WeaponPassive.ReflectProjectiles;
                 }));
-            Add(W("ClavierMecanique", "clavier", "Clavier Mécanique", WeaponType.Melee, AttackKind.Melee, Rarity.Common, 12, "40404D",
+            Add(W("ClavierMecanique", "clavier", "Mechanical Keyboard", WeaponType.Melee, AttackKind.Melee, Rarity.Common, 12, "40404D",
                 PrimitiveType.Cube, new Vector3(0.45f, 0.06f, 0.18f), 10f, 0.7f, 130f, null, d =>
                 {
-                    d.description = "Étourdit brièvement ; recul fort.";
+                    d.description = "Briefly stuns; heavy knockback.";
                     d.meleeArc = 0f; d.meleeWidth = 0.9f; d.stunDuration = 0.4f; d.knockback = 5f;
                 }));
-            Add(W("FourcheDuVillageois", "fourche", "Fourche du Villageois", WeaponType.Melee, AttackKind.Melee, Rarity.Common, 12, "8C6B42",
+            Add(W("FourcheDuVillageois", "fourche", "Villager's Pitchfork", WeaponType.Melee, AttackKind.Melee, Rarity.Common, 12, "8C6B42",
                 PrimitiveType.Cube, new Vector3(0.06f, 0.06f, 1f), 11f, 0.8f, 220f, null, d =>
                 {
-                    d.description = "Longue portée, perce l'ennemi ; clin d'œil aux Luddites.";
+                    d.description = "Long reach, pierces enemies; a nod to the Luddites.";
                     d.meleeArc = 0f; d.meleeWidth = 0.6f; d.knockback = 3f; d.tags = new[] { "Humain" };
                 }));
-            Add(W("CouteauAPalette", "couteau_palette", "Couteau à Palette", WeaponType.Melee, AttackKind.Melee, Rarity.Common, 11, "E6B3CC",
+            Add(W("CouteauAPalette", "couteau_palette", "Palette Knife", WeaponType.Melee, AttackKind.Melee, Rarity.Common, 11, "E6B3CC",
                 PrimitiveType.Cube, new Vector3(0.05f, 0.02f, 0.35f), 7f, 0.35f, 110f, null, d =>
                 {
-                    d.description = "Très rapide, bon taux de critique (arme de l'Artiste).";
+                    d.description = "Very fast, high crit chance (the Artist's weapon).";
                     d.meleeArc = 0f; d.meleeWidth = 0.6f; d.critChance = 20f; d.critMultiplier = 2f; d.knockback = 1f;
                 }));
 
@@ -124,138 +124,138 @@ namespace Slopocalypse.EditorTools
             Add(W("CocktailMolotov", "molotov", "Cocktail Molotov", WeaponType.Area, AttackKind.Lob, Rarity.Common, 13, "FF8C1A",
                 PrimitiveType.Cylinder, new Vector3(0.12f, 0.12f, 0.36f), 4f, 2f, 400f, null, d =>
                 {
-                    d.description = "Crée une flaque enflammée.";
+                    d.description = "Creates a pool of fire.";
                     d.areaRadius = 1.6f; d.areaDuration = 3f; d.burnDps = 3f; d.burnDuration = 2f; d.knockback = 0f;
                     d.lobPrefab = molotov; d.areaPrefab = s.fireZone; d.tags = new[] { "Feu" };
                 }));
             Add(W("Grenade", "grenade", "Grenade", WeaponType.Area, AttackKind.Lob, Rarity.Common, 13, "3D5C2E",
                 PrimitiveType.Sphere, new Vector3(0.25f, 0.25f, 0.25f), 20f, 1.6f, 400f, null, d =>
                 {
-                    d.description = "Explosion après un court délai.";
+                    d.description = "Explodes after a short delay.";
                     d.explosionRadius = 2f; d.critMultiplier = 1.5f; d.knockback = 4f; d.lobPrefab = grenade;
                 }));
 
             // ---------- Rares ----------
-            Add(W("Hache", "hache", "Hache", WeaponType.Melee, AttackKind.Melee, Rarity.Rare, 14, "B33A3A",
+            Add(W("Hache", "hache", "Axe", WeaponType.Melee, AttackKind.Melee, Rarity.Rare, 14, "B33A3A",
                 PrimitiveType.Cube, new Vector3(0.25f, 0.05f, 0.6f), 40f, 1.4f, 170f, null, d =>
                 {
-                    d.description = "Gros dégâts.";
+                    d.description = "Heavy damage.";
                     d.meleeArc = 100f; d.critChance = 8f; d.knockback = 4f;
-                    d.passive = WeaponPassive.AxeCleave; d.passiveText = "un critique fend l'ennemi et blesse ceux derrière lui.";
+                    d.passive = WeaponPassive.AxeCleave; d.passiveText = "a critical hit cleaves the enemy and damages those behind it.";
                 }));
-            Add(W("FusilDePrecision", "fusil_precision", "Fusil de précision", WeaponType.Ranged, AttackKind.Projectile, Rarity.Rare, 14, "33593D",
+            Add(W("FusilDePrecision", "fusil_precision", "Sniper Rifle", WeaponType.Ranged, AttackKind.Projectile, Rarity.Rare, 14, "33593D",
                 PrimitiveType.Cube, new Vector3(0.12f, 0.12f, 0.9f), 55f, 2f, 900f, sniper, d =>
                 {
-                    d.description = "Traverse tout.";
+                    d.description = "Pierces through everything.";
                     d.pierce = 3; d.critChance = 10f; d.critMultiplier = 3f; d.spread = 0f; d.knockback = 4f; d.projectileSpeed = 3000f;
-                    d.passive = WeaponPassive.SniperPierceBonus; d.passiveText = "+10 % dégâts par ennemi déjà transpercé.";
+                    d.passive = WeaponPassive.SniperPierceBonus; d.passiveText = "+10% damage per enemy already pierced.";
                 }));
-            Add(W("LanceFlammes", "lance_flammes", "Lance-flammes", WeaponType.Area, AttackKind.Cone, Rarity.Rare, 14, "CC2E1F",
+            Add(W("LanceFlammes", "lance_flammes", "Flamethrower", WeaponType.Area, AttackKind.Cone, Rarity.Rare, 14, "CC2E1F",
                 PrimitiveType.Cube, new Vector3(0.2f, 0.2f, 0.5f), 3f, 0.12f, 220f, null, d =>
                 {
-                    d.description = "Cône de feu continu.";
+                    d.description = "Continuous cone of fire.";
                     d.burnDps = 4f; d.burnDuration = 2f; d.knockback = 0.2f; d.critChance = 0f; d.tags = new[] { "Feu" };
-                    d.passive = WeaponPassive.BurnSpread; d.passiveText = "la brûlure se propage aux ennemis proches.";
+                    d.passive = WeaponPassive.BurnSpread; d.passiveText = "burn spreads to nearby enemies.";
                 }));
-            Add(W("CisaillesASixDoigts", "cisailles", "Cisailles à Six Doigts", WeaponType.Melee, AttackKind.Melee, Rarity.Rare, 14, "BFC4CC",
+            Add(W("CisaillesASixDoigts", "cisailles", "Six-Fingered Shears", WeaponType.Melee, AttackKind.Melee, Rarity.Rare, 14, "BFC4CC",
                 PrimitiveType.Cube, new Vector3(0.2f, 0.04f, 0.4f), 16f, 0.6f, 140f, null, d =>
                 {
-                    d.description = "Coupe les « mains en trop ».";
+                    d.description = "Cuts off those extra hands.";
                     d.meleeArc = 80f; d.bonusVsTag = EnemyTag.SixFingers; d.bonusVsTagMultiplier = 1.5f;
-                    d.passiveText = "+50 % dégâts contre les Mains à Six Doigts.";
+                    d.passiveText = "+50% damage against Six-Fingered Hands.";
                 }));
-            Add(W("Debrancheur", "debrancheur", "Débrancheur", WeaponType.Melee, AttackKind.Melee, Rarity.Rare, 14, "1A1A1A",
+            Add(W("Debrancheur", "debrancheur", "Unplugger", WeaponType.Melee, AttackKind.Melee, Rarity.Rare, 14, "1A1A1A",
                 PrimitiveType.Cube, new Vector3(0.05f, 0.05f, 0.8f), 14f, 0.8f, 250f, null, d =>
                 {
-                    d.description = "Fouet à prise électrique.";
+                    d.description = "Whip with an electric plug.";
                     d.meleeArc = 0f; d.meleeWidth = 0.5f; d.critChance = 12f; d.tags = new[] { "Électrique" };
-                    d.passive = WeaponPassive.CritStun; d.passiveText = "un critique étourdit 1 s.";
+                    d.passive = WeaponPassive.CritStun; d.passiveText = "a critical hit stuns for 1 s.";
                 }));
-            Add(W("MarteauCaptcha", "marteau_captcha", "Marteau Captcha", WeaponType.Melee, AttackKind.Melee, Rarity.Rare, 14, "8CB8FF",
+            Add(W("MarteauCaptcha", "marteau_captcha", "CAPTCHA Hammer", WeaponType.Melee, AttackKind.Melee, Rarity.Rare, 14, "8CB8FF",
                 PrimitiveType.Cube, new Vector3(0.3f, 0.2f, 0.5f), 22f, 1f, 150f, null, d =>
                 {
                     d.meleeArc = 90f; d.knockback = 3f;
-                    d.passive = WeaponPassive.CaptchaImmobilize; d.passiveText = "« Je ne suis pas un robot » : l'ennemi touché est immobilisé 0,5 s.";
+                    d.passive = WeaponPassive.CaptchaImmobilize; d.passiveText = "“I am not a robot”: hit enemies are immobilized for 0.5 s.";
                 }));
-            Add(W("GommeMagique", "gomme", "Gomme Magique", WeaponType.Melee, AttackKind.Melee, Rarity.Rare, 14, "FF99B3",
+            Add(W("GommeMagique", "gomme", "Magic Eraser", WeaponType.Melee, AttackKind.Melee, Rarity.Rare, 14, "FF99B3",
                 PrimitiveType.Cube, new Vector3(0.3f, 0.15f, 0.4f), 14f, 0.7f, 150f, null, d =>
                 {
                     d.meleeArc = 140f;
-                    d.passive = WeaponPassive.EraseProjectiles; d.passiveText = "efface les projectiles ennemis dans sa zone.";
+                    d.passive = WeaponPassive.EraseProjectiles; d.passiveText = "erases enemy projectiles in its area.";
                 }));
-            Add(W("FusilAntiHallucination", "fusil_anti_halluc", "Fusil Anti-Hallucination", WeaponType.Ranged, AttackKind.Projectile, Rarity.Rare, 14, "F2F2F2",
+            Add(W("FusilAntiHallucination", "fusil_anti_halluc", "Anti-Hallucination Rifle", WeaponType.Ranged, AttackKind.Projectile, Rarity.Rare, 14, "F2F2F2",
                 PrimitiveType.Cube, new Vector3(0.15f, 0.15f, 0.6f), 16f, 0.8f, 600f, antiHal, d =>
                 {
                     d.pierce = 1; d.spread = 2f; d.projectileSpeed = 2000f;
                     d.bonusVsTag = EnemyTag.Hallucination; d.bonusVsTagMultiplier = 3f;
-                    d.passiveText = "détruit instantanément les leurres et inflige ×3 aux Hallucinations.";
+                    d.passiveText = "instantly destroys decoys and deals ×3 damage to Hallucinations.";
                 }));
-            Add(W("BrouilleurWiFi", "brouilleur_wifi", "Brouilleur Wi-Fi", WeaponType.Area, AttackKind.Aura, Rarity.Rare, 14, "33CC66",
+            Add(W("BrouilleurWiFi", "brouilleur_wifi", "Wi-Fi Jammer", WeaponType.Area, AttackKind.Aura, Rarity.Rare, 14, "33CC66",
                 PrimitiveType.Cylinder, new Vector3(0.25f, 0.25f, 0.3f), 3f, 0.5f, 250f, null, d =>
                 {
-                    d.description = "Aura qui ralentit.";
+                    d.description = "Slowing aura.";
                     d.slowPercent = 0.3f; d.slowDuration = 0.8f; d.knockback = 0f; d.critChance = 0f; d.tags = new[] { "Électrique" };
-                    d.passive = WeaponPassive.BlockSummons; d.passiveText = "les ennemis dans l'aura ne peuvent plus invoquer.";
+                    d.passive = WeaponPassive.BlockSummons; d.passiveText = "enemies in the aura can no longer summon.";
                 }));
-            Add(W("AspirateurADonnees", "aspirateur", "Aspirateur à Données", WeaponType.Area, AttackKind.Aura, Rarity.Rare, 14, "8040BF",
+            Add(W("AspirateurADonnees", "aspirateur", "Data Vacuum", WeaponType.Area, AttackKind.Aura, Rarity.Rare, 14, "8040BF",
                 PrimitiveType.Cylinder, new Vector3(0.3f, 0.3f, 0.35f), 4f, 0.4f, 300f, null, d =>
                 {
-                    d.description = "Attire les ennemis et les sous.";
+                    d.description = "Attracts enemies and coins.";
                     d.knockback = 0f; d.critChance = 0f;
-                    d.passive = WeaponPassive.DataVacuum; d.passiveText = "dégâts continus triplés au centre.";
+                    d.passive = WeaponPassive.DataVacuum; d.passiveText = "triples continuous damage at the center.";
                 }));
 
             // ---------- Epics ----------
-            Add(W("Tronconneuse", "tronconneuse", "Tronçonneuse", WeaponType.Melee, AttackKind.Melee, Rarity.Epic, 16, "F27A1A",
+            Add(W("Tronconneuse", "tronconneuse", "Chainsaw", WeaponType.Melee, AttackKind.Melee, Rarity.Epic, 16, "F27A1A",
                 PrimitiveType.Cube, new Vector3(0.15f, 0.15f, 0.7f), 6f, 0.12f, 130f, null, d =>
                 {
-                    d.description = "Dégâts continus au contact.";
+                    d.description = "Continuous contact damage.";
                     d.meleeArc = 0f; d.meleeWidth = 0.9f; d.knockback = 0.5f; d.critMultiplier = 1.5f; d.tags = new[] { "Mécanique" };
-                    d.passive = WeaponPassive.KillHaste; d.passiveText = "chaque kill augmente la vitesse d'attaque pendant 3 s.";
+                    d.passive = WeaponPassive.KillHaste; d.passiveText = "each kill increases attack speed for 3 s.";
                 }));
             Add(W("Katana", "katana", "Katana", WeaponType.Melee, AttackKind.Melee, Rarity.Epic, 16, "E0E8F0",
                 PrimitiveType.Cube, new Vector3(0.04f, 0.04f, 1f), 30f, 0.9f, 200f, katanaWave, d =>
                 {
-                    d.description = "Taille en ligne.";
+                    d.description = "Slashes in a line.";
                     d.meleeArc = 0f; d.meleeWidth = 0.7f; d.critChance = 10f; d.projectileSpeed = 1400f;
-                    d.passive = WeaponPassive.KatanaWave; d.passiveText = "tous les 5 coups, onde tranchante à distance.";
+                    d.passive = WeaponPassive.KatanaWave; d.passiveText = "every 5 hits, launches a ranged cutting wave.";
                 }));
-            Add(W("LanceRoquettes", "lance_roquettes", "Lance-roquettes", WeaponType.Area, AttackKind.Projectile, Rarity.Epic, 16, "6B7A3D",
+            Add(W("LanceRoquettes", "lance_roquettes", "Rocket Launcher", WeaponType.Area, AttackKind.Projectile, Rarity.Epic, 16, "6B7A3D",
                 PrimitiveType.Cube, new Vector3(0.25f, 0.25f, 0.8f), 40f, 1.8f, 600f, rocket, d =>
                 {
-                    d.description = "Grande explosion.";
+                    d.description = "Big explosion.";
                     d.explosionRadius = 2.5f; d.spread = 2f; d.knockback = 5f; d.projectileSpeed = 900f;
-                    d.passive = WeaponPassive.SubMunitions; d.passiveText = "sous-munitions après l'impact.";
+                    d.passive = WeaponPassive.SubMunitions; d.passiveText = "releases cluster munitions on impact.";
                 }));
-            Add(W("PistoletAPromptNegatif", "pistolet_prompt_negatif", "Pistolet à Prompt Négatif", WeaponType.Ranged, AttackKind.Projectile, Rarity.Epic, 16, "4B0082",
+            Add(W("PistoletAPromptNegatif", "pistolet_prompt_negatif", "Negative Prompt Pistol", WeaponType.Ranged, AttackKind.Projectile, Rarity.Epic, 16, "4B0082",
                 PrimitiveType.Cube, new Vector3(0.18f, 0.18f, 0.45f), 18f, 0.6f, 500f, negative, d =>
                 {
                     d.spread = 3f; d.projectileSpeed = 1700f;
-                    d.passive = WeaponPassive.ExecuteLowHp; d.passiveText = "« efface » les ennemis sous 10 % de PV (hors boss).";
+                    d.passive = WeaponPassive.ExecuteLowHp; d.passiveText = "“erases” enemies below 10% HP (except bosses).";
                 }));
-            Add(W("CanonIEM", "canon_iem", "Canon à IEM", WeaponType.Area, AttackKind.Pulse, Rarity.Epic, 16, "4DD2FF",
+            Add(W("CanonIEM", "canon_iem", "EMP Cannon", WeaponType.Area, AttackKind.Pulse, Rarity.Epic, 16, "4DD2FF",
                 PrimitiveType.Cylinder, new Vector3(0.3f, 0.3f, 0.3f), 20f, 2.5f, 300f, null, d =>
                 {
-                    d.description = "Impulsion électromagnétique.";
+                    d.description = "Electromagnetic pulse.";
                     d.knockback = 3f; d.tags = new[] { "Électrique" };
-                    d.passive = WeaponPassive.EmpDisable; d.passiveText = "désactive les ennemis mécaniques 2 s.";
+                    d.passive = WeaponPassive.EmpDisable; d.passiveText = "disables mechanical enemies for 2 s.";
                 }));
 
             // ---------- Legendaries ----------
-            Add(W("MarteauDuLuddite", "marteau_luddite", "Marteau du Luddite", WeaponType.Melee, AttackKind.Melee, Rarity.Legendary, 20, "C8963C",
+            Add(W("MarteauDuLuddite", "marteau_luddite", "Luddite's Hammer", WeaponType.Melee, AttackKind.Melee, Rarity.Legendary, 20, "C8963C",
                 PrimitiveType.Cube, new Vector3(0.35f, 0.3f, 0.6f), 80f, 1.6f, 200f, null, d =>
                 {
-                    d.description = "×2 dégâts contre les machines.";
+                    d.description = "×2 damage against machines.";
                     d.meleeArc = 120f; d.critMultiplier = 2.5f; d.knockback = 6f; d.tags = new[] { "Humain" };
                     d.bonusVsTag = EnemyTag.Mechanical; d.bonusVsTagMultiplier = 2f;
-                    d.passive = WeaponPassive.LudditeShockwave; d.passiveText = "chaque kill déclenche une onde de choc.";
+                    d.passive = WeaponPassive.LudditeShockwave; d.passiveText = "each kill triggers a shockwave.";
                 }));
-            Add(W("LePrompteur", "prompteur", "Le Prompteur", WeaponType.Ranged, AttackKind.Projectile, Rarity.Legendary, 20, "FF33CC",
+            Add(W("LePrompteur", "prompteur", "The Prompter", WeaponType.Ranged, AttackKind.Projectile, Rarity.Legendary, 20, "FF33CC",
                 PrimitiveType.Cube, new Vector3(0.2f, 0.2f, 0.55f), 20f, 0.5f, 550f, prompt, d =>
                 {
                     d.spread = 3f; d.projectileSpeed = 1800f;
                     d.passive = WeaponPassive.PromptModes;
-                    d.passiveText = "change de mode de tir selon les Tokens dépensés (25 : rafale, 50 : explosif, 100 : laser).";
+                    d.passiveText = "changes firing mode based on Tokens spent (25: burst, 50: explosive, 100: laser).";
                 }));
 
             return all;

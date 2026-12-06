@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: MarteauDuLuddite
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.WeaponDefinition
   id: marteau_luddite
-  displayName: Marteau du Luddite
-  description: "\xD72 d\xE9g\xE2ts contre les machines."
+  displayName: "Luddite's Hammer"
+  description: "\u00d72 damage against machines."
   type: 0
   attack: 1
   rarity: 3
@@ -47,7 +47,7 @@ MonoBehaviour:
   bonusVsTag: 1
   bonusVsTagMultiplier: 2
   passive: 15
-  passiveText: "chaque kill d\xE9clenche une onde de choc."
+  passiveText: "each kill triggers a shockwave."
   prefab: {fileID: 2707176380914813431, guid: 98a925c252694f1029212eb56008c69e, type: 3}
   projectilePrefab: {fileID: 0}
   lobPrefab: {fileID: 0}

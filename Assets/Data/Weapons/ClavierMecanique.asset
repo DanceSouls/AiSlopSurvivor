@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: ClavierMecanique
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.WeaponDefinition
   id: clavier
-  displayName: "Clavier M\xE9canique"
-  description: "\xC9tourdit bri\xE8vement ; recul fort."
+  displayName: "Mechanical Keyboard"
+  description: "Briefly stuns; heavy knockback."
   type: 0
   attack: 1
   rarity: 0

@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Spam
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.EnemyDefinition
   id: spam
-  displayName: Spam
-  description: "Message ind\xE9sirable."
+  displayName: "Spam"
+  description: "Unwanted message."
   prefab: {fileID: 2145566956407477934, guid: 867fa7a3303b5217db24aade14479e04, type: 3}
   tags: 4
   isBoss: 0

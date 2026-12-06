@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: AspirateurADonnees
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.WeaponDefinition
   id: aspirateur
-  displayName: "Aspirateur \xE0 Donn\xE9es"
-  description: Attire les ennemis et les sous.
+  displayName: "Data Vacuum"
+  description: "Attracts enemies and coins."
   type: 2
   attack: 3
   rarity: 1
@@ -46,7 +46,7 @@ MonoBehaviour:
   bonusVsTag: 0
   bonusVsTagMultiplier: 1
   passive: 9
-  passiveText: "d\xE9g\xE2ts continus tripl\xE9s au centre."
+  passiveText: "triples continuous damage at the center."
   prefab: {fileID: 3187895985788212107, guid: 148cc7196d58210d3ada9e50e86b63ec, type: 3}
   projectilePrefab: {fileID: 0}
   lobPrefab: {fileID: 0}

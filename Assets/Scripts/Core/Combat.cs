@@ -63,7 +63,7 @@ namespace Slopocalypse
             float knock = def.knockback + stats.Get(StatType.Knockback);
             Vector3 enemyPos = e.transform.position;
             e.TakeDamage(new DamageInfo { amount = dmg, crit = crit, knockback = dir.normalized * knock, weapon = w });
-            if (executed) DamagePopup.SpawnText(enemyPos, "Effacé", new Color(0.8f, 0.5f, 1f), 0.8f);
+            if (executed) DamagePopup.SpawnText(enemyPos, "Erased", new Color(0.8f, 0.5f, 1f), 0.8f);
             owner.Health.AddLifesteal(dmg);
 
             float elemental = Mathf.Max(0f, 1f + stats.Get(StatType.ElementalDamage) / 100f);
@@ -81,7 +81,7 @@ namespace Slopocalypse
                     break;
                 case WeaponPassive.CaptchaImmobilize:
                     e.ApplyStun(0.5f * power);
-                    if (e.IsAlive) DamagePopup.SpawnText(enemyPos, "Je ne suis pas un robot", new Color(0.6f, 0.8f, 1f), 0.7f);
+                    if (e.IsAlive) DamagePopup.SpawnText(enemyPos, "I am not a robot", new Color(0.6f, 0.8f, 1f), 0.7f);
                     break;
                 case WeaponPassive.EmpDisable:
                     if (e.HasTag(EnemyTag.Mechanical)) e.ApplyStun(2f * power);
@@ -198,7 +198,7 @@ namespace Slopocalypse
             {
                 int erased = EraseEnemyProjectiles(origin + dir * range * 0.5f, range * 0.6f * w.PassivePower);
                 if (erased > 0)
-                    DamagePopup.SpawnText(origin, passive == WeaponPassive.ReflectProjectiles ? "BONG !" : "Effacé !", Color.white, 0.6f);
+                    DamagePopup.SpawnText(origin, passive == WeaponPassive.ReflectProjectiles ? "BONG!" : "Erased!", Color.white, 0.6f);
             }
             return hits;
         }

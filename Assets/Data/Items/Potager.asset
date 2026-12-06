@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Potager
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.ItemDefinition
   id: potager
-  displayName: Potager
-  description: "Des l\xE9gumes, des vrais."
+  displayName: "Garden"
+  description: "Real vegetables."
   rarity: 0
   basePrice: 10
   inShop: 1

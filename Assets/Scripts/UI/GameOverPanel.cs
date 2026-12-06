@@ -22,16 +22,16 @@ namespace Slopocalypse
         public void Show(GameManager gm, int wavesCompleted, bool newRecord, int rank)
         {
             Show();
-            if (titleText != null) titleText.text = "Submergé par le Slop…";
+            if (titleText != null) titleText.text = "Overwhelmed by Slop...";
 
-            string stats = "Personnage : " + (gm.Character != null ? gm.Character.displayName : "?") +
-                           "\nVague atteinte : " + gm.Wave + "   (vagues terminées : " + wavesCompleted + ")" +
-                           "\nEnnemis tués : " + gm.Kills +
-                           "\nTemps de survie : " + Progress.FormatTime(gm.SurvivalTime) +
-                           "\nTempérature : " + gm.Temperature +
+            string stats = "Character: " + (gm.Character != null ? gm.Character.displayName : "?") +
+                           "\nWave reached: " + gm.Wave + "   (waves completed: " + wavesCompleted + ")" +
+                           "\nEnemies killed: " + gm.Kills +
+                           "\nSurvival time: " + Progress.FormatTime(gm.SurvivalTime) +
+                           "\nTemperature: " + gm.Temperature +
                            "\n" + gm.Slop.Describe();
-            if (newRecord) stats += "\n\n<color=#FFD94A>NOUVEAU RECORD pour ce personnage !</color>";
-            if (rank >= 0) stats += "\n<color=#9AD8FF>Classement local : #" + (rank + 1) + "</color>";
+            if (newRecord) stats += "\n\n<color=#FFD94A>NEW CHARACTER RECORD!</color>";
+            if (rank >= 0) stats += "\n<color=#9AD8FF>Local rank: #" + (rank + 1) + "</color>";
             if (statsText != null) statsText.text = stats;
 
             PlayerController p = gm.Player;
@@ -55,11 +55,11 @@ namespace Slopocalypse
                 foreach (string n in order) items.Add(counts[n] > 1 ? n + " ×" + counts[n] : n);
 
                 PlayerStats s = p.Stats;
-                buildText.text = "<b>Armes</b> : " + TextFormat.Join(weapons) +
-                                 "\n<b>Objets</b> : " + TextFormat.Join(items) +
-                                 "\n<b>Stats</b> : PV " + s.MaxHpValue + " · Dégâts " + TextFormat.StatValue(StatType.Damage, s.Get(StatType.Damage)) +
-                                 " · Vit. d'attaque " + TextFormat.StatValue(StatType.AttackSpeed, s.Get(StatType.AttackSpeed)) +
-                                 " · Armure " + s.Get(StatType.Armor) + " · Évasion " + TextFormat.StatValue(StatType.Dodge, s.Get(StatType.Dodge));
+                buildText.text = "<b>Weapons</b>: " + TextFormat.Join(weapons) +
+                                 "\n<b>Items</b>: " + TextFormat.Join(items) +
+                                 "\n<b>Stats</b>: HP " + s.MaxHpValue + " · Damage " + TextFormat.StatValue(StatType.Damage, s.Get(StatType.Damage)) +
+                                 " · Attack speed " + TextFormat.StatValue(StatType.AttackSpeed, s.Get(StatType.AttackSpeed)) +
+                                 " · Armor " + s.Get(StatType.Armor) + " · Dodge " + TextFormat.StatValue(StatType.Dodge, s.Get(StatType.Dodge));
             }
         }
     }

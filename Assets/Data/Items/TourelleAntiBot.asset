@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: TourelleAntiBot
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.ItemDefinition
   id: tourelle
-  displayName: Tourelle Anti-Bot
+  displayName: "Anti-Bot Turret"
   description: 
   rarity: 1
   basePrice: 14
@@ -22,6 +22,6 @@ MonoBehaviour:
   color: {r: 0.4862745, g: 1, b: 0.6901961, a: 1}
   modifiers: []
   passive: 10
-  passiveText: "les tourelles b\xE9n\xE9ficient de 50 % de vos d\xE9g\xE2ts globaux."
+  passiveText: "turrets gain 50% of your global damage."
   structure: 4
   structureCount: 1

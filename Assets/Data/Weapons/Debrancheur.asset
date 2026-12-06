@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Debrancheur
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.WeaponDefinition
   id: debrancheur
-  displayName: "D\xE9brancheur"
-  description: "Fouet \xE0 prise \xE9lectrique."
+  displayName: "Unplugger"
+  description: "Whip with an electric plug."
   type: 0
   attack: 1
   rarity: 1
@@ -47,7 +47,7 @@ MonoBehaviour:
   bonusVsTag: 0
   bonusVsTagMultiplier: 1
   passive: 4
-  passiveText: "un critique \xE9tourdit 1 s."
+  passiveText: "a critical hit stuns for 1 s."
   prefab: {fileID: 247274204874090355, guid: f3532e1fd18d5fb9fada63500b97fde4, type: 3}
   projectilePrefab: {fileID: 0}
   lobPrefab: {fileID: 0}

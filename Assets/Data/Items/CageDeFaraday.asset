@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: CageDeFaraday
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.ItemDefinition
   id: cage_faraday
-  displayName: Cage de Faraday
+  displayName: "Faraday Cage"
   description: 
   rarity: 2
   basePrice: 15
@@ -26,6 +26,6 @@ MonoBehaviour:
   - stat: 27
     value: -30
   passive: 6
-  passiveText: "les ennemis \xE0 distance infligent \u221220 % de d\xE9g\xE2ts."
+  passiveText: "ranged enemies deal \u221220% damage."
   structure: 0
   structureCount: 1

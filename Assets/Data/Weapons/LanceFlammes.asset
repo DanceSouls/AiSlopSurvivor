@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: LanceFlammes
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.WeaponDefinition
   id: lance_flammes
-  displayName: Lance-flammes
-  description: "C\xF4ne de feu continu."
+  displayName: "Flamethrower"
+  description: "Continuous cone of fire."
   type: 2
   attack: 5
   rarity: 1
@@ -47,7 +47,7 @@ MonoBehaviour:
   bonusVsTag: 0
   bonusVsTagMultiplier: 1
   passive: 3
-  passiveText: "la br\xFBlure se propage aux ennemis proches."
+  passiveText: "burn spreads to nearby enemies."
   prefab: {fileID: 5207471388814986382, guid: 8dc856bedc7ea8700b192a53db4fc67e, type: 3}
   projectilePrefab: {fileID: 0}
   lobPrefab: {fileID: 0}

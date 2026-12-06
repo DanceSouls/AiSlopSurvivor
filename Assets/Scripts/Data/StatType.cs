@@ -65,7 +65,7 @@ namespace Slopocalypse
             StatType.TokenCapacity, StatType.TokenGain, StatType.SlopResistance, StatType.HealingEfficiency,
         };
 
-        /// <summary>Text like "+8 % Dégâts" for an item modifier.</summary>
+        /// <summary>Text like "+8% Damage" for an item modifier.</summary>
         public static string FormatModifier(StatModifier m)
         {
             string sign = m.value >= 0f ? "+" : "−";
@@ -128,34 +128,34 @@ namespace Slopocalypse
         {
             switch (type)
             {
-                case StatType.MaxHp: return "PV max";
-                case StatType.HpRegen: return "Régénération";
-                case StatType.LifeSteal: return "Vol de vie";
-                case StatType.Damage: return "Dégâts";
-                case StatType.AttackSpeed: return "Vitesse d'attaque";
-                case StatType.CritChance: return "Chance de crit";
-                case StatType.CritDamage: return "Dégâts critiques";
-                case StatType.Engineering: return "Ingénierie";
-                case StatType.Range: return "Portée";
-                case StatType.Armor: return "Armure";
-                case StatType.Dodge: return "Évasion";
-                case StatType.Speed: return "Vitesse";
-                case StatType.Luck: return "Chance";
-                case StatType.MoneyGain: return "Gain de sous";
+                case StatType.MaxHp: return "Max HP";
+                case StatType.HpRegen: return "Health regeneration";
+                case StatType.LifeSteal: return "Life steal";
+                case StatType.Damage: return "Damage";
+                case StatType.AttackSpeed: return "Attack speed";
+                case StatType.CritChance: return "Crit chance";
+                case StatType.CritDamage: return "Crit damage";
+                case StatType.Engineering: return "Engineering";
+                case StatType.Range: return "Range";
+                case StatType.Armor: return "Armor";
+                case StatType.Dodge: return "Dodge";
+                case StatType.Speed: return "Speed";
+                case StatType.Luck: return "Luck";
+                case StatType.MoneyGain: return "Coin gain";
                 case StatType.ProjectileCount: return "Projectiles";
-                case StatType.ProjectileSize: return "Taille des projectiles";
-                case StatType.Knockback: return "Recul";
-                case StatType.PickupRange: return "Portée de ramassage";
-                case StatType.TokenCapacity: return "Capacité de Tokens";
-                case StatType.Pierce: return "Transpercement";
-                case StatType.MaxHpPercent: return "PV max (%)";
-                case StatType.MeleeDamage: return "Dégâts de mêlée";
-                case StatType.RangedDamage: return "Dégâts à distance";
-                case StatType.ElementalDamage: return "Dégâts élémentaires";
-                case StatType.ShopDiscount: return "Remise boutique";
-                case StatType.SlopResistance: return "Résistance au Slop";
-                case StatType.HealingEfficiency: return "Efficacité des soins";
-                case StatType.TokenGain: return "Gain de Tokens";
+                case StatType.ProjectileSize: return "Projectile size";
+                case StatType.Knockback: return "Knockback";
+                case StatType.PickupRange: return "Pickup range";
+                case StatType.TokenCapacity: return "Token capacity";
+                case StatType.Pierce: return "Pierce";
+                case StatType.MaxHpPercent: return "Max HP (%)";
+                case StatType.MeleeDamage: return "Melee damage";
+                case StatType.RangedDamage: return "Ranged damage";
+                case StatType.ElementalDamage: return "Elemental damage";
+                case StatType.ShopDiscount: return "Shop discount";
+                case StatType.SlopResistance: return "Slop resistance";
+                case StatType.HealingEfficiency: return "Healing effectiveness";
+                case StatType.TokenGain: return "Token gain";
                 default: return type.ToString();
             }
         }

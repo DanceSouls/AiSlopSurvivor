@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: PoeleAFrire
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.WeaponDefinition
   id: poele
-  displayName: "Po\xEAle \xE0 frire"
-  description: "Renvoie les petits projectiles ennemis (son \xAB bong \xBB satisfaisant)."
+  displayName: "Frying Pan"
+  description: "Reflects small enemy projectiles (with a satisfying \u201cbong\u201d)."
   type: 0
   attack: 1
   rarity: 0

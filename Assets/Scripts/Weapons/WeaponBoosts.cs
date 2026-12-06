@@ -53,11 +53,11 @@ namespace Slopocalypse
         {
             switch (t)
             {
-                case BoostType.Damage: return "+" + v.ToString("0") + " % dégâts";
+                case BoostType.Damage: return "+" + v.ToString("0") + "% damage";
                 case BoostType.Projectiles: return "+" + Mathf.RoundToInt(v) + " projectile(s)";
-                case BoostType.Explosive: return v.ToString("0") + " % de tirs explosifs";
-                case BoostType.Cooldown: return "−" + v.ToString("0") + " % rechargement";
-                default: return "+" + Mathf.RoundToInt(v) + " transpercement";
+                case BoostType.Explosive: return v.ToString("0") + "% explosive shots";
+                case BoostType.Cooldown: return "−" + v.ToString("0") + "% cooldown";
+                default: return "+" + Mathf.RoundToInt(v) + " pierce";
             }
         }
 
@@ -66,7 +66,7 @@ namespace Slopocalypse
             var parts = new System.Collections.Generic.List<string>();
             for (int i = 0; i < Count; i++)
                 if (permanent[i] > 0.001f) parts.Add(Describe((BoostType)i, permanent[i]));
-            return parts.Count == 0 ? "" : "Résidus : " + string.Join(", ", parts);
+            return parts.Count == 0 ? "" : "Residue: " + string.Join(", ", parts);
         }
     }
 }

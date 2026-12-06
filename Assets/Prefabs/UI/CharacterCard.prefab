@@ -153,7 +153,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: "I  Gris  \xB7  Record : 0"
+  m_Text: "I  Gray  \xB7  Record: 0"
 --- !u!1 &5046077645547308303
 GameObject:
   m_ObjectHideFlags: 0
@@ -532,7 +532,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: "VERROUILL\xC9"
+  m_Text: LOCKED
 --- !u!1 &7624319522563916355
 GameObject:
   m_ObjectHideFlags: 0
@@ -690,7 +690,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: Personnage
+  m_Text: Character
 --- !u!1 &8913882703384066785
 GameObject:
   m_ObjectHideFlags: 0

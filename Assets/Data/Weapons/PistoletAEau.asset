@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: PistoletAEau
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.WeaponDefinition
   id: pistolet_eau
-  displayName: "Pistolet \xE0 Eau de Refroidissement"
-  description: Ralentit les ennemis (les data centers ont soif).
+  displayName: "Cooling Water Pistol"
+  description: "Slows enemies (data centers get thirsty)."
   type: 1
   attack: 0
   rarity: 0

@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: CouteauAPalette
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.WeaponDefinition
   id: couteau_palette
-  displayName: "Couteau \xE0 Palette"
-  description: "Tr\xE8s rapide, bon taux de critique (arme de l'Artiste)."
+  displayName: "Palette Knife"
+  description: "Very fast, high crit chance (the Artist's weapon)."
   type: 0
   attack: 1
   rarity: 0

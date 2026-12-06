@@ -28,15 +28,15 @@ namespace Slopocalypse
 
             if (nameText != null) nameText.text = def.displayName;
             if (infoText != null)
-                infoText.text = "+ " + def.bonusText + "\n- " + def.malusText + "\nArme : " + def.StartingWeaponName;
+                infoText.text = "+ " + def.bonusText + "\n- " + def.malusText + "\nWeapon: " + def.StartingWeaponName;
 
             RecordTier.Tier tier = RecordTier.Get(record);
             if (frame != null) frame.color = tier.color;
-            if (recordText != null) recordText.text = tier.symbol + "  " + tier.name + "  ·  Record : " + record;
+            if (recordText != null) recordText.text = tier.symbol + "  " + tier.name + "  ·  Record: " + record;
             if (colorSwatch != null) colorSwatch.color = unlocked ? def.color : def.color * 0.4f;
             if (background != null) background.color = unlocked ? new Color(0.13f, 0.12f, 0.19f) : new Color(0.09f, 0.09f, 0.11f);
             if (lockOverlay != null) lockOverlay.SetActive(!unlocked);
-            if (lockText != null) lockText.text = "VERROUILLÉ\n<size=18>" + Progress.UnlockText(def) + "</size>";
+            if (lockText != null) lockText.text = "LOCKED\n<size=18>" + Progress.UnlockText(def) + "</size>";
 
             if (button != null)
             {

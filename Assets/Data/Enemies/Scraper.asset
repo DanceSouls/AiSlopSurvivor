@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Scraper
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.EnemyDefinition
   id: scraper
-  displayName: Scraper
-  description: "Vole des sous au sol, puis s'enfuit ; tuez-le pour les r\xE9cup\xE9rer."
+  displayName: "Scraper"
+  description: "Steals coins from the ground, then flees; kill it to get them back."
   prefab: {fileID: 589608190039713917, guid: 991def344a00ab8aa90fe11d9e3554a9, type: 3}
   tags: 1
   isBoss: 0

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: DroneRebelle
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.ItemDefinition
   id: drone_rebelle
-  displayName: Drone Rebelle
+  displayName: "Rebel Drone"
   description: 
   rarity: 2
   basePrice: 15
@@ -24,6 +24,6 @@ MonoBehaviour:
   - stat: 7
     value: 1
   passive: 12
-  passiveText: "drone alli\xE9 reprogramm\xE9 : tire sur l'ennemi le plus proche et ramasse les sous."
+  passiveText: "reprogrammed allied drone: shoots the nearest enemy and collects coins."
   structure: 0
   structureCount: 1

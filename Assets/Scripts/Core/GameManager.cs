@@ -168,7 +168,7 @@ namespace Slopocalypse
             spawner.BeginWave(wave, settings, config, boss);
 
             if (boss != null) ToastUI.Show("BOSS : " + boss.displayName, new Color(1f, 0.35f, 0.45f));
-            else ToastUI.Show("Vague " + wave, Color.white);
+            else ToastUI.Show("Wave " + wave, Color.white);
         }
 
         public void RegisterBoss(Enemy boss) => CurrentBoss = boss;
@@ -237,7 +237,7 @@ namespace Slopocalypse
 
             foreach (CharacterDefinition c in lockedBefore)
                 if (Progress.IsUnlocked(c))
-                    ToastUI.Show("Personnage débloqué : " + c.displayName + " !", new Color(1f, 0.85f, 0.2f));
+                    ToastUI.Show("Character unlocked: " + c.displayName + "!", new Color(1f, 0.85f, 0.2f));
         }
 
         public void RegisterKill(Enemy enemy, Weapon weapon)

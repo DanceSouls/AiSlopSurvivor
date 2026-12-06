@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.WeaponDefinition
   id: katana
   displayName: Katana
-  description: Taille en ligne.
+  description: "Slashes in a line."
   type: 0
   attack: 1
   rarity: 2
@@ -46,7 +46,7 @@ MonoBehaviour:
   bonusVsTag: 0
   bonusVsTagMultiplier: 1
   passive: 11
-  passiveText: "tous les 5 coups, onde tranchante \xE0 distance."
+  passiveText: "every 5 hits, launches a ranged cutting wave."
   prefab: {fileID: 1013410633830389500, guid: cf012d6a0f8b61506b7747d8ab90e4f2, type: 3}
   projectilePrefab: {fileID: 717517698250053947, guid: 5b1962a0e9e74ddac88a1f82d4211c80, type: 3}
   lobPrefab: {fileID: 0}

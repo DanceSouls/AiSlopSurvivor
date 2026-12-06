@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: ViseurLaser
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.ItemDefinition
   id: viseur_laser
-  displayName: Viseur Laser
+  displayName: "Laser Sight"
   description: 
   rarity: 0
   basePrice: 11

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: GiletPareBalles
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.ItemDefinition
   id: gilet
-  displayName: Gilet Pare-Balles
+  displayName: "Bulletproof Vest"
   description: 
   rarity: 0
   basePrice: 11

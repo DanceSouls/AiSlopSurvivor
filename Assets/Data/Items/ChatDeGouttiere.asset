@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: ChatDeGouttiere
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.ItemDefinition
   id: chat_gouttiere
-  displayName: "Chat de Goutti\xE8re"
-  description: "Il n'a jamais vu d'\xE9cran."
+  displayName: "Alley Cat"
+  description: "It has never seen a screen."
   rarity: 2
   basePrice: 15
   inShop: 1
@@ -24,6 +24,6 @@ MonoBehaviour:
   - stat: 10
     value: 5
   passive: 3
-  passiveText: "compagnon qui chasse les petits ennemis (spams, Mains \xE0 Six Doigts)."
+  passiveText: "companion that hunts small enemies (spam, Six-Fingered Hands)."
   structure: 0
   structureCount: 1

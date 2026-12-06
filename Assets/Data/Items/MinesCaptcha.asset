@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: MinesCaptcha
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.ItemDefinition
   id: mines_captcha
-  displayName: Mines Captcha
-  description: Cochez la case pour exploser.
+  displayName: "CAPTCHA Mines"
+  description: "Check the box to explode."
   rarity: 0
   basePrice: 12
   inShop: 1

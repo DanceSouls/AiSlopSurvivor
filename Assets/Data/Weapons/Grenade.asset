@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.WeaponDefinition
   id: grenade
   displayName: Grenade
-  description: "Explosion apr\xE8s un court d\xE9lai."
+  description: "Explodes after a short delay."
   type: 2
   attack: 2
   rarity: 0

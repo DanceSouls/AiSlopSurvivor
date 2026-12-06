@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Loupe
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.ItemDefinition
   id: loupe
-  displayName: Loupe
+  displayName: "Magnifying Glass"
   description: 
   rarity: 0
   basePrice: 10

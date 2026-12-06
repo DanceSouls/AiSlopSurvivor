@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Cloueuse
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.WeaponDefinition
   id: cloueuse
-  displayName: Cloueuse
-  description: "Rafales courtes de clous ; bonus de d\xE9g\xE2ts contre les ennemis blind\xE9s."
+  displayName: "Nail Gun"
+  description: "Short nail bursts; bonus damage against armored enemies."
   type: 1
   attack: 0
   rarity: 0

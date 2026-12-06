@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: DroneLivreur
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.EnemyDefinition
   id: drone_livreur
-  displayName: Drone Livreur
-  description: "Survole l'ar\xE8ne et largue des colis (caisses ou bombes)."
+  displayName: "Delivery Drone"
+  description: "Flies over the arena and drops packages (crates or bombs)."
   prefab: {fileID: 3770034488616699407, guid: e87c48bd198d921d68adb146fa3dfe3a, type: 3}
   tags: 9
   isBoss: 0

@@ -185,8 +185,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.DataCenterBoss
   phaseLines:
-  - Le Data Center surchauffe !
-  - Refroidissement critique !
+  - The Data Center is overheating!
+  - Critical cooling!
   heatZonePrefab: {fileID: 294293392984875987, guid: 45cfd614dccc666c99942353b04758af, type: 3}
   droneDefinition: {fileID: 11400000, guid: c5dee4a51c470a2cda7265bbce501b08, type: 2}
   summonInterval: 6

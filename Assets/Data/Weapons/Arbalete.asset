@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Arbalete
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.WeaponDefinition
   id: arbalete
-  displayName: "Arbal\xE8te"
-  description: "Carreau perforant, lent mais pr\xE9cis."
+  displayName: "Crossbow"
+  description: "Piercing bolt, slow but accurate."
   type: 1
   attack: 0
   rarity: 0
