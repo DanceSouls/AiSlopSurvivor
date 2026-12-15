@@ -1,5 +1,124 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
+--- !u!1 &738699027509288553
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 6067498985930314051}
+  - component: {fileID: 5383135563767586607}
+  - component: {fileID: 4923131912008682211}
+  - component: {fileID: 3646511199277623558}
+  m_Layer: 9
+  m_Name: Model
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &6067498985930314051
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 738699027509288553}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: -2, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3075127357540642036}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!33 &5383135563767586607
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 738699027509288553}
+  m_Mesh: {fileID: -2432090755550338912, guid: 70f6773d837c0c54d92e587304e3b706, type: 3}
+--- !u!23 &4923131912008682211
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 738699027509288553}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 5fcadf04e085b4f449fe4925ccdcb325, type: 2}
+  - {fileID: 2100000, guid: 4708bf50af7b0734bb917cc95b7da5ad, type: 2}
+  - {fileID: 2100000, guid: d068d0ccd3703de4a859ce068490fcf7, type: 2}
+  - {fileID: 2100000, guid: a085bcaa632e4d64aaa7245be06d733d, type: 2}
+  - {fileID: 2100000, guid: 315a7d549aa99b7409581e2ecf19a40e, type: 2}
+  - {fileID: 2100000, guid: 608f3f8f74f201b448972a5524a3f524, type: 2}
+  - {fileID: 2100000, guid: 2d9665e0ef0c1e34d9adc73f98176e20, type: 2}
+  - {fileID: 2100000, guid: 8a13f984be61e3a46b68497ae133e2fe, type: 2}
+  - {fileID: 2100000, guid: 3aef1c3f6cbfce14aa9d5ccce4bcc101, type: 2}
+  - {fileID: 2100000, guid: 8a62bc8ac6fa2804196309ea24fb7bbe, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &3646511199277623558
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 738699027509288553}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: de70bc2ca8edb8541a728d43476c4611, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.ModelAnimator
+  bobHeight: 0.12
+  bobSpeed: 1.6
+  squash: 0.06
+  sway: 3
+  spin: 0
+  facing: 2
+  turnSpeed: 360
 --- !u!1 &3066792499320520867
 GameObject:
   m_ObjectHideFlags: 0
@@ -9,9 +128,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 3075127357540642036}
-  - component: {fileID: 2911883978967407291}
   - component: {fileID: 6021121139659991887}
-  - component: {fileID: 1708777258697924242}
   - component: {fileID: 2980536517896545628}
   - component: {fileID: 4901167689824760855}
   - component: {fileID: 3333617611369632863}
@@ -33,19 +150,12 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 4, y: 4, z: 4}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 6067498985930314051}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!33 &2911883978967407291
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3066792499320520867}
-  m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!135 &6021121139659991887
 SphereCollider:
   m_ObjectHideFlags: 0
@@ -65,57 +175,8 @@ SphereCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Radius: 0.5
+  m_Radius: 2
   m_Center: {x: 0, y: 0, z: 0}
---- !u!23 &1708777258697924242
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3066792499320520867}
-  m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: 163f06eae35c403ea8c01783761b879e, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 1
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_MaskInteraction: 0
-  m_AdditionalVertexStreams: {fileID: 0}
 --- !u!54 &2980536517896545628
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -155,7 +216,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 157d7c0807ef8e48bbe34103b401e28a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.HitFlash
-  renderers: []
+  renderers:
+  - {fileID: 4923131912008682211}
   flashColor: {r: 1, g: 1, b: 1, a: 1}
 --- !u!114 &3333617611369632863
 MonoBehaviour:
@@ -185,8 +247,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.SlopEntityBoss
   phaseLines:
-  - "The Slop Entity is multiplying..."
-  - "FINAL PHASE: everything is contained."
+  - The Slop Entity is multiplying...
+  - 'FINAL PHASE: everything is contained.'
   projectilePrefab: {fileID: 7902687270818082467, guid: b8f39c0eb75d4516cbe89a1b69d70827, type: 3}
   puddlePrefab: {fileID: 8472175626789263068, guid: fd71152a85ea09d11bebc2598c087493, type: 3}
   minionDefinition: {fileID: 11400000, guid: 5e7381da9df83bb43aacb2a8a6d9b106, type: 2}

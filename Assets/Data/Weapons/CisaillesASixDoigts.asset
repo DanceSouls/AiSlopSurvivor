@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: CisaillesASixDoigts
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.WeaponDefinition
   id: cisailles
-  displayName: "Six-Fingered Shears"
-  description: "Cuts off those extra hands."
+  displayName: Six-Fingered Shears
+  description: Cuts off those extra hands.
   type: 0
   attack: 1
   rarity: 1
@@ -22,6 +22,7 @@ MonoBehaviour:
   inShop: 1
   tags: []
   color: {r: 0.7490196, g: 0.76862746, b: 0.8, a: 1}
+  icon: {fileID: 21300000, guid: 82d20f45b67ae3c43b094325505cebf6, type: 3}
   damage: 16
   cooldown: 0.6
   range: 140
@@ -46,7 +47,7 @@ MonoBehaviour:
   bonusVsTag: 256
   bonusVsTagMultiplier: 1.5
   passive: 0
-  passiveText: "+50% damage against Six-Fingered Hands."
+  passiveText: +50% damage against Six-Fingered Hands.
   prefab: {fileID: 8244956254679734548, guid: 028cb97b546d6331e86969abb34775f6, type: 3}
   projectilePrefab: {fileID: 0}
   lobPrefab: {fileID: 0}

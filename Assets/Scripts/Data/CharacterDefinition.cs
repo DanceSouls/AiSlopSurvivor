@@ -12,6 +12,10 @@ namespace Slopocalypse
         [TextArea] public string bonusText;
         [TextArea] public string malusText;
         public Color color = Color.white;
+        [Tooltip("Portrait shown on the character selection card.")]
+        public Sprite icon;
+        [Tooltip("3D model the player wears in game (feet at the prefab's origin, facing +Z).")]
+        public GameObject model;
 
         [Header("Unlock (GDD 14)")]
         public UnlockCondition unlockCondition;

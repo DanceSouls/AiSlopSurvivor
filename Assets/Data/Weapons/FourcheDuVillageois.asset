@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: FourcheDuVillageois
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.WeaponDefinition
   id: fourche
-  displayName: "Villager's Pitchfork"
-  description: "Long reach, pierces enemies; a nod to the Luddites."
+  displayName: Villager's Pitchfork
+  description: Long reach, pierces enemies; a nod to the Luddites.
   type: 0
   attack: 1
   rarity: 0
@@ -23,6 +23,7 @@ MonoBehaviour:
   tags:
   - Humain
   color: {r: 0.54901963, g: 0.41960785, b: 0.25882354, a: 1}
+  icon: {fileID: 21300000, guid: b5182405b5972e547a8ed7628c5381ab, type: 3}
   damage: 11
   cooldown: 0.8
   range: 220

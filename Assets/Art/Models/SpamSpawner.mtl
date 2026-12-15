@@ -1,0 +1,44 @@
+newmtl Body
+Kd 0.7529 0.4078 0.1804
+Ns 350
+Pm 0.200
+
+newmtl Mouth
+Kd 0.1647 0.0784 0.0627
+Ns 400
+Pm 0.000
+
+newmtl Envelopes
+Kd 0.9294 0.9216 0.8941
+Ns 200
+Pm 0.000
+
+newmtl Stamp
+Kd 0.8431 0.1490 0.2392
+Ns 300
+Pm 0.000
+
+newmtl Pole
+Kd 0.4314 0.4510 0.4784
+Ns 500
+Pm 0.700
+
+newmtl Flag
+Kd 0.8431 0.1490 0.2392
+Ns 300
+Pm 0.000
+
+newmtl Legs
+Kd 0.4941 0.2588 0.1255
+Ns 300
+Pm 0.000
+
+newmtl EyeWhite
+Kd 0.9569 0.9451 0.9176
+Ns 800
+Pm 0.000
+
+newmtl Pupil
+Kd 0.0471 0.0431 0.0627
+Ns 900
+Pm 0.000

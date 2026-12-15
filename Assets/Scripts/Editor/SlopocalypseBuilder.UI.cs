@@ -1,3 +1,5 @@
+using System.IO;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -244,17 +246,33 @@ namespace Slopocalypse.EditorTools
             OfferCard card = root.AddComponent<OfferCard>();
             card.frame = root.AddComponent<Image>();
             card.frame.raycastTarget = true;
+            Rounded(card.frame, 1.4f);
             Image bg = Img(root.transform, "Background", new Color(0.11f, 0.1f, 0.16f));
             Stretch(bg.gameObject, 4f);
+            Rounded(bg, 1.6f);
 
-            card.swatch = Img(root.transform, "Swatch", Color.white);
-            Place(card.swatch.gameObject, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(14f, -14f), new Vector2(36f, 36f));
-            card.nameText = Txt(root.transform, "Name", "Offer", 21, TextAnchor.MiddleLeft, Color.white, FontStyle.Bold);
-            Place(card.nameText.gameObject, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(58f, -10f), new Vector2(185f, 44f));
-            card.typeText = Txt(root.transform, "Type", "", 15, TextAnchor.MiddleLeft, Muted);
-            Place(card.typeText.gameObject, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(14f, -58f), new Vector2(227f, 24f));
+            // Header: icon on a rarity-tinted plate, name beside it.
+            card.iconBackdrop = Img(root.transform, "IconBackdrop", new Color(0.3f, 0.3f, 0.4f));
+            card.iconBackdrop.sprite = UISprite("IconBackdrop");
+            Place(card.iconBackdrop.gameObject, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(12f, -12f), new Vector2(84f, 84f));
+            card.icon = Img(card.iconBackdrop.transform, "Icon", Color.white);
+            card.icon.preserveAspect = true;
+            Stretch(card.icon.gameObject, 6f);
+            card.swatch = Img(card.iconBackdrop.transform, "Swatch", Color.white); // fallback when there is no icon
+            Place(card.swatch.gameObject, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Vector2.zero, new Vector2(40f, 40f));
+            card.swatch.gameObject.SetActive(false);
+
+            card.nameText = Txt(root.transform, "Name", "Offer", 20, TextAnchor.MiddleLeft, Color.white, FontStyle.Bold);
+            Place(card.nameText.gameObject, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(106f, -12f), new Vector2(138f, 84f));
+            BestFit(card.nameText, 14);
+            card.typeText = Txt(root.transform, "Type", "", 14, TextAnchor.MiddleLeft, Muted);
+            Place(card.typeText.gameObject, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(14f, -101f), new Vector2(227f, 24f));
+            BestFit(card.typeText, 11);
+            Image separator = Img(root.transform, "Separator", new Color(1f, 1f, 1f, 0.09f));
+            Place(separator.gameObject, new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(0f, -129f), new Vector2(227f, 2f));
             card.descriptionText = Txt(root.transform, "Description", "", 15, TextAnchor.UpperLeft, new Color(0.88f, 0.88f, 0.92f));
-            Place(card.descriptionText.gameObject, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(14f, -88f), new Vector2(227f, 230f));
+            Place(card.descriptionText.gameObject, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(14f, -138f), new Vector2(227f, 176f));
+            BestFit(card.descriptionText, 11);
 
             card.priceText = Txt(root.transform, "Price", "10 coins", 24, TextAnchor.MiddleCenter, Gold, FontStyle.Bold);
             Place(card.priceText.gameObject, new Vector2(0.5f, 0f), new Vector2(0.5f, 0f), new Vector2(0f, 92f), new Vector2(230f, 32f));
@@ -270,12 +288,32 @@ namespace Slopocalypse.EditorTools
 
             Image sold = Img(root.transform, "SoldOverlay", new Color(0f, 0f, 0f, 0.65f));
             Stretch(sold.gameObject, 4f);
+            Rounded(sold, 1.6f);
             Text soldText = Txt(sold.transform, "Text", "SOLD", 36, TextAnchor.MiddleCenter, new Color(1f, 1f, 1f, 0.7f), FontStyle.Bold);
             Stretch(soldText.gameObject);
             card.soldOverlay = sold.gameObject;
             sold.gameObject.SetActive(false);
 
             return SavePrefab<OfferCard>(root, PrefabDir + "/UI/OfferCard.prefab");
+        }
+
+        /// <summary>Rounded 9-sliced corners; a higher multiplier gives smaller corners.</summary>
+        static void Rounded(Image img, float pixelsPerUnitMultiplier)
+        {
+            Sprite s = UISprite("RoundedPanel");
+            if (s == null) return;
+            img.sprite = s;
+            img.type = Image.Type.Sliced;
+            img.pixelsPerUnitMultiplier = pixelsPerUnitMultiplier;
+        }
+
+        /// <summary>Shrinks the text down to minSize when it does not fit its rect.</summary>
+        static void BestFit(Text t, int minSize)
+        {
+            t.resizeTextForBestFit = true;
+            t.resizeTextMinSize = minSize;
+            t.resizeTextMaxSize = t.fontSize;
+            t.verticalOverflow = VerticalWrapMode.Truncate;
         }
 
         static InventorySlot BuildInventorySlot(string name, Vector2 size, int nameSize)
@@ -285,14 +323,33 @@ namespace Slopocalypse.EditorTools
             InventorySlot slot = root.AddComponent<InventorySlot>();
             slot.frame = root.AddComponent<Image>();
             slot.frame.raycastTarget = true;
+            Rounded(slot.frame, 2.4f);
             Image bg = Img(root.transform, "Background", new Color(0.11f, 0.1f, 0.16f));
             Stretch(bg.gameObject, 3f);
-            slot.swatch = Img(root.transform, "Swatch", Color.white);
-            Place(slot.swatch.gameObject, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(8f, 0f), new Vector2(16f, 16f));
+            Rounded(bg, 2.6f);
+
+            float iconSize = size.y - 12f;
+            slot.icon = Img(root.transform, "Icon", Color.white);
+            slot.icon.preserveAspect = true;
+            Place(slot.icon.gameObject, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(6f, 0f), new Vector2(iconSize, iconSize));
+            slot.swatch = Img(root.transform, "Swatch", Color.white); // fallback when there is no icon
+            Place(slot.swatch.gameObject, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(6f + (iconSize - 16f) * 0.5f, 0f), new Vector2(16f, 16f));
+            slot.swatch.gameObject.SetActive(false);
+
+            float nameX = 12f + iconSize;
+            // Tall slots (weapons) put the count under the name, short ones beside it.
+            bool countBelow = size.y >= 56f;
             slot.nameText = Txt(root.transform, "Name", "", nameSize, TextAnchor.MiddleLeft, Color.white);
-            Place(slot.nameText.gameObject, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(30f, 4f), new Vector2(size.x - 70f, size.y - 6f));
-            slot.countText = Txt(root.transform, "Count", "", nameSize - 1, TextAnchor.MiddleRight, Gold, FontStyle.Bold);
-            Place(slot.countText.gameObject, new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(-6f, 0f), new Vector2(56f, size.y - 6f));
+            if (countBelow)
+                Place(slot.nameText.gameObject, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(nameX, -3f), new Vector2(size.x - nameX - 5f, size.y - 22f));
+            else
+                Place(slot.nameText.gameObject, new Vector2(0f, 0.5f), new Vector2(0f, 0.5f), new Vector2(nameX, 0f), new Vector2(size.x - nameX - 34f, size.y - 6f));
+            BestFit(slot.nameText, nameSize - 4);
+            slot.countText = Txt(root.transform, "Count", "", nameSize - (countBelow ? 2 : 1), countBelow ? TextAnchor.LowerRight : TextAnchor.MiddleRight, Gold, FontStyle.Bold);
+            if (countBelow)
+                Place(slot.countText.gameObject, new Vector2(1f, 0f), new Vector2(1f, 0f), new Vector2(-7f, 4f), new Vector2(size.x - nameX - 5f, 18f));
+            else
+                Place(slot.countText.gameObject, new Vector2(1f, 0.5f), new Vector2(1f, 0.5f), new Vector2(-6f, 0f), new Vector2(30f, size.y - 6f));
             slot.button = TintButton(root, slot.frame);
             root.AddComponent<SelectRelay>();
             return SavePrefab<InventorySlot>(root, PrefabDir + "/UI/" + name + ".prefab");
@@ -447,12 +504,18 @@ namespace Slopocalypse.EditorTools
             card.background = Img(root.transform, "Background", new Color(0.13f, 0.12f, 0.19f));
             Stretch(card.background.gameObject, 6f);
 
+            // Portrait on a plate tinted with the character color.
             card.colorSwatch = Img(root.transform, "ColorSwatch", Color.white);
-            Place(card.colorSwatch.gameObject, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(22f, -22f), new Vector2(46f, 46f));
+            card.colorSwatch.sprite = UISprite("IconBackdrop");
+            Place(card.colorSwatch.gameObject, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(14f, -12f), new Vector2(76f, 76f));
+            card.icon = Img(card.colorSwatch.transform, "Icon", Color.white);
+            card.icon.preserveAspect = true;
+            Stretch(card.icon.gameObject, 3f);
             card.nameText = Txt(root.transform, "Name", "Character", 30, TextAnchor.MiddleLeft, Color.white, FontStyle.Bold);
-            Place(card.nameText.gameObject, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(82f, -20f), new Vector2(280f, 50f));
+            Place(card.nameText.gameObject, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(102f, -24f), new Vector2(264f, 52f));
+            BestFit(card.nameText, 20);
             card.infoText = Txt(root.transform, "Info", "", 19, TextAnchor.UpperLeft, Muted);
-            Place(card.infoText.gameObject, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(22f, -82f), new Vector2(336f, 110f));
+            Place(card.infoText.gameObject, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(22f, -94f), new Vector2(336f, 108f));
             card.recordText = Txt(root.transform, "Record", "I  Gray  ·  Record: 0", 18, TextAnchor.MiddleLeft, Color.white);
             Place(card.recordText.gameObject, new Vector2(0f, 0f), new Vector2(0f, 0f), new Vector2(22f, 14f), new Vector2(336f, 28f));
 
@@ -476,6 +539,25 @@ namespace Slopocalypse.EditorTools
             card.button = button;
 
             return SavePrefab<CharacterCard>(root, PrefabDir + "/UI/CharacterCard.prefab");
+        }
+
+        /// <summary>Points the (possibly hand-edited) main menu at the regenerated card prefab if the link was lost.</summary>
+        static void RelinkMenuCard(CharacterCard card)
+        {
+            if (card == null || !File.Exists(MenuPrefabPath)) return;
+            GameObject root = PrefabUtility.LoadPrefabContents(MenuPrefabPath);
+            try
+            {
+                MainMenuUI menu = root.GetComponentInChildren<MainMenuUI>(true);
+                if (menu == null || menu.cardPrefab != null) return;
+                menu.cardPrefab = card;
+                PrefabUtility.SaveAsPrefabAsset(root, MenuPrefabPath);
+                Debug.Log("[Slopocalypse] Main menu re-linked to the character card prefab.");
+            }
+            finally
+            {
+                PrefabUtility.UnloadPrefabContents(root);
+            }
         }
 
         static void BuildMainMenu(CharacterCard cardPrefab, CharacterDefinition[] characters)

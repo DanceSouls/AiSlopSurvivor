@@ -13,13 +13,14 @@ MonoBehaviour:
   m_Name: GiletPareBalles
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.ItemDefinition
   id: gilet
-  displayName: "Bulletproof Vest"
+  displayName: Bulletproof Vest
   description: 
   rarity: 0
   basePrice: 11
   inShop: 1
   limited: 0
   color: {r: 0.3019608, g: 0.34901962, b: 0.2509804, a: 1}
+  icon: {fileID: 21300000, guid: 2d9d4652a5db1d24a93d1f12463b56f0, type: 3}
   modifiers:
   - stat: 9
     value: 4

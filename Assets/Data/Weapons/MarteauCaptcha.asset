@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: MarteauCaptcha
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.WeaponDefinition
   id: marteau_captcha
-  displayName: "CAPTCHA Hammer"
+  displayName: CAPTCHA Hammer
   description: 
   type: 0
   attack: 1
@@ -22,6 +22,7 @@ MonoBehaviour:
   inShop: 1
   tags: []
   color: {r: 0.54901963, g: 0.72156864, b: 1, a: 1}
+  icon: {fileID: 21300000, guid: ab8a718ff4113d74eac713117bb154d7, type: 3}
   damage: 22
   cooldown: 1
   range: 150
@@ -46,7 +47,7 @@ MonoBehaviour:
   bonusVsTag: 0
   bonusVsTagMultiplier: 1
   passive: 5
-  passiveText: "\u201cI am not a robot\u201d: hit enemies are immobilized for 0.5 s."
+  passiveText: "\u201CI am not a robot\u201D: hit enemies are immobilized for 0.5 s."
   prefab: {fileID: 2464034964621059171, guid: 2a75c636d7728936d9239ad7bf4a0c9d, type: 3}
   projectilePrefab: {fileID: 0}
   lobPrefab: {fileID: 0}

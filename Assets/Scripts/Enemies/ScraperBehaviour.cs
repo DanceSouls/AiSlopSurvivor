@@ -19,6 +19,8 @@ namespace Slopocalypse
             target = null;
         }
 
+        public override bool UsesPathfinding => false; // goes for coins, not for the player
+
         public override Vector3 DesiredVelocity(Vector3 toPlayer, float dt)
         {
             if (stolen < maxStolen)

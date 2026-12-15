@@ -119,6 +119,8 @@ namespace Slopocalypse
                 if (Character.startingWeapon != null) Player.Weapons.Add(Character.startingWeapon, 0);
                 foreach (ItemDefinition item in Character.startingItems)
                     if (item != null) Player.Inventory.AddItem(item, 0);
+                PlayerModel model = Player.GetComponent<PlayerModel>();
+                if (model != null) model.Apply(Character);
             }
             Player.Health.ResetToFull();
             Player.Health.Died += OnPlayerDied;

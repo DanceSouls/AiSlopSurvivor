@@ -38,6 +38,12 @@ namespace Slopocalypse.EditorTools
 
         /// <summary>Bump when generated content changes: the auto-setup then regenerates everything once.</summary>
         public const int Version = 3;
+
+        /// <summary>
+        /// Bump when only the arena, the shop UI, the camera, the models or the game scene lighting change: the auto-setup
+        /// then regenerates those alone (<see cref="RebuildVisuals"/>), keeping hand-edited enemy prefabs and data.
+        /// </summary>
+        public const int VisualsVersion = 3;
         const int UILayer = 5;
 
         static bool overwrite;
@@ -66,6 +72,74 @@ namespace Slopocalypse.EditorTools
             Run(true);
         }
 
+        [MenuItem("Slopocalypse/Rebuild Visuals (arena, UI, models)", priority = 2)]
+        static void RebuildVisualsMenu() => RebuildVisuals();
+
+        /// <summary>
+        /// Regenerates the arena, the shop UI, the character cards, the game camera, the game scene, the 3D models of the
+        /// generated enemies and of the player, the character portraits, and fills missing icons.
+        /// Gameplay assets (weapons, data...) and enemy prefabs edited by hand are left untouched.
+        /// </summary>
+        public static void RebuildVisuals()
+        {
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+            {
+                Debug.LogWarning("[Slopocalypse] Stop Play mode before building.");
+                return;
+            }
+            GameConfig config = AssetDatabase.LoadAssetAtPath<GameConfig>(ConfigPath);
+            if (config == null)
+            {
+                Run(false);
+                return;
+            }
+            if (!EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+
+            overwrite = true;
+            font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            mats.Clear();
+            try
+            {
+                Progress("Art & icons", 0.05f);
+                EnsureFolders();
+                EnsureArtImported();
+                AssignIcons();
+
+                Progress("Models", 0.15f);
+                ApplyModels();
+                UpgradeAuraVisuals();
+
+                Progress("Arena", 0.35f);
+                BuildArena(config);
+
+                Progress("Camera & UI", 0.6f);
+                BuildGameCamera();
+                BuildShopUI();
+                RelinkMenuCard(BuildCharacterCard());
+
+                Progress("Character portraits", 0.75f);
+                config.generatedVisualsVersion = VisualsVersion;
+                EditorUtility.SetDirty(config);
+                AssetDatabase.SaveAssets();
+                RenderCharacterIcons();
+                EnsureArtImported();
+                AssignIcons();
+
+                Progress("Game scene", 0.85f);
+                BuildGameScene();
+
+                AssetDatabase.SaveAssets();
+                AssetDatabase.Refresh();
+                EditorSceneManager.OpenScene(MenuScenePath);
+                Debug.Log("[Slopocalypse] Visuals rebuilt (arena, UI, models, portraits, game scene).");
+            }
+            finally
+            {
+                overwrite = false;
+                EditorUtility.ClearProgressBar();
+            }
+        }
+
         public static void Run(bool force)
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode)
@@ -85,6 +159,7 @@ namespace Slopocalypse.EditorTools
                 EnsureFolders();
                 SetupLayers();
                 if (force) DeleteObsolete();
+                EnsureArtImported();
 
                 Progress("Shared prefabs", 0.1f);
                 SharedPrefabs shared = BuildSharedPrefabs();
@@ -94,6 +169,9 @@ namespace Slopocalypse.EditorTools
 
                 Progress("Items", 0.35f);
                 Dictionary<string, ItemDefinition> items = BuildItems();
+                AssetDatabase.SaveAssets();
+                AssignIcons();
+                UpgradeAuraVisuals();
 
                 Progress("Enemies", 0.45f);
                 EnemySet enemies = BuildEnemies(shared);
@@ -104,8 +182,10 @@ namespace Slopocalypse.EditorTools
                 WaveTable waves = BuildWaveTable(enemies);
                 GameConfig config = BuildConfig(shared, catalog);
 
-                Progress("Player, arena & systems", 0.62f);
-                PlayerController player = BuildPlayer();
+                Progress("Player, models, arena & systems", 0.62f);
+                BuildPlayer();
+                ApplyModels();
+                PlayerController player = AssetDatabase.LoadAssetAtPath<PlayerController>(PlayerPrefabPath);
                 BuildArena(config);
                 BuildGameSystems(config, waves, characters[0], player, enemies.spam);
                 BuildGameCamera();
@@ -121,9 +201,13 @@ namespace Slopocalypse.EditorTools
 
                 Progress("Scenes", 0.88f);
                 config.generatedVersion = Version;
+                config.generatedVisualsVersion = VisualsVersion;
                 EditorUtility.SetDirty(config);
                 AssetDatabase.SaveAssets();
-                // Prefab references die when a new scene is opened: scenes re-load everything by path.
+                // Prefab references die when a new scene is opened: from here on, everything is re-loaded by path.
+                RenderCharacterIcons();
+                EnsureArtImported();
+                AssignIcons();
                 BuildGameScene();
                 BuildMenuScene();
                 RegisterScenes();
@@ -150,7 +234,7 @@ namespace Slopocalypse.EditorTools
                 MaterialDir, PrefabDir, DataDir, SceneDir,
                 PrefabDir + "/Player", PrefabDir + "/Enemies", PrefabDir + "/Bosses", PrefabDir + "/Weapons", PrefabDir + "/Projectiles",
                 PrefabDir + "/Pickups", PrefabDir + "/FX", PrefabDir + "/Hazards", PrefabDir + "/Arena", PrefabDir + "/UI",
-                PrefabDir + "/Systems", PrefabDir + "/Structures",
+                PrefabDir + "/Systems", PrefabDir + "/Structures", PrefabDir + "/Player/Models", MaterialDir + "/Models",
                 DataDir + "/Characters", DataDir + "/Weapons", DataDir + "/Items", DataDir + "/Enemies", DataDir + "/Waves",
             };
             foreach (string f in folders)
@@ -356,20 +440,19 @@ namespace Slopocalypse.EditorTools
             if (!overwrite && SceneIsValid(GameScenePath, SystemsPrefabPath)) return;
             var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
 
+            // Zone 0 values; ArenaTheme updates ambient, fog and sky when the zone changes.
             RenderSettings.skybox = null;
             RenderSettings.ambientMode = AmbientMode.Flat;
-            RenderSettings.ambientLight = new Color(0.45f, 0.43f, 0.52f);
+            RenderSettings.ambientLight = OfficeAmbient;
+            RenderSettings.fog = true;
+            RenderSettings.fogMode = FogMode.Linear;
+            RenderSettings.fogColor = OfficeSky;
+            RenderSettings.fogStartDistance = 30f;
+            RenderSettings.fogEndDistance = 80f;
 
             InstantiateAt(CameraPrefabPath, null);
-
-            GameObject lightGo = new GameObject("Directional Light");
-            Light light = lightGo.AddComponent<Light>();
-            light.type = LightType.Directional;
-            light.intensity = 1.1f;
-            light.shadows = LightShadows.Soft;
-            lightGo.transform.rotation = Quaternion.Euler(55f, -30f, 0f);
-
-            InstantiateAt(ArenaPrefabPath, null);
+            InstantiateAt(ArenaPrefabPath, null); // also holds the sun
+            AddGlobalVolume(BuildVolumeProfile());
 
             GameObject spawn = new GameObject("PlayerSpawn");
             spawn.transform.position = new Vector3(0f, 0.8f, 0f);

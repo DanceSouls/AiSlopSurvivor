@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: ClavierMecanique
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.WeaponDefinition
   id: clavier
-  displayName: "Mechanical Keyboard"
-  description: "Briefly stuns; heavy knockback."
+  displayName: Mechanical Keyboard
+  description: Briefly stuns; heavy knockback.
   type: 0
   attack: 1
   rarity: 0
@@ -22,6 +22,7 @@ MonoBehaviour:
   inShop: 1
   tags: []
   color: {r: 0.2509804, g: 0.2509804, b: 0.3019608, a: 1}
+  icon: {fileID: 21300000, guid: f601950e5eb0c9b438a74be866b21b3f, type: 3}
   damage: 10
   cooldown: 0.7
   range: 130

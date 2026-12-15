@@ -8,6 +8,8 @@ namespace Slopocalypse
     {
         [Tooltip("Set by the editor builder. Used to know when generated assets must be regenerated.")]
         public int generatedVersion;
+        [Tooltip("Set by the editor builder. Arena, shop UI and scene lighting are regenerated alone when it is outdated.")]
+        public int generatedVisualsVersion;
 
         [Header("World")]
         [Tooltip("GDD game units → meters (450 units = 9 m).")]

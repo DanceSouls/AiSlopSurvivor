@@ -13,19 +13,20 @@ MonoBehaviour:
   m_Name: FermeArtisanale
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.ItemDefinition
   id: ferme
-  displayName: "Homemade Farm"
-  description: "Organic, local, authentic."
+  displayName: Homemade Farm
+  description: Organic, local, authentic.
   rarity: 1
   basePrice: 13
   inShop: 1
   limited: 0
   color: {r: 0.49803922, g: 0.7490196, b: 0.24705882, a: 1}
+  icon: {fileID: 21300000, guid: 35db30135b9ec9b4ebe4b19388266113, type: 3}
   modifiers:
   - stat: 0
     value: 5
   - stat: 11
     value: -5
   passive: 1
-  passiveText: "end of wave: harvest (+3 coins per wave elapsed, capped) and heal 5% HP."
+  passiveText: 'end of wave: harvest (+3 coins per wave elapsed, capped) and heal 5% HP.'
   structure: 0
   structureCount: 1

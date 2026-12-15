@@ -16,6 +16,8 @@ namespace Slopocalypse
         [Tooltip("Can only be owned once (legendaries).")]
         public bool limited;
         public Color color = Color.white;
+        [Tooltip("Shop / inventory icon (Assets/Art/Icons/Items, assigned by the builder).")]
+        public Sprite icon;
 
         public List<StatModifier> modifiers = new List<StatModifier>();
 

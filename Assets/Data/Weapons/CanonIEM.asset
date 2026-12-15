@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: CanonIEM
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.WeaponDefinition
   id: canon_iem
-  displayName: "EMP Cannon"
-  description: "Electromagnetic pulse."
+  displayName: EMP Cannon
+  description: Electromagnetic pulse.
   type: 2
   attack: 4
   rarity: 2
@@ -23,6 +23,7 @@ MonoBehaviour:
   tags:
   - "\xC9lectrique"
   color: {r: 0.3019608, g: 0.8235294, b: 1, a: 1}
+  icon: {fileID: 21300000, guid: b81800acb807157478d0f4c427dd6bd2, type: 3}
   damage: 20
   cooldown: 2.5
   range: 300
@@ -47,7 +48,7 @@ MonoBehaviour:
   bonusVsTag: 0
   bonusVsTagMultiplier: 1
   passive: 14
-  passiveText: "disables mechanical enemies for 2 s."
+  passiveText: disables mechanical enemies for 2 s.
   prefab: {fileID: 3350712260653450566, guid: 41cd9abefa9bb1445ad299994ac1ce31, type: 3}
   projectilePrefab: {fileID: 0}
   lobPrefab: {fileID: 0}

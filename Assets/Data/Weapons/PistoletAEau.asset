@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: PistoletAEau
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.WeaponDefinition
   id: pistolet_eau
-  displayName: "Cooling Water Pistol"
-  description: "Slows enemies (data centers get thirsty)."
+  displayName: Cooling Water Pistol
+  description: Slows enemies (data centers get thirsty).
   type: 1
   attack: 0
   rarity: 0
@@ -22,6 +22,7 @@ MonoBehaviour:
   inShop: 1
   tags: []
   color: {r: 0.3019608, g: 0.72156864, b: 1, a: 1}
+  icon: {fileID: 21300000, guid: d2fa2925996271942a29cd2efe416c1a, type: 3}
   damage: 5
   cooldown: 0.5
   range: 380

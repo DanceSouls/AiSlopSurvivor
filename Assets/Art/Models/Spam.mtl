@@ -1,0 +1,29 @@
+newmtl Envelope
+Kd 0.8510 0.7020 1.0000
+Ns 350
+Pm 0.000
+
+newmtl Flap
+Kd 0.4157 0.2471 0.6275
+Ns 300
+Pm 0.000
+
+newmtl Seal
+Kd 0.8784 0.1882 0.2275
+Ns 500
+Pm 0.000
+
+newmtl EyeWhite
+Kd 0.9569 0.9451 0.9176
+Ns 800
+Pm 0.000
+
+newmtl Pupil
+Kd 0.0471 0.0431 0.0627
+Ns 900
+Pm 0.000
+
+newmtl Legs
+Kd 0.2902 0.1647 0.4392
+Ns 300
+Pm 0.000

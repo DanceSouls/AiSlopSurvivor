@@ -4,11 +4,15 @@ using UnityEngine.UI;
 
 namespace Slopocalypse
 {
-    /// <summary>One shop offer: rarity frame, description, price, Buy and Lock buttons.</summary>
+    /// <summary>One shop offer: rarity frame, icon, description, price, Buy and Lock buttons.</summary>
     public class OfferCard : MonoBehaviour, IPointerEnterHandler
     {
         public Image frame;
+        [Tooltip("Fallback color square, shown only when the offer has no icon.")]
         public Image swatch;
+        public Image icon;
+        [Tooltip("Rounded plate behind the icon, tinted with the rarity color.")]
+        public Image iconBackdrop;
         public Text nameText;
         public Text typeText;
         public Text descriptionText;
@@ -27,7 +31,18 @@ namespace Slopocalypse
             panel = owner;
             Color rc = RarityInfo.Color(o.Rarity);
             if (frame != null) frame.color = o.locked ? new Color(1f, 0.85f, 0.3f) : rc;
-            if (swatch != null) swatch.color = o.Color;
+            Sprite sprite = o.Icon;
+            if (icon != null)
+            {
+                icon.sprite = sprite;
+                icon.enabled = sprite != null;
+            }
+            if (iconBackdrop != null) iconBackdrop.color = Color.Lerp(new Color(0.16f, 0.15f, 0.22f), rc, 0.55f);
+            if (swatch != null)
+            {
+                swatch.color = o.Color;
+                swatch.gameObject.SetActive(sprite == null || icon == null);
+            }
             if (nameText != null) nameText.text = o.Name;
             if (typeText != null)
                 typeText.text = (o.IsWeapon ? "Weapon · " + TextFormat.TypeLabel(o.weapon.type) : "Item") + " · " +

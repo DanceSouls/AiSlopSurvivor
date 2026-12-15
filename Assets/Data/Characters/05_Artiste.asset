@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: 05_Artiste
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.CharacterDefinition
   id: artiste
-  displayName: "The Artist"
-  bonusText: "Crit chance, dodge"
-  malusText: "-8 Max HP"
+  displayName: The Artist
+  bonusText: Crit chance, dodge
+  malusText: -8 Max HP
   color: {r: 0.9490196, g: 0.5019608, b: 0.7490196, a: 1}
+  icon: {fileID: 21300000, guid: d15c3aa281845124183d663f8ba94dd5, type: 3}
+  model: {fileID: 8178971935422746481, guid: 56e26ba9a67c22448a8d55a1f832539f, type: 3}
   unlockCondition: 4
   unlockValue: 500
   startingWeapon: {fileID: 11400000, guid: 0257e4d6bd311d5a3a7c8a02272cca5b, type: 2}

@@ -1,0 +1,35 @@
+newmtl Body
+Kd 0.1804 0.6078 0.3725
+Ns 450
+Pm 0.000
+
+newmtl Dome
+Kd 0.0863 0.1569 0.1647
+Ns 920
+Pm 0.000
+
+newmtl Metal
+Kd 0.5412 0.5765 0.6118
+Ns 500
+Pm 0.700
+
+newmtl Mouth
+Kd 0.0392 0.0392 0.0471
+Ns 300
+Pm 0.000
+
+newmtl Sack
+Kd 0.7216 0.5725 0.3529
+Ns 100
+Pm 0.000
+
+newmtl Coins
+Kd 0.9490 0.7608 0.1882
+Ns 700
+Pm 0.800
+
+newmtl Led
+Kd 0.2275 0.0196 0.0314
+Ns 800
+Pm 0.000
+Ke 3.0000 0.5647 0.7529

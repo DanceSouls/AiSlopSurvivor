@@ -1,0 +1,44 @@
+newmtl Skin
+Kd 0.8510 0.6275 0.4784
+Ns 350
+Pm 0.000
+
+newmtl Eyes
+Kd 0.0902 0.0784 0.1098
+Ns 850
+Pm 0.000
+
+newmtl Hair
+Kd 0.5412 0.3529 0.1686
+Ns 300
+Pm 0.000
+
+newmtl Outfit
+Kd 0.3059 0.6039 0.2627
+Ns 250
+Pm 0.000
+
+newmtl Sleeves
+Kd 0.7882 0.2667 0.2275
+Ns 250
+Pm 0.000
+
+newmtl Pants
+Kd 0.3059 0.6039 0.2627
+Ns 200
+Pm 0.000
+
+newmtl Shoes
+Kd 0.3529 0.2314 0.1333
+Ns 400
+Pm 0.000
+
+newmtl Straw
+Kd 0.9020 0.7804 0.4157
+Ns 150
+Pm 0.000
+
+newmtl HatBand
+Kd 0.7843 0.1961 0.2353
+Ns 300
+Pm 0.000

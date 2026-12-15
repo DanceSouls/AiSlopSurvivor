@@ -1,0 +1,41 @@
+newmtl Skin
+Kd 0.7882 0.6314 0.5176
+Ns 350
+Pm 0.000
+
+newmtl Eyes
+Kd 0.0902 0.0784 0.1098
+Ns 850
+Pm 0.000
+
+newmtl Outfit
+Kd 0.1216 0.1647 0.1412
+Ns 250
+Pm 0.000
+
+newmtl Pants
+Kd 0.0824 0.0824 0.0941
+Ns 200
+Pm 0.000
+
+newmtl Shoes
+Kd 0.1647 0.1647 0.1647
+Ns 400
+Pm 0.000
+
+newmtl Hood
+Kd 0.1490 0.2078 0.1725
+Ns 200
+Pm 0.000
+
+newmtl Visor
+Kd 0.0549 0.1647 0.0863
+Ns 900
+Pm 0.000
+Ke 0.5812 2.6000 1.0808
+
+newmtl Laces
+Kd 0.2235 1.0000 0.4157
+Ns 500
+Pm 0.000
+Ke 0.3353 1.5000 0.6235

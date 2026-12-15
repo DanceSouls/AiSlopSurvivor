@@ -1,0 +1,46 @@
+newmtl Treads
+Kd 0.1098 0.1176 0.1333
+Ns 300
+Pm 0.000
+
+newmtl Hubs
+Kd 0.4902 0.5333 0.5882
+Ns 500
+Pm 0.800
+
+newmtl Steel
+Kd 0.2392 0.2941 0.3608
+Ns 500
+Pm 0.550
+
+newmtl Fins
+Kd 0.5294 0.5725 0.6275
+Ns 500
+Pm 0.800
+
+newmtl Ring
+Kd 0.3529 0.4078 0.4706
+Ns 600
+Pm 0.800
+
+newmtl Brain
+Kd 0.9137 0.5412 0.6471
+Ns 600
+Pm 0.000
+
+newmtl Cables
+Kd 0.0549 0.2275 0.2667
+Ns 600
+Pm 0.000
+Ke 0.4392 1.8196 2.0000
+
+newmtl Visor
+Kd 0.2275 0.0314 0.0235
+Ns 800
+Pm 0.000
+Ke 3.0000 0.6941 0.5647
+
+newmtl Fans
+Kd 0.1333 0.1490 0.1725
+Ns 400
+Pm 0.400

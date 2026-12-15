@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.WeaponDefinition
   id: molotov
   displayName: Cocktail Molotov
-  description: "Creates a pool of fire."
+  description: Creates a pool of fire.
   type: 2
   attack: 2
   rarity: 0
@@ -23,6 +23,7 @@ MonoBehaviour:
   tags:
   - Feu
   color: {r: 1, g: 0.54901963, b: 0.101960786, a: 1}
+  icon: {fileID: 21300000, guid: 7225470118ce1064cafab6dcfaf648b5, type: 3}
   damage: 4
   cooldown: 2
   range: 400

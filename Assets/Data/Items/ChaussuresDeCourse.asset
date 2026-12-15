@@ -13,13 +13,14 @@ MonoBehaviour:
   m_Name: ChaussuresDeCourse
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.ItemDefinition
   id: chaussures
-  displayName: "Running Shoes"
+  displayName: Running Shoes
   description: 
   rarity: 0
   basePrice: 11
   inShop: 1
   limited: 0
   color: {r: 1, g: 0.3529412, b: 0.37254903, a: 1}
+  icon: {fileID: 21300000, guid: 67e753cddfb8db6429882c11f2dd3849, type: 3}
   modifiers:
   - stat: 11
     value: 10

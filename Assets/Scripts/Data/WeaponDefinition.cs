@@ -19,6 +19,8 @@ namespace Slopocalypse
         public bool inShop = true;
         public string[] tags;
         public Color color = Color.white;
+        [Tooltip("Shop / inventory icon (Assets/Art/Icons/Weapons, assigned by the builder).")]
+        public Sprite icon;
 
         [Header("Stats")]
         public float damage = 10f;

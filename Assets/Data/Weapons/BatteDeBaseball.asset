@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: BatteDeBaseball
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.WeaponDefinition
   id: batte
-  displayName: "Baseball Bat"
-  description: "Heavy knockback, wide sweep."
+  displayName: Baseball Bat
+  description: Heavy knockback, wide sweep.
   type: 0
   attack: 1
   rarity: 0
@@ -22,6 +22,7 @@ MonoBehaviour:
   inShop: 1
   tags: []
   color: {r: 0.7019608, g: 0.5411765, b: 0.36078432, a: 1}
+  icon: {fileID: 21300000, guid: 6f50642b24f73a74887fcfee9bbffb1a, type: 3}
   damage: 18
   cooldown: 0.9
   range: 150

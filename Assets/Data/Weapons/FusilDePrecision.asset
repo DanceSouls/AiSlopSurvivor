@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: FusilDePrecision
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.WeaponDefinition
   id: fusil_precision
-  displayName: "Sniper Rifle"
-  description: "Pierces through everything."
+  displayName: Sniper Rifle
+  description: Pierces through everything.
   type: 1
   attack: 0
   rarity: 1
@@ -22,6 +22,7 @@ MonoBehaviour:
   inShop: 1
   tags: []
   color: {r: 0.2, g: 0.34901962, b: 0.23921569, a: 1}
+  icon: {fileID: 21300000, guid: e628e428707e33b4499f9eea119da26c, type: 3}
   damage: 55
   cooldown: 2
   range: 900
@@ -46,7 +47,7 @@ MonoBehaviour:
   bonusVsTag: 0
   bonusVsTagMultiplier: 1
   passive: 2
-  passiveText: "+10% damage per enemy already pierced."
+  passiveText: +10% damage per enemy already pierced.
   prefab: {fileID: 1206153872199483672, guid: cdecdeadfb82df4b3ab23676693ddc7e, type: 3}
   projectilePrefab: {fileID: 63664833404965358, guid: fdc6c72c2d508f09496139d3b93aab31, type: 3}
   lobPrefab: {fileID: 0}

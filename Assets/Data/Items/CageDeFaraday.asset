@@ -13,13 +13,14 @@ MonoBehaviour:
   m_Name: CageDeFaraday
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.ItemDefinition
   id: cage_faraday
-  displayName: "Faraday Cage"
+  displayName: Faraday Cage
   description: 
   rarity: 2
   basePrice: 15
   inShop: 1
   limited: 0
   color: {r: 0.72156864, g: 0.4509804, b: 0.2, a: 1}
+  icon: {fileID: 21300000, guid: daa272cf9f977e44dad83d14476155ef, type: 3}
   modifiers:
   - stat: 9
     value: 10

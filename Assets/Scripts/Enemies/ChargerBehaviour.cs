@@ -24,6 +24,9 @@ namespace Slopocalypse
             cooldown = Random.Range(2f, chargeCooldown);
         }
 
+        /// <summary>The charge itself stays a straight line.</summary>
+        public override bool UsesPathfinding => state == State.Walk;
+
         public override Vector3 DesiredVelocity(Vector3 toPlayer, float dt)
         {
             Vector3 dir = toPlayer.normalized;

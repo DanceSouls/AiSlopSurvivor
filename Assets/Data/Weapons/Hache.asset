@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Hache
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.WeaponDefinition
   id: hache
-  displayName: "Axe"
-  description: "Heavy damage."
+  displayName: Axe
+  description: Heavy damage.
   type: 0
   attack: 1
   rarity: 1
@@ -22,6 +22,7 @@ MonoBehaviour:
   inShop: 1
   tags: []
   color: {r: 0.7019608, g: 0.22745098, b: 0.22745098, a: 1}
+  icon: {fileID: 21300000, guid: fbb47e6eea078f04ea9c9ca92879e382, type: 3}
   damage: 40
   cooldown: 1.4
   range: 170
@@ -46,7 +47,7 @@ MonoBehaviour:
   bonusVsTag: 0
   bonusVsTagMultiplier: 1
   passive: 1
-  passiveText: "a critical hit cleaves the enemy and damages those behind it."
+  passiveText: a critical hit cleaves the enemy and damages those behind it.
   prefab: {fileID: 8805795341829105486, guid: f6836bdb2651b58bab941f7da4845bb0, type: 3}
   projectilePrefab: {fileID: 0}
   lobPrefab: {fileID: 0}

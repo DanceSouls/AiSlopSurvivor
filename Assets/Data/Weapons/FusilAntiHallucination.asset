@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: FusilAntiHallucination
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.WeaponDefinition
   id: fusil_anti_halluc
-  displayName: "Anti-Hallucination Rifle"
+  displayName: Anti-Hallucination Rifle
   description: 
   type: 1
   attack: 0
@@ -22,6 +22,7 @@ MonoBehaviour:
   inShop: 1
   tags: []
   color: {r: 0.9490196, g: 0.9490196, b: 0.9490196, a: 1}
+  icon: {fileID: 21300000, guid: c55df6621fd5f444ebe21c601097daee, type: 3}
   damage: 16
   cooldown: 0.8
   range: 600
@@ -46,7 +47,7 @@ MonoBehaviour:
   bonusVsTag: 64
   bonusVsTagMultiplier: 3
   passive: 0
-  passiveText: "instantly destroys decoys and deals \u00d73 damage to Hallucinations."
+  passiveText: "instantly destroys decoys and deals \xD73 damage to Hallucinations."
   prefab: {fileID: 4704710505179530661, guid: c2366814895c9e4969a7b5a2ff26af08, type: 3}
   projectilePrefab: {fileID: 4625531873528880492, guid: fd2adf01611947b5aacd02ab75d81bed, type: 3}
   lobPrefab: {fileID: 0}

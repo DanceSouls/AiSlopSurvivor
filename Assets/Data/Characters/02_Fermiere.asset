@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: 02_Fermiere
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.CharacterDefinition
   id: fermiere
-  displayName: "The Farmer"
-  bonusText: "Coin gain, regeneration, starts with a Garden"
-  malusText: "-10% damage"
+  displayName: The Farmer
+  bonusText: Coin gain, regeneration, starts with a Garden
+  malusText: -10% damage
   color: {r: 0.4, g: 0.8, b: 0.3019608, a: 1}
+  icon: {fileID: 21300000, guid: fe2d7e92a03f3674a9b12abdc128f394, type: 3}
+  model: {fileID: 3211837937785218181, guid: 9ffe6caed7422d64fb9f98c337a28a39, type: 3}
   unlockCondition: 1
   unlockValue: 5
   startingWeapon: {fileID: 11400000, guid: dc83d94d57c4c7c5ab862d5458415388, type: 2}

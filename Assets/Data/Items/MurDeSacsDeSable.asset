@@ -13,13 +13,14 @@ MonoBehaviour:
   m_Name: MurDeSacsDeSable
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.ItemDefinition
   id: sacs_sable
-  displayName: "Sandbag Wall"
+  displayName: Sandbag Wall
   description: 
   rarity: 0
   basePrice: 10
   inShop: 1
   limited: 0
   color: {r: 0.7607843, g: 0.65882355, b: 0.47058824, a: 1}
+  icon: {fileID: 21300000, guid: 7f6732e6408bb4f48a3a2aa09de2c2c9, type: 3}
   modifiers:
   - stat: 9
     value: 1

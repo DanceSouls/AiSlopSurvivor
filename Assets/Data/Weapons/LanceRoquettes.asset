@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: LanceRoquettes
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.WeaponDefinition
   id: lance_roquettes
-  displayName: "Rocket Launcher"
-  description: "Big explosion."
+  displayName: Rocket Launcher
+  description: Big explosion.
   type: 2
   attack: 0
   rarity: 2
@@ -22,6 +22,7 @@ MonoBehaviour:
   inShop: 1
   tags: []
   color: {r: 0.41960785, g: 0.47843137, b: 0.23921569, a: 1}
+  icon: {fileID: 21300000, guid: fba0b25927268394eb4a2bb796497d2f, type: 3}
   damage: 40
   cooldown: 1.8
   range: 600
@@ -46,7 +47,7 @@ MonoBehaviour:
   bonusVsTag: 0
   bonusVsTagMultiplier: 1
   passive: 12
-  passiveText: "releases cluster munitions on impact."
+  passiveText: releases cluster munitions on impact.
   prefab: {fileID: 2352924123745945682, guid: 9c9a772f5097cf0f1940d4b07b7f7786, type: 3}
   projectilePrefab: {fileID: 4209529115138450209, guid: e7faa3e869fb1d68289ba2c5f1db6155, type: 3}
   lobPrefab: {fileID: 0}

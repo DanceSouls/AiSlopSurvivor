@@ -47,6 +47,11 @@ namespace Slopocalypse
         public bool CanSummon => summonBlockTimer <= 0f && IsAlive && !IsStunned;
         public HitFlash Flash => flash;
         public Rigidbody Body => body;
+        /// <summary>Flat direction toward the player along a path around obstacles (straight when in sight).</summary>
+        public Vector3 NavDirection { get; private set; }
+
+        const float NavInterval = 0.1f;
+        float navTimer;
 
         /// <summary>Current speed including slows and support buffs.</summary>
         public float CurrentSpeed => IsStunned ? 0f : Speed * (1f - (slowTimer > 0f ? slowAmount : 0f)) * (buffTimer > 0f ? 1.2f : 1f);
@@ -129,6 +134,8 @@ namespace Slopocalypse
             body.position = p;
 
             knockbackVelocity = pullVelocity = Vector3.zero;
+            NavDirection = Vector3.zero;
+            navTimer = Random.value * NavInterval;
             slowTimer = stunTimer = buffTimer = summonBlockTimer = markTimer = burnTimer = 0f;
             burnAccumulator = 0f;
             IsMarked = false;
@@ -228,10 +235,14 @@ namespace Slopocalypse
             Vector3 toPlayer = player.Position - transform.position;
             toPlayer.y = 0f;
 
+            bool pathing = !HasTag(EnemyTag.Flying) && (behaviour == null || behaviour.UsesPathfinding);
+            UpdateNavigation(toPlayer, pathing, dt);
+
             Vector3 desired = Vector3.zero;
             if (!IsStunned)
                 desired = behaviour != null ? behaviour.DesiredVelocity(toPlayer, dt) : toPlayer.normalized * CurrentSpeed;
             if (!IsAlive) return; // the behaviour may have removed it (drone leaving the arena)
+            if (pathing) desired = SteerAroundObstacles(desired, toPlayer);
 
             body.linearVelocity = desired + knockbackVelocity + pullVelocity;
             knockbackVelocity = Vector3.MoveTowards(knockbackVelocity, Vector3.zero, knockbackDecay * dt);
@@ -258,6 +269,39 @@ namespace Slopocalypse
                         player.ApplySlow(Definition.slowOnHit, Definition.slowDuration);
                 }
             }
+        }
+
+        // ---------------- Pathfinding ----------------
+
+        /// <summary>Refreshes NavDirection a few times per second (staggered between enemies).</summary>
+        void UpdateNavigation(Vector3 toPlayer, bool pathing, float dt)
+        {
+            navTimer -= dt;
+            if (!pathing)
+            {
+                NavDirection = toPlayer.sqrMagnitude > 1e-6f ? toPlayer.normalized : NavDirection;
+                return;
+            }
+            if (navTimer > 0f && NavDirection != Vector3.zero) return;
+            navTimer = NavInterval;
+            NavDirection = EnemyNavigation.Direction(transform.position, toPlayer);
+        }
+
+        /// <summary>
+        /// Behaviours aim at the player; when an obstacle is in the way, the part of their velocity that heads
+        /// for the player is turned toward the path instead (fleeing and strafing are left alone).
+        /// </summary>
+        Vector3 SteerAroundObstacles(Vector3 desired, Vector3 toPlayer)
+        {
+            float speed = desired.magnitude;
+            if (speed < 1e-3f || toPlayer.sqrMagnitude < 1e-6f || NavDirection == Vector3.zero) return desired;
+            Vector3 straight = toPlayer.normalized;
+            if (Vector3.Dot(desired / speed, straight) < 0.3f) return desired;
+            float angle = Vector3.SignedAngle(straight, NavDirection, Vector3.up);
+            if (Mathf.Abs(angle) < 1f) return desired;
+            Vector3 v = Quaternion.AngleAxis(angle, Vector3.up) * desired;
+            v.y = 0f;
+            return v.normalized * speed;
         }
 
         void TickStatuses(float dt)

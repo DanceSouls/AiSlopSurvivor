@@ -248,116 +248,6 @@ namespace Slopocalypse.EditorTools
             return SavePrefab<PlayerController>(root, PrefabDir + "/Player/Player.prefab");
         }
 
-        // ------------------------------------------------------------------ Arena
-
-        static GameObject BuildArena(GameConfig config)
-        {
-            GameObject floorTemp = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            floorTemp.name = "Floor";
-            Object.DestroyImmediate(floorTemp.GetComponent<Collider>()); // gravity is off: nothing stands on it
-            floorTemp.GetComponent<MeshRenderer>().sharedMaterial = Mat("Floor", Hex("292633"));
-            GameObject floorPrefab = SavePrefab(floorTemp, PrefabDir + "/Arena/Floor.prefab");
-
-            GameObject wallTemp = GameObject.CreatePrimitive(PrimitiveType.Cube);
-            wallTemp.name = "Wall";
-            wallTemp.GetComponent<MeshRenderer>().sharedMaterial = Mat("Wall", Hex("5C5773"));
-            GameObject wallPrefab = SavePrefab(wallTemp, PrefabDir + "/Arena/Wall.prefab");
-
-            GameObject desk = Obstacle("Desk", PrimitiveType.Cube, new Vector3(2f, 0.8f, 1f), Mat("Desk", Hex("8C99A6")));
-            GameObject rack = Obstacle("ServerRack", PrimitiveType.Cube, new Vector3(1f, 2.2f, 4f), Mat("ServerRack", Hex("1F2933")));
-            GameObject billboard = Obstacle("Billboard", PrimitiveType.Cube, new Vector3(3f, 2.5f, 0.3f), Mat("Billboard", Hex("FF4FA3"), true));
-            GameObject pillar = Obstacle("Pillar", PrimitiveType.Cylinder, new Vector3(0.8f, 1.2f, 0.8f), Mat("Pillar", Hex("F2C230")));
-
-            if (!ShouldWrite(ArenaPrefabPath)) return AssetDatabase.LoadAssetAtPath<GameObject>(ArenaPrefabPath);
-
-            float hx = config.arenaHalfSize.x, hz = config.arenaHalfSize.y;
-            const float wallH = 1.5f;
-            GameObject root = new GameObject("Arena");
-            ArenaTheme theme = root.AddComponent<ArenaTheme>();
-
-            GameObject floor = (GameObject)PrefabUtility.InstantiatePrefab(floorPrefab, root.transform);
-            floor.transform.localPosition = new Vector3(0f, -0.1f, 0f);
-            floor.transform.localScale = new Vector3(hx * 2f, 0.2f, hz * 2f);
-            theme.floor = floor.GetComponent<Renderer>();
-
-            var walls = new List<Renderer>();
-            void Wall(string n, Vector3 pos, Vector3 scale)
-            {
-                GameObject w = (GameObject)PrefabUtility.InstantiatePrefab(wallPrefab, root.transform);
-                w.name = n;
-                w.transform.localPosition = pos;
-                w.transform.localScale = scale;
-                walls.Add(w.GetComponent<Renderer>());
-            }
-            Wall("Wall_North", new Vector3(0f, wallH * 0.5f, hz + 0.5f), new Vector3(hx * 2f + 2f, wallH, 1f));
-            Wall("Wall_South", new Vector3(0f, wallH * 0.5f, -hz - 0.5f), new Vector3(hx * 2f + 2f, wallH, 1f));
-            Wall("Wall_West", new Vector3(-hx - 0.5f, wallH * 0.5f, 0f), new Vector3(1f, wallH, hz * 2f));
-            Wall("Wall_East", new Vector3(hx + 0.5f, wallH * 0.5f, 0f), new Vector3(1f, wallH, hz * 2f));
-            theme.walls = walls.ToArray();
-
-            Transform lines = new GameObject("GridLines").transform;
-            lines.SetParent(root.transform, false);
-            Material lineMat = Mat("FloorLine", Hex("36333F"));
-            for (float x = -hx + 4f; x < hx; x += 4f)
-                Visual(PrimitiveType.Cube, "LineX", lineMat, lines, new Vector3(x, 0.005f, 0f), new Vector3(0.06f, 0.01f, hz * 2f), false);
-            for (float z = -hz + 4f; z < hz; z += 4f)
-                Visual(PrimitiveType.Cube, "LineZ", lineMat, lines, new Vector3(0f, 0.005f, z), new Vector3(hx * 2f, 0.01f, 0.06f), false);
-
-            // Zones (GDD 2.3): décor changes every 10 waves.
-            GameObject Group(string name, params (GameObject prefab, Vector3 pos, float rotY)[] items)
-            {
-                GameObject g = new GameObject(name);
-                g.transform.SetParent(root.transform, false);
-                foreach (var it in items)
-                {
-                    GameObject o = (GameObject)PrefabUtility.InstantiatePrefab(it.prefab, g.transform);
-                    o.transform.localPosition = new Vector3(it.pos.x, o.transform.localPosition.y, it.pos.z);
-                    o.transform.localRotation = Quaternion.Euler(0f, it.rotY, 0f);
-                }
-                return g;
-            }
-
-            GameObject office = Group("Obstacles_OpenSpace",
-                (desk, new Vector3(-8f, 0f, -8f), 0f), (desk, new Vector3(8f, 0f, -8f), 0f),
-                (desk, new Vector3(-8f, 0f, 8f), 0f), (desk, new Vector3(8f, 0f, 8f), 0f),
-                (desk, new Vector3(-14f, 0f, 0f), 90f), (desk, new Vector3(14f, 0f, 0f), 90f),
-                (desk, new Vector3(0f, 0f, -14f), 0f), (desk, new Vector3(0f, 0f, 14f), 0f));
-            GameObject datacenter = Group("Obstacles_DataCenter",
-                (rack, new Vector3(-12f, 0f, -8f), 0f), (rack, new Vector3(12f, 0f, -8f), 0f),
-                (rack, new Vector3(-12f, 0f, 8f), 0f), (rack, new Vector3(12f, 0f, 8f), 0f),
-                (rack, new Vector3(-4f, 0f, 14f), 90f), (rack, new Vector3(4f, 0f, -14f), 90f));
-            GameObject city = Group("Obstacles_City",
-                (billboard, new Vector3(-10f, 0f, 12f), 0f), (billboard, new Vector3(10f, 0f, -12f), 0f),
-                (billboard, new Vector3(-15f, 0f, -4f), 90f), (billboard, new Vector3(15f, 0f, 4f), 90f),
-                (pillar, new Vector3(-6f, 0f, -6f), 0f), (pillar, new Vector3(6f, 0f, 6f), 0f),
-                (pillar, new Vector3(6f, 0f, -15f), 0f), (pillar, new Vector3(-6f, 0f, 15f), 0f));
-
-            theme.zones = new[]
-            {
-                new ArenaTheme.Zone { name = "Old Office", floorColor = Hex("292633"), wallColor = Hex("5C5773"), obstacles = office },
-                new ArenaTheme.Zone { name = "Data Center", floorColor = Hex("17202B"), wallColor = Hex("2E4A66"), obstacles = datacenter },
-                new ArenaTheme.Zone { name = "Ad-Saturated City", floorColor = Hex("2B1F29"), wallColor = Hex("6E3A5C"), obstacles = city },
-            };
-            datacenter.SetActive(false);
-            city.SetActive(false);
-
-            return SavePrefab(root, ArenaPrefabPath);
-        }
-
-        /// <summary>Solid obstacle (Default layer): the collider is the visible shape, standing on the floor.</summary>
-        static GameObject Obstacle(string name, PrimitiveType shape, Vector3 size, Material mat)
-        {
-            GameObject root = new GameObject(name);
-            GameObject body = GameObject.CreatePrimitive(shape);
-            body.name = "Body";
-            body.transform.SetParent(root.transform, false);
-            float h = shape == PrimitiveType.Cylinder ? size.y * 2f : size.y;
-            body.transform.localPosition = new Vector3(0f, h * 0.5f, 0f);
-            body.transform.localScale = size;
-            body.GetComponent<MeshRenderer>().sharedMaterial = mat;
-            return SavePrefab(root, PrefabDir + "/Arena/" + name + ".prefab");
-        }
-
         // ------------------------------------------------------------------ Systems
 
         static GameObject BuildGameSystems(GameConfig config, WaveTable waves, CharacterDefinition defaultCharacter, PlayerController player, EnemyDefinition spam)
@@ -386,10 +276,11 @@ namespace Slopocalypse.EditorTools
             go.tag = "MainCamera";
             Camera cam = go.AddComponent<Camera>();
             cam.clearFlags = CameraClearFlags.SolidColor;
-            cam.backgroundColor = new Color(0.07f, 0.06f, 0.1f);
+            cam.backgroundColor = OfficeSky; // ArenaTheme sets it per zone
             cam.fieldOfView = 55f;
             cam.nearClipPlane = 0.3f;
             cam.farClipPlane = 200f;
+            EnablePostProcessing(cam);
             go.AddComponent<AudioListener>();
             CameraFollow follow = go.AddComponent<CameraFollow>();
             follow.offset = new Vector3(0f, 22f, -12f);

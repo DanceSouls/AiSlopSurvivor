@@ -13,17 +13,18 @@ MonoBehaviour:
   m_Name: CleUSBInfectee
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.ItemDefinition
   id: cle_usb
-  displayName: "Infected USB Drive"
+  displayName: Infected USB Drive
   description: 
   rarity: 2
   basePrice: 15
   inShop: 1
   limited: 0
   color: {r: 0.22352941, g: 1, b: 0.078431375, a: 1}
+  icon: {fileID: 21300000, guid: fc594254ed695014f9b776bca907a3a9, type: 3}
   modifiers:
   - stat: 23
     value: 10
   passive: 15
-  passiveText: "each enemy killed has a 15% chance to infect nearby enemies (virus)."
+  passiveText: each enemy killed has a 15% chance to infect nearby enemies (virus).
   structure: 0
   structureCount: 1

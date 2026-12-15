@@ -13,17 +13,18 @@ MonoBehaviour:
   m_Name: GenerateurDeSecours
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.ItemDefinition
   id: generateur
-  displayName: "Backup Generator"
+  displayName: Backup Generator
   description: 
   rarity: 1
   basePrice: 13
   inShop: 1
   limited: 0
   color: {r: 0.9490196, g: 0.6627451, b: 0.23137255, a: 1}
+  icon: {fileID: 21300000, guid: 31173feede6ae954fa152d6a0f76f6aa, type: 3}
   modifiers:
   - stat: 1
     value: 1
   passive: 11
-  passiveText: "structures: +20% fire rate."
+  passiveText: 'structures: +20% fire rate.'
   structure: 0
   structureCount: 1
