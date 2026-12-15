@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Tronconneuse
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.WeaponDefinition
   id: tronconneuse
-  displayName: "Chainsaw"
-  description: "Continuous contact damage."
+  displayName: Chainsaw
+  description: Continuous contact damage.
   type: 0
   attack: 1
   rarity: 2
@@ -23,6 +23,7 @@ MonoBehaviour:
   tags:
   - "M\xE9canique"
   color: {r: 0.9490196, g: 0.47843137, b: 0.101960786, a: 1}
+  icon: {fileID: 21300000, guid: d9bf863892c70b544b4eab8610ff824e, type: 3}
   damage: 6
   cooldown: 0.12
   range: 130
@@ -47,7 +48,7 @@ MonoBehaviour:
   bonusVsTag: 0
   bonusVsTagMultiplier: 1
   passive: 10
-  passiveText: "each kill increases attack speed for 3 s."
+  passiveText: each kill increases attack speed for 3 s.
   prefab: {fileID: 4930998016341080278, guid: 17f8d3f9c0f2fe2438883889b12a0e31, type: 3}
   projectilePrefab: {fileID: 0}
   lobPrefab: {fileID: 0}

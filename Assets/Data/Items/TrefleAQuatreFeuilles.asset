@@ -13,13 +13,14 @@ MonoBehaviour:
   m_Name: TrefleAQuatreFeuilles
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.ItemDefinition
   id: trefle
-  displayName: "Four-Leaf Clover"
+  displayName: Four-Leaf Clover
   description: 
   rarity: 0
   basePrice: 10
   inShop: 1
   limited: 0
   color: {r: 0.23529412, g: 0.7019608, b: 0.44313726, a: 1}
+  icon: {fileID: 21300000, guid: f47074d1dc353ff4699fefb1c14d21a1, type: 3}
   modifiers:
   - stat: 12
     value: 8

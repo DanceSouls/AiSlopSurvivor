@@ -41,6 +41,12 @@ namespace Slopocalypse.EditorTools
                     : "[Slopocalypse] Missing prefabs or scenes: generating them.");
                 SlopocalypseBuilder.Run(outdated);
             }
+            else if (config.generatedVisualsVersion < SlopocalypseBuilder.VisualsVersion)
+            {
+                // Only the arena / UI / models / lighting changed: leave weapons, data and hand-edited enemies alone.
+                Debug.Log("[Slopocalypse] Visuals (arena, UI, models) are outdated: regenerating them.");
+                SlopocalypseBuilder.RebuildVisuals();
+            }
 
             SetPlayModeStartScene();
         }

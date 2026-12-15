@@ -13,17 +13,18 @@ MonoBehaviour:
   m_Name: ChatDeGouttiere
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.ItemDefinition
   id: chat_gouttiere
-  displayName: "Alley Cat"
-  description: "It has never seen a screen."
+  displayName: Alley Cat
+  description: It has never seen a screen.
   rarity: 2
   basePrice: 15
   inShop: 1
   limited: 0
   color: {r: 0.9098039, g: 0.5411765, b: 0.18039216, a: 1}
+  icon: {fileID: 21300000, guid: 256126696ee88434d9cce6513e4092db, type: 3}
   modifiers:
   - stat: 10
     value: 5
   passive: 3
-  passiveText: "companion that hunts small enemies (spam, Six-Fingered Hands)."
+  passiveText: companion that hunts small enemies (spam, Six-Fingered Hands).
   structure: 0
   structureCount: 1

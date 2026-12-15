@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: 03_DevRepenti
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.CharacterDefinition
   id: dev_repenti
-  displayName: "The Repentant Developer"
-  bonusText: "Token capacity, engineering, 1 free turret"
-  malusText: "-5 Max HP"
+  displayName: The Repentant Developer
+  bonusText: Token capacity, engineering, 1 free turret
+  malusText: -5 Max HP
   color: {r: 0.3019608, g: 0.8509804, b: 0.8509804, a: 1}
+  icon: {fileID: 21300000, guid: e538a86b425d88448aede1c63c59af10, type: 3}
+  model: {fileID: 1870090137446535407, guid: a40683c13275ae34191bd61bb451338c, type: 3}
   unlockCondition: 2
   unlockValue: 10
   startingWeapon: {fileID: 11400000, guid: 3b222bfd8f6ee17c49005fa0635d8ebc, type: 2}

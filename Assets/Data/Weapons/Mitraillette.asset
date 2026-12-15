@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Mitraillette
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.WeaponDefinition
   id: mitraillette
-  displayName: "Submachine Gun"
-  description: "Very high fire rate, low damage, wide spread."
+  displayName: Submachine Gun
+  description: Very high fire rate, low damage, wide spread.
   type: 1
   attack: 0
   rarity: 0
@@ -22,6 +22,7 @@ MonoBehaviour:
   inShop: 1
   tags: []
   color: {r: 0.4, g: 0.4509804, b: 0.54901963, a: 1}
+  icon: {fileID: 21300000, guid: 950b4f5f1a6db024c97c5dbd274e57b8, type: 3}
   damage: 4
   cooldown: 0.15
   range: 400

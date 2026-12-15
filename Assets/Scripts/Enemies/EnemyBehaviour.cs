@@ -10,6 +10,12 @@ namespace Slopocalypse
 
         public virtual void OnInit(Enemy owner) => enemy = owner;
 
+        /// <summary>
+        /// True if the enemy should walk around obstacles when heading for the player (see EnemyNavigation).
+        /// False for movements that are not about reaching the player (flying, straight charges, chasing coins...).
+        /// </summary>
+        public virtual bool UsesPathfinding => true;
+
         /// <summary>Called every physics step while playing and not stunned. toPlayer is flat (y = 0).</summary>
         public abstract Vector3 DesiredVelocity(Vector3 toPlayer, float dt);
 

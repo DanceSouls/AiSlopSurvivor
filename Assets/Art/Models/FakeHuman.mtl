@@ -1,0 +1,59 @@
+newmtl Skin
+Kd 0.9451 0.8314 0.7529
+Ns 850
+Pm 0.000
+
+newmtl EyeWhite
+Kd 0.9569 0.9451 0.9176
+Ns 800
+Pm 0.000
+
+newmtl Iris
+Kd 0.2392 0.4902 0.7216
+Ns 900
+Pm 0.000
+
+newmtl Pupil
+Kd 0.0471 0.0431 0.0627
+Ns 900
+Pm 0.000
+
+newmtl Mouth
+Kd 0.2275 0.0549 0.0784
+Ns 600
+Pm 0.000
+
+newmtl Teeth
+Kd 1.0000 1.0000 1.0000
+Ns 900
+Pm 0.000
+
+newmtl Hair
+Kd 0.1647 0.1176 0.0863
+Ns 300
+Pm 0.000
+
+newmtl Outfit
+Kd 0.1686 0.1765 0.2275
+Ns 250
+Pm 0.000
+
+newmtl Pants
+Kd 0.1373 0.1412 0.1804
+Ns 200
+Pm 0.000
+
+newmtl Shoes
+Kd 0.0549 0.0549 0.0706
+Ns 400
+Pm 0.000
+
+newmtl Shirt
+Kd 0.9490 0.9490 0.9490
+Ns 300
+Pm 0.000
+
+newmtl Tie
+Kd 0.7529 0.1569 0.2275
+Ns 400
+Pm 0.000

@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Arbalete
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.WeaponDefinition
   id: arbalete
-  displayName: "Crossbow"
-  description: "Piercing bolt, slow but accurate."
+  displayName: Crossbow
+  description: Piercing bolt, slow but accurate.
   type: 1
   attack: 0
   rarity: 0
@@ -22,6 +22,7 @@ MonoBehaviour:
   inShop: 1
   tags: []
   color: {r: 0.6509804, g: 0.4862745, b: 0.32156864, a: 1}
+  icon: {fileID: 21300000, guid: dd2a3d23b40cec140bfb3e7f98fcbb93, type: 3}
   damage: 20
   cooldown: 1.2
   range: 500

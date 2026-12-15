@@ -47,7 +47,8 @@ namespace Slopocalypse
             Vector3 side = new Vector3(-dir.z, 0f, dir.x) * Mathf.Sin(phase * 2f) * wobble;
 
             Vector3 velocity;
-            Vector3 faceDir = dir;
+            // Face where it walks: around an obstacle, that is the path, not the player.
+            Vector3 faceDir = enemy.NavDirection != Vector3.zero ? enemy.NavDirection : dir;
 
             if (!canLunge)
             {

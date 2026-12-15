@@ -13,13 +13,14 @@ MonoBehaviour:
   m_Name: GantsDeBoxe
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.ItemDefinition
   id: gants_boxe
-  displayName: "Boxing Gloves"
+  displayName: Boxing Gloves
   description: 
   rarity: 0
   basePrice: 10
   inShop: 1
   limited: 0
   color: {r: 0.8392157, g: 0.15686275, b: 0.15686275, a: 1}
+  icon: {fileID: 21300000, guid: 4ff769f888d22024b9fa9fbb366e66ed, type: 3}
   modifiers:
   - stat: 16
     value: 3

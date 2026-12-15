@@ -1,0 +1,49 @@
+newmtl Skin
+Kd 0.8784 0.6745 0.5216
+Ns 350
+Pm 0.000
+
+newmtl Eyes
+Kd 0.0902 0.0784 0.1098
+Ns 850
+Pm 0.000
+
+newmtl Hair
+Kd 0.6039 0.2902 0.1176
+Ns 300
+Pm 0.000
+
+newmtl Outfit
+Kd 0.4784 0.3059 0.1765
+Ns 250
+Pm 0.000
+
+newmtl Pants
+Kd 0.2902 0.2510 0.2196
+Ns 200
+Pm 0.000
+
+newmtl Shoes
+Kd 0.1647 0.1294 0.1098
+Ns 400
+Pm 0.000
+
+newmtl Beard
+Kd 0.6039 0.2902 0.1176
+Ns 250
+Pm 0.000
+
+newmtl Cap
+Kd 0.2314 0.2039 0.1804
+Ns 200
+Pm 0.000
+
+newmtl Wood
+Kd 0.5412 0.3529 0.1961
+Ns 300
+Pm 0.000
+
+newmtl Iron
+Kd 0.3569 0.3765 0.4078
+Ns 500
+Pm 0.700

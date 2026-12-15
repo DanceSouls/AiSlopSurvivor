@@ -10,7 +10,9 @@ namespace Slopocalypse
     {
         public Image frame;
         public Image background;
+        [Tooltip("Plate behind the portrait, tinted with the character color.")]
         public Image colorSwatch;
+        public Image icon;
         public Text nameText;
         public Text infoText;
         public Text recordText;
@@ -34,6 +36,12 @@ namespace Slopocalypse
             if (frame != null) frame.color = tier.color;
             if (recordText != null) recordText.text = tier.symbol + "  " + tier.name + "  ·  Record: " + record;
             if (colorSwatch != null) colorSwatch.color = unlocked ? def.color : def.color * 0.4f;
+            if (icon != null)
+            {
+                icon.sprite = def.icon;
+                icon.enabled = def.icon != null;
+                icon.color = unlocked ? Color.white : new Color(0.25f, 0.25f, 0.3f);
+            }
             if (background != null) background.color = unlocked ? new Color(0.13f, 0.12f, 0.19f) : new Color(0.09f, 0.09f, 0.11f);
             if (lockOverlay != null) lockOverlay.SetActive(!unlocked);
             if (lockText != null) lockText.text = "LOCKED\n<size=18>" + Progress.UnlockText(def) + "</size>";

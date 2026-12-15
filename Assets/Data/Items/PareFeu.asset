@@ -13,17 +13,18 @@ MonoBehaviour:
   m_Name: PareFeu
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.ItemDefinition
   id: pare_feu
-  displayName: "Firewall"
+  displayName: Firewall
   description: 
   rarity: 1
   basePrice: 13
   inShop: 1
   limited: 0
   color: {r: 1, g: 0.41960785, b: 0.20784314, a: 1}
+  icon: {fileID: 21300000, guid: 310e47aee082af94ca89b1dd8431b759, type: 3}
   modifiers:
   - stat: 9
     value: 5
   passive: 4
-  passiveText: "blocks the first hit received each wave."
+  passiveText: blocks the first hit received each wave.
   structure: 0
   structureCount: 1

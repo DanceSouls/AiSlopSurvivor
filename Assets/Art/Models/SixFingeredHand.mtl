@@ -1,0 +1,29 @@
+newmtl Skin
+Kd 0.9529 0.6039 0.7098
+Ns 450
+Pm 0.000
+
+newmtl Stump
+Kd 0.5569 0.1176 0.1804
+Ns 600
+Pm 0.000
+
+newmtl Nails
+Kd 1.0000 0.8902 0.9176
+Ns 800
+Pm 0.000
+
+newmtl EyeWhite
+Kd 0.9569 0.9451 0.9176
+Ns 800
+Pm 0.000
+
+newmtl Iris
+Kd 0.2392 0.8510 0.7843
+Ns 900
+Pm 0.000
+
+newmtl Pupil
+Kd 0.0471 0.0431 0.0627
+Ns 900
+Pm 0.000

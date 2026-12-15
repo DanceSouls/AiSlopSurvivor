@@ -13,17 +13,18 @@ MonoBehaviour:
   m_Name: CarteDeFidelite
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.ItemDefinition
   id: carte_fidelite
-  displayName: "Loyalty Card"
+  displayName: Loyalty Card
   description: 
   rarity: 1
   basePrice: 12
   inShop: 1
   limited: 0
   color: {r: 1, g: 0.84313726, b: 0, a: 1}
+  icon: {fileID: 21300000, guid: 54e69957dfc025948a707706b78f5dbb, type: 3}
   modifiers:
   - stat: 24
     value: 10
   passive: 13
-  passiveText: "the first reroll in each shop is free."
+  passiveText: the first reroll in each shop is free.
   structure: 0
   structureCount: 1

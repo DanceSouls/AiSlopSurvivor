@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.WeaponDefinition
   id: katana
   displayName: Katana
-  description: "Slashes in a line."
+  description: Slashes in a line.
   type: 0
   attack: 1
   rarity: 2
@@ -22,6 +22,7 @@ MonoBehaviour:
   inShop: 1
   tags: []
   color: {r: 0.8784314, g: 0.9098039, b: 0.9411765, a: 1}
+  icon: {fileID: 21300000, guid: 35f28f09b8f092349b2ad96a1b033321, type: 3}
   damage: 30
   cooldown: 0.9
   range: 200
@@ -46,7 +47,7 @@ MonoBehaviour:
   bonusVsTag: 0
   bonusVsTagMultiplier: 1
   passive: 11
-  passiveText: "every 5 hits, launches a ranged cutting wave."
+  passiveText: every 5 hits, launches a ranged cutting wave.
   prefab: {fileID: 1013410633830389500, guid: cf012d6a0f8b61506b7747d8ab90e4f2, type: 3}
   projectilePrefab: {fileID: 717517698250053947, guid: 5b1962a0e9e74ddac88a1f82d4211c80, type: 3}
   lobPrefab: {fileID: 0}

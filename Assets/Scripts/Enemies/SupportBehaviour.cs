@@ -13,6 +13,8 @@ namespace Slopocalypse
         static readonly List<Enemy> nearby = new List<Enemy>();
         float timer;
 
+        public override bool UsesPathfinding => false; // follows other enemies
+
         public override Vector3 DesiredVelocity(Vector3 toPlayer, float dt)
         {
             timer -= dt;

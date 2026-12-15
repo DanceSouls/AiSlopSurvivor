@@ -1,0 +1,51 @@
+newmtl Slop
+Kd 0.4157 0.1216 0.6902
+Ns 880
+Pm 0.050
+
+newmtl Throat
+Kd 0.1020 0.0157 0.1255
+Ns 500
+Pm 0.000
+
+newmtl Teeth
+Kd 0.9490 0.9333 0.8784
+Ns 700
+Pm 0.000
+
+newmtl Veins
+Kd 0.2275 0.0314 0.2196
+Ns 600
+Pm 0.000
+Ke 2.2000 0.6816 1.8635
+
+newmtl EyeWhite
+Kd 0.9569 0.9451 0.9176
+Ns 800
+Pm 0.000
+
+newmtl IrisYellow
+Kd 1.0000 0.8235 0.2392
+Ns 900
+Pm 0.000
+
+newmtl Pupil
+Kd 0.0471 0.0431 0.0627
+Ns 900
+Pm 0.000
+
+newmtl IrisRed
+Kd 1.0000 0.2314 0.2902
+Ns 900
+Pm 0.000
+
+newmtl Hands
+Kd 0.8510 0.5412 0.6588
+Ns 500
+Pm 0.000
+
+newmtl Glitch
+Kd 0.0235 0.1255 0.1647
+Ns 600
+Pm 0.000
+Ke 0.5490 2.2745 2.5000

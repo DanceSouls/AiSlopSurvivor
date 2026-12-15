@@ -1,5 +1,8 @@
 using System.Collections.Generic;
+using System.IO;
+using UnityEditor;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 namespace Slopocalypse.EditorTools
 {
@@ -358,8 +361,10 @@ namespace Slopocalypse.EditorTools
 
             if (attack == AttackKind.Aura)
             {
-                Color aura = Color.Lerp(Hex("292633"), color, 0.35f);
-                GameObject disc = Visual(PrimitiveType.Cylinder, "AuraDisc", Mat("Aura_" + file, aura), root.transform, Vector3.zero, new Vector3(1f, 0.02f, 1f), false);
+                GameObject disc = new GameObject("AuraDisc");
+                disc.layer = root.layer;
+                disc.transform.SetParent(root.transform, false);
+                AuraWaves(disc.transform, AuraMaterial(file, color));
                 disc.SetActive(false);
                 w.areaVisual = disc.transform;
             }
@@ -371,6 +376,112 @@ namespace Slopocalypse.EditorTools
             }
 
             return SavePrefab<Weapon>(root, PrefabDir + "/Weapons/" + file + ".prefab");
+        }
+
+        // ------------------------------------------------------------------ Aura visuals
+
+        /// <summary>Aura look per weapon: Data Vacuum = spiral sucking inward, others = waves radiating outward.</summary>
+        static Material AuraMaterial(string file, Color weaponColor)
+        {
+            string name = "AuraWaves_" + file;
+            if (mats.TryGetValue(name, out Material cached)) return cached;
+            string path = MaterialDir + "/" + name + ".mat";
+            Material m = AssetDatabase.LoadAssetAtPath<Material>(path);
+            if (m != null && !overwrite)
+            {
+                mats[name] = m;
+                return m;
+            }
+            Shader shader = Shader.Find("Slopocalypse/AuraWaves");
+            if (shader == null)
+            {
+                Debug.LogError("[Slopocalypse] Shader Slopocalypse/AuraWaves not found (Assets/Shaders/AuraWaves.shader).");
+                shader = Shader.Find("Universal Render Pipeline/Unlit");
+            }
+            bool isNew = m == null;
+            if (isNew) m = new Material(shader);
+            else m.shader = shader;
+
+            bool vacuum = file == "AspirateurADonnees";
+            Color c = Color.Lerp(weaponColor, Color.white, 0.2f);
+            c.a = 1f;
+            m.SetColor("_Color", c);
+            m.SetFloat("_FillAlpha", 0.07f);
+            m.SetFloat("_WaveAlpha", vacuum ? 0.42f : 0.45f);
+            m.SetFloat("_RimAlpha", 0.6f);
+            m.SetFloat("_WaveCount", vacuum ? 3f : 3.2f);
+            m.SetFloat("_WaveSpeed", vacuum ? -0.6f : 0.5f);
+            m.SetFloat("_WaveSharpness", vacuum ? 8f : 11f);
+            m.SetFloat("_Twist", vacuum ? 2f : 0f);
+            m.SetFloat("_Dashes", vacuum ? 0f : 36f);
+            m.SetFloat("_Glow", 2.2f);
+            m.renderQueue = (int)RenderQueue.Transparent;
+
+            if (isNew) AssetDatabase.CreateAsset(m, path);
+            else EditorUtility.SetDirty(m);
+            mats[name] = m;
+            return m;
+        }
+
+        /// <summary>Flat quad under the aura holder (whose X/Z scale is the aura diameter, set by Weapon).</summary>
+        static GameObject AuraWaves(Transform holder, Material material)
+        {
+            GameObject quad = Visual(PrimitiveType.Quad, "Waves", material, holder, Vector3.zero, Vector3.one, false);
+            quad.transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
+            MeshRenderer r = quad.GetComponent<MeshRenderer>();
+            r.receiveShadows = false;
+            r.lightProbeUsage = LightProbeUsage.Off;
+            r.reflectionProbeUsage = ReflectionProbeUsage.Off;
+            return quad;
+        }
+
+        /// <summary>
+        /// Replaces the old opaque aura disc of existing aura weapons by the translucent wave quad (and refreshes its
+        /// material). Aura visuals made by hand are left alone.
+        /// </summary>
+        static void UpgradeAuraVisuals()
+        {
+            int count = 0;
+            foreach (string guid in AssetDatabase.FindAssets("t:WeaponDefinition", new[] { DataDir }))
+            {
+                WeaponDefinition d = AssetDatabase.LoadAssetAtPath<WeaponDefinition>(AssetDatabase.GUIDToAssetPath(guid));
+                if (d == null || d.attack != AttackKind.Aura || d.prefab == null) continue;
+                string path = AssetDatabase.GetAssetPath(d.prefab);
+                string file = Path.GetFileNameWithoutExtension(path);
+                GameObject root = PrefabUtility.LoadPrefabContents(path);
+                try
+                {
+                    Weapon w = root.GetComponent<Weapon>();
+                    if (w == null || w.areaVisual == null) continue;
+                    Transform disc = w.areaVisual;
+                    Transform waves = disc.Find("Waves");
+                    MeshFilter filter = disc.GetComponent<MeshFilter>();
+                    bool oldDisc = filter != null && filter.sharedMesh != null &&
+                                   AssetDatabase.GetAssetPath(filter.sharedMesh).StartsWith("Library/");
+                    if (!oldDisc && waves == null) continue;
+
+                    Material material = AuraMaterial(file, d.color);
+                    if (oldDisc)
+                    {
+                        MeshRenderer old = disc.GetComponent<MeshRenderer>();
+                        if (old != null) Object.DestroyImmediate(old);
+                        Object.DestroyImmediate(filter);
+                        disc.localScale = Vector3.one;
+                    }
+                    if (waves == null) AuraWaves(disc, material);
+                    else waves.GetComponent<MeshRenderer>().sharedMaterial = material;
+                    PrefabUtility.SaveAsPrefabAsset(root, path);
+                    count++;
+                }
+                finally
+                {
+                    PrefabUtility.UnloadPrefabContents(root);
+                }
+                // The old opaque disc material is no longer used.
+                string oldMat = MaterialDir + "/Aura_" + file + ".mat";
+                if (File.Exists(oldMat)) AssetDatabase.DeleteAsset(oldMat);
+            }
+            if (count > 0) Debug.Log("[Slopocalypse] Aura visuals updated on " + count + " weapons.");
         }
     }
 }

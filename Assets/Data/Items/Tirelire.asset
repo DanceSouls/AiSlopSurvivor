@@ -13,13 +13,14 @@ MonoBehaviour:
   m_Name: Tirelire
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.ItemDefinition
   id: tirelire
-  displayName: "Piggy Bank"
+  displayName: Piggy Bank
   description: 
   rarity: 0
   basePrice: 10
   inShop: 1
   limited: 0
   color: {r: 1, g: 0.61960787, b: 0.73333335, a: 1}
+  icon: {fileID: 21300000, guid: a181bcde43c858b46aec3891fc7b57b4, type: 3}
   modifiers:
   - stat: 13
     value: 10

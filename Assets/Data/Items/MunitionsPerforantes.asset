@@ -13,19 +13,20 @@ MonoBehaviour:
   m_Name: MunitionsPerforantes
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.ItemDefinition
   id: munitions_perforantes
-  displayName: "Piercing Ammo"
+  displayName: Piercing Ammo
   description: 
   rarity: 1
   basePrice: 13
   inShop: 1
   limited: 0
   color: {r: 0.7529412, g: 0.7529412, b: 0.7529412, a: 1}
+  icon: {fileID: 21300000, guid: b7c2b38115ec8a440a016b25d029bfe7, type: 3}
   modifiers:
   - stat: 19
     value: 1
   - stat: 3
     value: -5
   passive: 7
-  passiveText: "piercing projectiles gain +5% damage per enemy pierced."
+  passiveText: piercing projectiles gain +5% damage per enemy pierced.
   structure: 0
   structureCount: 1

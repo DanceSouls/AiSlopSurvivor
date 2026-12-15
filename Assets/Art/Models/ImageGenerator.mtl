@@ -1,0 +1,62 @@
+newmtl Body
+Kd 0.7843 0.2353 0.7843
+Ns 550
+Pm 0.100
+
+newmtl Lid
+Kd 0.4941 0.1333 0.5020
+Ns 400
+Pm 0.000
+
+newmtl Bezel
+Kd 0.1020 0.0784 0.1255
+Ns 600
+Pm 0.000
+
+newmtl Screen
+Kd 0.0549 0.2275 0.2667
+Ns 900
+Pm 0.000
+Ke 0.5576 1.7082 1.8000
+
+newmtl ScreenEyes
+Kd 1.0000 0.1843 0.8157
+Ns 900
+Pm 0.000
+Ke 3.0000 0.5529 2.4471
+
+newmtl Slot
+Kd 0.0784 0.0471 0.0863
+Ns 300
+Pm 0.000
+
+newmtl Paper
+Kd 0.9490 0.9412 0.9176
+Ns 200
+Pm 0.000
+
+newmtl Blot1
+Kd 1.0000 0.4353 0.7098
+Ns 500
+Pm 0.000
+
+newmtl Blot2
+Kd 1.0000 0.8235 0.2392
+Ns 500
+Pm 0.000
+
+newmtl Blot3
+Kd 0.2392 0.8784 1.0000
+Ns 500
+Pm 0.000
+
+newmtl Slop
+Kd 0.6078 0.2471 0.8510
+Ns 900
+Pm 0.000
+Ke 0.2431 0.0988 0.3404
+
+newmtl Feet
+Kd 0.2275 0.2039 0.2510
+Ns 400
+Pm 0.500

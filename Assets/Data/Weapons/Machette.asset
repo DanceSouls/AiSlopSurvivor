@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.WeaponDefinition
   id: machette
   displayName: Machette
-  description: "Fast, short range."
+  description: Fast, short range.
   type: 0
   attack: 1
   rarity: 0
@@ -22,6 +22,7 @@ MonoBehaviour:
   inShop: 1
   tags: []
   color: {r: 0.78431374, g: 0.8, b: 0.83137256, a: 1}
+  icon: {fileID: 21300000, guid: a1c9f36cb379034458bbbebe0cc5d277, type: 3}
   damage: 9
   cooldown: 0.45
   range: 120

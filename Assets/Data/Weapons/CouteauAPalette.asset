@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: CouteauAPalette
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.WeaponDefinition
   id: couteau_palette
-  displayName: "Palette Knife"
-  description: "Very fast, high crit chance (the Artist's weapon)."
+  displayName: Palette Knife
+  description: Very fast, high crit chance (the Artist's weapon).
   type: 0
   attack: 1
   rarity: 0
@@ -22,6 +22,7 @@ MonoBehaviour:
   inShop: 1
   tags: []
   color: {r: 0.9019608, g: 0.7019608, b: 0.8, a: 1}
+  icon: {fileID: 21300000, guid: f390a1abc727e1a43b659fd77f4a8740, type: 3}
   damage: 7
   cooldown: 0.35
   range: 110

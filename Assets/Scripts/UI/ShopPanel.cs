@@ -116,7 +116,7 @@ namespace Slopocalypse
                 Weapon captured = w;
                 InventorySlot slot = Instantiate(weaponSlotPrefab, weaponsContainer);
                 slot.Bind(TextFormat.WeaponTitle(w.Definition, w.Level), "Lv. " + w.Level, RarityInfo.Color(w.Definition.rarity),
-                    w.Definition.color, w == selectedWeapon, () => SelectWeapon(captured), () => ShowWeapon(captured));
+                    w.Definition.color, w.Definition.icon, w == selectedWeapon, () => SelectWeapon(captured), () => ShowWeapon(captured));
                 spawned.Add(slot.gameObject);
             }
 
@@ -139,7 +139,7 @@ namespace Slopocalypse
                 List<PlayerInventory.OwnedItem> list = groups[def];
                 PlayerInventory.OwnedItem last = list[list.Count - 1];
                 InventorySlot slot = Instantiate(itemSlotPrefab, itemsContainer);
-                slot.Bind(def.displayName, list.Count > 1 ? "×" + list.Count : "", RarityInfo.Color(def.rarity), def.color,
+                slot.Bind(def.displayName, list.Count > 1 ? "×" + list.Count : "", RarityInfo.Color(def.rarity), def.color, def.icon,
                     selectedItem != null && selectedItem.definition == def, () => SelectItem(last), () => ShowItem(def));
                 spawned.Add(slot.gameObject);
             }

@@ -27,6 +27,8 @@ namespace Slopocalypse
             if (direction == Vector3.zero) direction = Vector3.right;
         }
 
+        public override bool UsesPathfinding => false; // flies over everything
+
         public override Vector3 DesiredVelocity(Vector3 toPlayer, float dt)
         {
             timer -= dt;

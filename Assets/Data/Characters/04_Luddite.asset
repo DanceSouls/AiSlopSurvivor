@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: 04_Luddite
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.CharacterDefinition
   id: luddite
-  displayName: "The Luddite"
-  bonusText: "Armor, melee damage; Tokens forbidden"
-  malusText: "-Attack speed"
+  displayName: The Luddite
+  bonusText: Armor, melee damage; Tokens forbidden
+  malusText: -Attack speed
   color: {r: 0.6509804, g: 0.4509804, b: 0.3019608, a: 1}
+  icon: {fileID: 21300000, guid: 3fe37edfba5a33e48ae1d411e3d3c267, type: 3}
+  model: {fileID: 7814608741531457751, guid: 921da47232307cc488802fb824247e43, type: 3}
   unlockCondition: 3
   unlockValue: 10
   startingWeapon: {fileID: 11400000, guid: 352d7f68d6ae36240a915d5b214f8a27, type: 2}

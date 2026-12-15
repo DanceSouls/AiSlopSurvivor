@@ -13,17 +13,18 @@ MonoBehaviour:
   m_Name: FiligraneInverse
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.ItemDefinition
   id: filigrane
-  displayName: "Inverted Watermark"
+  displayName: Inverted Watermark
   description: 
   rarity: 1
   basePrice: 13
   inShop: 1
   limited: 0
   color: {r: 0.78039217, g: 0.49019608, b: 1, a: 1}
+  icon: {fileID: 21300000, guid: 216345033ad163841a49429b2a08becd, type: 3}
   modifiers:
   - stat: 5
     value: 5
   passive: 9
-  passiveText: "marks enemies hit: they take +10% damage."
+  passiveText: 'marks enemies hit: they take +10% damage.'
   structure: 0
   structureCount: 1

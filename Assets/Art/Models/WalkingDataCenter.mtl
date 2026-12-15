@@ -1,0 +1,63 @@
+newmtl Chassis
+Kd 0.1216 0.1490 0.1882
+Ns 450
+Pm 0.500
+
+newmtl Legs
+Kd 0.3529 0.4000 0.4471
+Ns 500
+Pm 0.750
+
+newmtl FanRing
+Kd 0.5294 0.5725 0.6275
+Ns 500
+Pm 0.800
+
+newmtl FanBlades
+Kd 0.0784 0.0941 0.1255
+Ns 400
+Pm 0.000
+
+newmtl Visor
+Kd 0.2275 0.0314 0.0235
+Ns 800
+Pm 0.000
+Ke 3.0000 0.6941 0.5647
+
+newmtl Beacon
+Kd 0.2275 0.0314 0.0235
+Ns 800
+Pm 0.000
+Ke 4.0000 0.5020 0.5020
+
+newmtl CableYellow
+Kd 0.9490 0.7608 0.1882
+Ns 400
+Pm 0.000
+
+newmtl CableBlue
+Kd 0.2392 0.4824 1.0000
+Ns 400
+Pm 0.000
+
+newmtl CableRed
+Kd 0.8784 0.2549 0.2275
+Ns 400
+Pm 0.000
+
+newmtl Slots
+Kd 0.0431 0.0588 0.0784
+Ns 500
+Pm 0.000
+
+newmtl LedsGreen
+Kd 0.0392 0.1882 0.0941
+Ns 800
+Pm 0.000
+Ke 0.7059 3.0000 1.6235
+
+newmtl LedsAmber
+Kd 0.2275 0.1412 0.0314
+Ns 800
+Pm 0.000
+Ke 3.0000 2.0941 0.7059

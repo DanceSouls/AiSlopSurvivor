@@ -13,10 +13,12 @@ MonoBehaviour:
   m_Name: 01_Survivant
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.CharacterDefinition
   id: survivant
-  displayName: "The Survivor"
-  bonusText: "Balanced, no bonuses"
-  malusText: "No penalties"
+  displayName: The Survivor
+  bonusText: Balanced, no bonuses
+  malusText: No penalties
   color: {r: 0.2509804, g: 0.54901963, b: 1, a: 1}
+  icon: {fileID: 21300000, guid: f7ee0152acf7d944f8a37671a6e4cf80, type: 3}
+  model: {fileID: 6877110878053548561, guid: 33371d82d1666644ca461fecd714c9f2, type: 3}
   unlockCondition: 0
   unlockValue: 0
   startingWeapon: {fileID: 11400000, guid: bb9afc3dc30cdfdb09571969cecc15b5, type: 2}

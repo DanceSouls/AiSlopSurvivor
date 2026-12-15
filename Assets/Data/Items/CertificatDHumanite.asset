@@ -13,19 +13,20 @@ MonoBehaviour:
   m_Name: CertificatDHumanite
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.ItemDefinition
   id: certificat
-  displayName: "Humanity Certificate"
+  displayName: Humanity Certificate
   description: 
   rarity: 3
   basePrice: 18
   inShop: 1
   limited: 1
   color: {r: 1, g: 0.9607843, b: 0.8, a: 1}
+  icon: {fileID: 21300000, guid: 8719b7bca03022e49ae24ddcafe172bf, type: 3}
   modifiers:
   - stat: 0
     value: 10
   - stat: 3
     value: 15
   passive: 16
-  passiveText: "while Slop level is 0: +30% damage. For builds without Tokens."
+  passiveText: 'while Slop level is 0: +30% damage. For builds without Tokens.'
   structure: 0
   structureCount: 1

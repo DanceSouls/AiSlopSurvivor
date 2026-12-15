@@ -14,5 +14,6 @@ namespace Slopocalypse
         public string Name => weapon != null ? weapon.displayName : item.displayName;
         public int BasePrice => weapon != null ? weapon.basePrice : item.basePrice;
         public UnityEngine.Color Color => weapon != null ? weapon.color : item.color;
+        public UnityEngine.Sprite Icon => weapon != null ? weapon.icon : item.icon;
     }
 }

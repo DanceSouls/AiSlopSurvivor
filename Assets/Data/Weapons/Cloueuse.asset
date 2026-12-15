@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Cloueuse
   m_EditorClassIdentifier: Assembly-CSharp::Slopocalypse.WeaponDefinition
   id: cloueuse
-  displayName: "Nail Gun"
-  description: "Short nail bursts; bonus damage against armored enemies."
+  displayName: Nail Gun
+  description: Short nail bursts; bonus damage against armored enemies.
   type: 1
   attack: 0
   rarity: 0
@@ -22,6 +22,7 @@ MonoBehaviour:
   inShop: 1
   tags: []
   color: {r: 0.9490196, g: 0.7607843, b: 0.1882353, a: 1}
+  icon: {fileID: 21300000, guid: a33006b8fba346141a7add50f371992d, type: 3}
   damage: 5
   cooldown: 0.6
   range: 350
